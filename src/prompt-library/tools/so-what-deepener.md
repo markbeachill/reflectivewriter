@@ -7,10 +7,9 @@ type: tool
 menu_number: 2
 run_policy: selected_only
 interaction_type: interactive tutoring
-tool_mode: interactive
 ---
 
-# RF2 — So-What Deepener v1.1
+# RF2 — So-What Deepener v1.0
 
 Apply `global-rules`. Run only this tool.
 

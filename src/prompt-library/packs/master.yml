@@ -1,12 +1,11 @@
 id: master
 title: "Reflective Report Writing Tutor — Master Library"
 latest_output: docs/prompt-libraries/latest/reflective_writing_tutor_master_library.md
-archive_output: docs/prompt-libraries/v1.1/reflective_writing_tutor_master_library_v1_1.md
+archive_output: docs/prompt-libraries/v1.0/reflective_writing_tutor_master_library_v1_0.md
 tool_metadata_mode: master
 sections:
   - pack-sections/master/00-manifest.md
   - shared/01-global-rules.md
-  - shared/05-help-system.md
   - shared/02-markdown-output-rules.md
   - pack-sections/master/03-launcher.md
   - pack-sections/master/04-router.md

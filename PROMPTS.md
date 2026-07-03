@@ -27,7 +27,7 @@ src/prompt-library/
   packs/
     <pack>.yml                      Which sections + tools make up each library, and where it is written
     master.yml
-  release.yml                       Version stamp updated by scripts/update_version.py
+  release.yml                       Version stamp
 ```
 
 ## How a library is assembled
@@ -56,12 +56,11 @@ position in that pack. The output is written to both `latest_output` and
 id: nhs-healthcare
 title: "NHS and Healthcare Reflection Tutor Library"
 latest_output: docs/prompt-libraries/latest/03_nhs_healthcare_reflection_library.md
-archive_output: docs/prompt-libraries/v1.1/03_nhs_healthcare_reflection_library_v1_1.md
+archive_output: docs/prompt-libraries/v1.0/03_nhs_healthcare_reflection_library_v1_0.md
 tool_metadata_mode: mini          # "mini" renumbers menu_number; "master" leaves it
 sections:
   - pack-sections/nhs-healthcare/00-manifest.md
   - shared/01-global-rules.md
-  - shared/05-help-system.md
   - shared/02-markdown-output-rules.md
   - pack-sections/nhs-healthcare/03-launcher.md
   - pack-sections/nhs-healthcare/04-router.md
@@ -87,10 +86,9 @@ type: tool
 menu_number: 2
 run_policy: selected_only
 interaction_type: interactive tutoring
-tool_mode: interactive
 ---
 
-# RF2 — So-What Deepener v1.1
+# RF2 — So-What Deepener v1.0
 
 Apply `global-rules`. Run only this tool.
 
@@ -131,19 +129,19 @@ Anonymisation is treated as central because reflections involve real people.
 ## Editing workflow
 
 1. Edit a tool file in `tools/`, a shared rule in `shared/`, or pack/section text.
-2. If you changed codes, titles, descriptions, order, aliases or mode, update
+2. If you changed codes, titles, descriptions, order or aliases, update
    `tool-metadata.json` to match.
-3. Rebuild and verify everything affected by the change:
+3. Rebuild and verify:
    ```bash
-   python scripts/build_all.py --ci
+   python scripts/build_prompt_libraries.py
+   python scripts/build_prompt_libraries.py --check
    ```
-
-For a public version bump, run the version updater first:
-
-```bash
-python scripts/update_version.py <version> --date YYYY-MM-DD
-python scripts/build_all.py --ci
-```
+4. Rebuild the site if tool names or examples changed:
+   ```bash
+   python scripts/build_site_main.py
+   python scripts/build_site_pages.py
+   python scripts/build_examples.py
+   ```
 
 ## Adding a tool
 
@@ -151,18 +149,8 @@ python scripts/build_all.py --ci
 2. Add its entry to `tool-metadata.json`.
 3. Add `- tools/<new-id>.md` to the relevant pack YAML and to `master.yml`
    (after the right `section-markers/<family>-tools.md`).
-4. Add a worked example source record in `src/examples/items/`.
-5. Rebuild with `python scripts/build_all.py --ci`. The manifest, launcher, router, examples and site data update automatically.
-
-## Version updates
-
-Do not manually chase version strings through prompt files. Use:
-
-```bash
-python scripts/update_version.py <version> --date YYYY-MM-DD
-```
-
-This updates `release.yml`, pack archive paths, visible prompt headings, manifest stamps, audit-pack stamps and `CHANGELOG.md`. Then run `python scripts/build_all.py --ci` to regenerate the public prompt libraries, site data and changelog page.
+4. Add a worked example to `EXAMPLES` in `scripts/build_examples.py`.
+5. Rebuild. The manifest, launcher and router update automatically.
 
 See `CUSTOMISING_PROMPTS.md` for tailoring a local version without editing the
 core design.

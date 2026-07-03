@@ -7,10 +7,9 @@ type: tool
 menu_number: 6
 run_policy: selected_only
 interaction_type: guided framework tutoring
-tool_mode: interactive
 ---
 
-# US6 — Critical Incident Reflection v1.1
+# US6 — Critical Incident Reflection v1.0
 
 Apply `global-rules`. Run only this tool.
 

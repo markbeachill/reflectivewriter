@@ -7,10 +7,9 @@ type: tool
 menu_number: 5
 run_policy: selected_only
 interaction_type: advisory
-tool_mode: routing_helper
 ---
 
-# FW5 — Choose a Model v1.1
+# FW5 — Choose a Model v1.0
 
 Apply `global-rules`. Run only this tool.
 

@@ -45,10 +45,8 @@ src/prompt-library/      SOURCE OF TRUTH for the prompt libraries (file-based)
   pack-sections/         Per-library manifest / launcher / router (with placeholders)
   section-markers/       Group dividers for the master file
   packs/<pack>.yml       Which sections + tools make each library
-  release.yml            Version stamp updated by scripts/update_version.py
+  release.yml            Version stamp
 scripts/
-  build_all.py                All-in-one build/check/CI runner
-  update_version.py           Updates release metadata, archive paths and changelog
   build_prompt_libraries.py   Compiles src/ into docs/prompt-libraries/ (+ --check, --ci)
   _site.py                    Shared HTML page template
   build_site_main.py          Home + tools pages
@@ -61,7 +59,7 @@ docs/                    GitHub Pages site (published from /docs)
   style.css              Main site stylesheet (calm paper, indigo accent)
   css/aichat*.css        Separate chat-bubble stylesheets for the example transcripts
   prompt-libraries/latest/    Current downloadable libraries (+ zip of the mini set)
-  prompt-libraries/v<version>/ Versioned archive copies
+  prompt-libraries/v1.0/      Versioned archive copies
 .github/workflows/       CI that rebuilds and verifies the libraries and site
 ```
 
@@ -82,25 +80,24 @@ kept apart from `style.css`; it is scoped under `.ai-chat-page` so the two never
 
 ## Building
 
-Requires Python 3 (standard library only). The detailed maintainer build guide is
-[`BUILD_AND_GENERATOR_GUIDE.md`](BUILD_AND_GENERATOR_GUIDE.md); the short version is below.
+Requires Python 3 (standard library only).
 
 ```bash
-# Rebuild all generated outputs
-python scripts/build_all.py
+# Compile the downloadable prompt libraries from src/
+python scripts/build_prompt_libraries.py
 
-# Check generated outputs, release metadata and Python scripts
-python scripts/build_all.py --check
+# Verify the generated files are in sync with src/ (used by CI)
+python scripts/build_prompt_libraries.py --check
 
-# CI-equivalent: rebuild, check, validate and compile
-python scripts/build_all.py --ci
-```
+# Rebuild the website
+python scripts/build_site_main.py
+python scripts/build_site_pages.py
+python scripts/build_site_guides.py
+python scripts/build_examples.py
 
-For a public version bump, use the release updater before rebuilding:
-
-```bash
-python scripts/update_version.py 1.1 --date 2026-06-23
-python scripts/build_all.py --ci
+# Build the copy-ready practice-passage library
+python scripts/build_source_material_library.py
+python scripts/build_source_material_library.py --check
 ```
 
 For tutors, the site includes a **deployment check** (`guides/deployment-check.html`)

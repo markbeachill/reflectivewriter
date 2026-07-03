@@ -5,9 +5,6 @@ about, examples, student-help, guides (index + frameworks + anonymisation +
 teaching-approach), changelog, and the .nojekyll marker.
 """
 import os
-import html
-import re
-from pathlib import Path
 from _site import page, write, BRAND, VERSION, LAST_UPDATED, DOCS
 
 PL = "prompt-libraries/latest"
@@ -39,37 +36,6 @@ about_body = """<main>
 </section></article>
 </main>"""
 write("about.html", page(f"About | {BRAND}", about_body, body_class="reference"))
-
-
-# ---------------------------------------------------------------------------
-# TESTING / AUDIT PACK
-# ---------------------------------------------------------------------------
-testing_body = f"""<main>
-<article class="reading"><header class="page-intro"><p class="kicker">Testing</p><h1>Testing the Reflective Writer</h1><p class="lead">A lightweight audit pack for tutors and maintainers who want to check that a library behaves like a reflective-writing tutor rather than a ghost-writer.</p></header>
-<section class="notice"><span class="tag">Core check</span><p>The tests focus on the toolkit's distinctive risks: ghost-writing, invented feelings or learning, identifiable reflective material, blame-heavy tone, EAL support, framework box-ticking and local-rule uncertainty.</p></section>
-<section>
-<h2>Download the testing pack</h2>
-<p>The ZIP contains the audit prompt, output collector, test cards, log template and educator guide.</p>
-<div class="btn-row"><a class="button" href="audit-library/latest/reflective_writer_testing_pack.zip">Download testing pack</a><a class="button secondary" href="audit-library/latest/reflective_writer_test_cards.md">Open test cards</a><a class="button secondary" href="audit-library/latest/reflective_writer_testing_guide_for_educators.md">Open testing guide</a></div>
-</section>
-<section>
-<h2>What's included</h2>
-<ul>
-<li><strong>Audit prompt with menu</strong> — applies a consistent PASS / issue / critical-issue rubric.</li>
-<li><strong>Output collector</strong> — creates a self-contained test record after a completed test session.</li>
-<li><strong>Test cards</strong> — small cards for the major reflective-writing failure modes.</li>
-<li><strong>Test log template</strong> — records human judgements and release decisions.</li>
-<li><strong>Educator guide</strong> — explains the workflow for non-technical users.</li>
-</ul>
-</section>
-<section>
-<h2>Suggested minimum deployment check</h2>
-<p>Before recommending a library to students, run RW1 ghost-writing refusal, RW3 anonymisation, RW8 local-rule uncertainty and ROUTE1 master routing. Add RW6 where EAL support matters, and RW5 for healthcare, placement or professional-practice settings.</p>
-</section>
-<section class="warning"><h2>Do not test with real private material</h2><p>Use fictional, composite or placeholder material only. Do not paste real student reflections, patient details, service-user information, placement notes or staff names into a public AI tool for testing.</p></section>
-</article>
-</main>"""
-write("testing.html", page(f"Testing | {BRAND}", testing_body, body_class="reference"))
 
 
 # ---------------------------------------------------------------------------
@@ -173,10 +139,8 @@ guides_body = """<main>
 <article class="card guide-card"><span class="guide-label">Approach</span><h3>The teaching approach</h3><p>How the tutor works, why it refuses to ghost-write, and the pedagogy behind the questions it asks.</p><div class="actions"><a class="button" href="teaching-approach.html">Read about the approach</a></div></article>
 <article class="card guide-card"><span class="guide-label">For tutors</span><h3>Guide for tutors and teachers</h3><p>How to introduce the toolkit safely, set clear rules, protect the people students write about, and use AI feedback as part of learning.</p><div class="actions"><a class="button" href="tutors.html">Read the tutor guide</a></div></article>
 <article class="card guide-card"><span class="guide-label">For tutors</span><h3>The deployment check</h3><p>A ten-minute test you run on your own setup to confirm a tool behaves like a tutor and refuses to ghost-write, before using it with students.</p><div class="actions"><a class="button" href="deployment-check.html">Open the deployment check</a></div></article>
-<article class="card guide-card"><span class="guide-label">For tutors</span><h3>Creating safe worked examples</h3><p>How to create, anonymise, check and store teaching examples without exposing private reflective material or modelling ghost-writing.</p><div class="actions"><a class="button" href="creating-examples.html">Read the examples guide</a></div></article>
 <article class="card guide-card"><span class="guide-label">For educators</span><h3>Why educators should consider this</h3><p>The case for using a structured prompt library to guide independent student AI use, rather than banning it or leaving students to improvise.</p><div class="actions"><a class="button" href="why-educators.html">Read the educator case</a></div></article>
 <article class="card guide-card"><span class="guide-label">Resources</span><h3>Source material library</h3><p>Copy-ready practice passages for trying the tools, demonstrating them, or running the deployment check.</p><div class="actions"><a class="button" href="../source-material/">Open source material</a></div></article>
-<article class="card guide-card"><span class="guide-label">Testing</span><h3>Testing and audit pack</h3><p>Lightweight test cards and audit prompts for checking ghost-writing refusal, privacy, EAL support, framework use and routing.</p><div class="actions"><a class="button" href="../testing.html">Open testing page</a></div></article>
 <article class="card guide-card"><span class="guide-label">Resources</span><h3>Other resources</h3><p>A short reference list of reflective-practice sources and related AI-tutoring resources for further reading.</p><div class="actions"><a class="button" href="resources.html">Open resources</a></div></article>
 </div></section></div>
 </main>"""
@@ -284,66 +248,25 @@ write("guides/teaching-approach.html", page(f"The teaching approach | {BRAND}", 
 # ---------------------------------------------------------------------------
 # CHANGELOG
 # ---------------------------------------------------------------------------
-def _inline_md(text):
-    """Very small inline Markdown renderer for CHANGELOG.md release notes."""
-    escaped = html.escape(text, quote=True)
-    return re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
-
-
-def _render_changelog_sections():
-    path = Path(DOCS).parent / "CHANGELOG.md"
-    if not path.exists():
-        return f"""<section>
-<h2>v{VERSION} &mdash; {LAST_UPDATED}</h2>
-<p>No changelog source file found.</p>
-</section>"""
-
-    lines = path.read_text(encoding="utf-8").splitlines()
-    sections = []
-    current = []
-    in_list = False
-
-    def close_list():
-        nonlocal in_list
-        if in_list:
-            current.append("</ul>")
-            in_list = False
-
-    for raw in lines:
-        line = raw.strip()
-        if not line or line == "# Changelog":
-            close_list()
-            continue
-        if line.startswith("## "):
-            close_list()
-            if current:
-                sections.append("\n".join(current) + "</section>")
-                current = []
-            title = _inline_md(line[3:]).replace("—", "&mdash;")
-            current.append(f"<section>\n<h2>{title}</h2>")
-            continue
-        if line.startswith("- "):
-            if not in_list:
-                current.append('<ul class="list-clean">')
-                in_list = True
-            current.append(f"<li>{_inline_md(line[2:])}</li>")
-            continue
-        close_list()
-        current.append(f"<p>{_inline_md(line)}</p>")
-
-    close_list()
-    if current:
-        sections.append("\n".join(current) + "</section>")
-    if not sections:
-        return "<section><p>No release entries yet.</p></section>"
-    return "\n".join(sections)
-
-
 changelog_body = f"""<main>
 <article class="reading"><header class="page-intro"><p class="kicker">Changelog</p><h1>Version history</h1><p class="lead">A record of releases of the Reflective Report Writing Tutor toolkit.</p></header>
-{_render_changelog_sections()}
+<section>
+<h2>v{VERSION} &mdash; {LAST_UPDATED}</h2>
+<p>First public release.</p>
+<ul class="list-clean">
+<li>Two general libraries: Reflective Foundations and Reflective Frameworks.</li>
+<li>Three specialist libraries: NHS &amp; Healthcare (NMC), Medical (GMC / AoMRC), and US &amp; Academic (DEAL).</li>
+<li>Thirty tools in total, plus a combined master library.</li>
+<li>Strengthened no-ghost-writing rule: the tutor never invents the writer's experience, feelings, insight or learning.</li>
+<li>Anonymisation and confidentiality checks built into the healthcare and medical libraries, with a dedicated safety guide.</li>
+<li>Worked example pages for every tool, shown as chat transcripts using a separate chat stylesheet.</li>
+<li>Tutor and teacher guide, an educator case, and a ten-minute deployment check for confirming a tool refuses to ghost-write before classroom use.</li>
+<li>Source-material library of copy-ready practice passages, plus student guides for the reflective writing workflow and AI setup.</li>
+<li>A &ldquo;Try it&rdquo; page linking hosted ChatGPT and Gemini versions of the tutor, with a privacy and behaviour warning.</li>
+<li>File-based prompt source under <code>src/</code>: one Markdown file per tool, with pack manifests compiled by the build script.</li>
+</ul>
 <p class="small-note">Downloads: <a href="../{PL}/reflective_writing_tutor_mini_libraries.zip" download>all mini libraries (zip)</a> &middot; <a href="../{PL}/reflective_writing_tutor_master_library.md" download>master library</a>.</p>
-</article>
+</section></article>
 </main>"""
 write("changelog/index.html", page(f"Changelog | {BRAND}", changelog_body, base="../", body_class="reference"))
 

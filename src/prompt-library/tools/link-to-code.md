@@ -7,10 +7,9 @@ type: tool
 menu_number: 5
 run_policy: selected_only
 interaction_type: advisory tutoring
-tool_mode: interactive
 ---
 
-# NH5 — Link to the Code v1.1
+# NH5 — Link to the Code v1.0
 
 Apply `global-rules`. Run only this tool.
 

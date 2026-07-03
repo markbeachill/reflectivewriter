@@ -7,10 +7,9 @@ type: tool
 menu_number: 1
 run_policy: selected_only
 interaction_type: guided framework tutoring
-tool_mode: interactive
 ---
 
-# MD1 — Reflective Practitioner Entry v1.1
+# MD1 — Reflective Practitioner Entry v1.0
 
 Apply `global-rules`. Run only this tool.
 

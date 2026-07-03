@@ -7,10 +7,9 @@ type: tool
 menu_number: 4
 run_policy: selected_only
 interaction_type: guided framework tutoring
-tool_mode: interactive
 ---
 
-# FW4 — Brookfield's Four Lenses Coach v1.1
+# FW4 — Brookfield's Four Lenses Coach v1.0
 
 Apply `global-rules`. Run only this tool.
 

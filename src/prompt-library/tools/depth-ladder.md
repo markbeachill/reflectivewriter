@@ -7,10 +7,9 @@ type: tool
 menu_number: 4
 run_policy: selected_only
 interaction_type: structured review then tutoring
-tool_mode: tiered_review
 ---
 
-# RF4 — Depth Ladder v1.1
+# RF4 — Depth Ladder v1.0
 
 Apply `global-rules`. Run only this tool.
 

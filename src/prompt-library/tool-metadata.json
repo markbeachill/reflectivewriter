@@ -15,8 +15,7 @@
         "RF1",
         "Description Detox"
       ],
-      "interaction_type": "interactive tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "interactive tutoring"
     },
     {
       "id": "so-what-deepener",
@@ -34,8 +33,7 @@
         "So-What Deepener",
         "So What Deepener"
       ],
-      "interaction_type": "interactive tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "interactive tutoring"
     },
     {
       "id": "feelings-handled-well",
@@ -54,8 +52,7 @@
         "Feelings Handled Well",
         "feelings"
       ],
-      "interaction_type": "interactive tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "interactive tutoring"
     },
     {
       "id": "depth-ladder",
@@ -72,8 +69,7 @@
         "RF4",
         "Depth Ladder"
       ],
-      "interaction_type": "structured review then tutoring",
-      "tool_mode": "tiered_review"
+      "interaction_type": "structured review then tutoring"
     },
     {
       "id": "learning-into-action",
@@ -91,8 +87,7 @@
         "Learning into Action",
         "action"
       ],
-      "interaction_type": "interactive tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "interactive tutoring"
     },
     {
       "id": "reflective-voice",
@@ -110,8 +105,7 @@
         "Reflective Voice and Tense",
         "voice"
       ],
-      "interaction_type": "interactive tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "interactive tutoring"
     },
     {
       "id": "gibbs-cycle",
@@ -130,8 +124,7 @@
         "Gibbs' Reflective Cycle",
         "Gibbs Reflective Cycle"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     },
     {
       "id": "what-sowhat-nowwhat",
@@ -151,8 +144,7 @@
         "Driscoll",
         "Borton"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     },
     {
       "id": "kolb-cycle",
@@ -170,8 +162,7 @@
         "Kolb",
         "Kolb's Experiential Learning Cycle"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     },
     {
       "id": "brookfield-lenses",
@@ -189,8 +180,7 @@
         "Brookfield",
         "Four Lenses"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     },
     {
       "id": "choose-a-model",
@@ -208,8 +198,7 @@
         "Choose a Model",
         "which model"
       ],
-      "interaction_type": "advisory",
-      "tool_mode": "routing_helper"
+      "interaction_type": "advisory"
     },
     {
       "id": "anti-box-ticking",
@@ -227,8 +216,7 @@
         "Anti-Box-Ticking Check",
         "box ticking"
       ],
-      "interaction_type": "structured review then tutoring",
-      "tool_mode": "tiered_review"
+      "interaction_type": "structured review then tutoring"
     },
     {
       "id": "nmc-revalidation-account",
@@ -247,8 +235,7 @@
         "revalidation",
         "NMC Revalidation Reflective Account"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     },
     {
       "id": "placement-reflection",
@@ -266,8 +253,7 @@
         "placement",
         "Practice Placement Reflection"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     },
     {
       "id": "significant-event",
@@ -286,8 +272,7 @@
         "critical incident",
         "Significant Event Reflection"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     },
     {
       "id": "anonymisation-check",
@@ -307,8 +292,7 @@
         "confidentiality",
         "Anonymisation and Confidentiality Check"
       ],
-      "interaction_type": "structured review",
-      "tool_mode": "full_review"
+      "interaction_type": "structured review"
     },
     {
       "id": "link-to-code",
@@ -326,8 +310,7 @@
         "the Code",
         "Link to the Code"
       ],
-      "interaction_type": "advisory tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "advisory tutoring"
     },
     {
       "id": "reflective-discussion-prep",
@@ -345,8 +328,7 @@
         "reflective discussion",
         "Reflective Discussion Prep"
       ],
-      "interaction_type": "advisory tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "advisory tutoring"
     },
     {
       "id": "reflective-practitioner-entry",
@@ -365,8 +347,7 @@
         "appraisal",
         "Reflective Practitioner Entry"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     },
     {
       "id": "insight-builder",
@@ -384,8 +365,7 @@
         "insight",
         "Insight Builder"
       ],
-      "interaction_type": "interactive tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "interactive tutoring"
     },
     {
       "id": "anonymisation-disclosure",
@@ -404,8 +384,7 @@
         "disclosure",
         "Anonymisation and Disclosure Awareness"
       ],
-      "interaction_type": "structured review",
-      "tool_mode": "full_review"
+      "interaction_type": "structured review"
     },
     {
       "id": "significant-event-analysis",
@@ -424,8 +403,7 @@
         "complaint",
         "Significant Event and Feedback Reflection"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     },
     {
       "id": "tone-safety-check",
@@ -443,8 +421,7 @@
         "tone",
         "Tone and Safety Check"
       ],
-      "interaction_type": "structured review then tutoring",
-      "tool_mode": "tiered_review"
+      "interaction_type": "structured review then tutoring"
     },
     {
       "id": "capability-linkage",
@@ -463,8 +440,7 @@
         "curriculum",
         "Capability and Curriculum Linkage"
       ],
-      "interaction_type": "advisory tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "advisory tutoring"
     },
     {
       "id": "deal-model",
@@ -482,8 +458,7 @@
         "DEAL",
         "DEAL Model"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     },
     {
       "id": "service-learning",
@@ -502,8 +477,7 @@
         "civic",
         "Service-Learning Reflection"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     },
     {
       "id": "reflective-journal",
@@ -521,8 +495,7 @@
         "journal",
         "Reflective Journal"
       ],
-      "interaction_type": "interactive tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "interactive tutoring"
     },
     {
       "id": "link-to-outcomes",
@@ -541,8 +514,7 @@
         "objectives",
         "Link to Learning Outcomes"
       ],
-      "interaction_type": "advisory tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "advisory tutoring"
     },
     {
       "id": "eportfolio-statement",
@@ -561,8 +533,7 @@
         "portfolio statement",
         "ePortfolio Reflective Statement"
       ],
-      "interaction_type": "interactive tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "interactive tutoring"
     },
     {
       "id": "aha-moment",
@@ -581,8 +552,7 @@
         "aha moment",
         "Critical Incident Reflection"
       ],
-      "interaction_type": "guided framework tutoring",
-      "tool_mode": "interactive"
+      "interaction_type": "guided framework tutoring"
     }
   ]
 }
