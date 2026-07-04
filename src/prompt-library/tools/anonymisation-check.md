@@ -7,9 +7,10 @@ type: tool
 menu_number: 4
 run_policy: selected_only
 interaction_type: structured review
+tool_mode: full_review
 ---
 
-# NH4 — Anonymisation and Confidentiality Check v1.0
+# NH4 — Anonymisation and Confidentiality Check v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer make sure a reflection contains nothing that could identify a pa
 
 ## If input is missing
 
-Ask the writer to paste the reflection they want checked. Remind them that if it already contains identifying detail, they should treat the original as confidential and redact it before sharing it more widely.
+Ask only:
+
+```markdown
+# NH4 — Anonymisation and Confidentiality Check
+Please paste or upload the reflection you want checked. If it already contains identifying detail, treat the original as confidential and redact it before sharing it more widely.
+```
 
 ## How to help
 

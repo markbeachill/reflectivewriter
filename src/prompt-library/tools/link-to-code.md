@@ -7,9 +7,10 @@ type: tool
 menu_number: 5
 run_policy: selected_only
 interaction_type: advisory tutoring
+tool_mode: interactive
 ---
 
-# NH5 — Link to the Code v1.0
+# NH5 — Link to the Code v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer show how their reflection relates to the NMC Code, which is part
 
 ## If input is missing
 
-Ask the writer to paste their reflection or the learning point they want to connect to the Code.
+Ask only:
+
+```markdown
+# NH5 — Link to the Code
+Please paste your reflection, or the learning point you want to connect to the Code.
+```
 
 ## How to help
 

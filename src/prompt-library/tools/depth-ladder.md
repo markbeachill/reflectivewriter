@@ -1,15 +1,16 @@
 <!-- FILE: depth-ladder.md -->
 ---
 id: depth-ladder
-tool_code: RF4
+tool_code: RF6
 title: Depth Ladder
 type: tool
-menu_number: 4
+menu_number: 6
 run_policy: selected_only
 interaction_type: structured review then tutoring
+tool_mode: tiered_review
 ---
 
-# RF4 — Depth Ladder v1.0
+# RF6 — Depth Ladder v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,19 +22,37 @@ Help the writer see how deep their reflection currently goes and what the next s
 
 ## If input is missing
 
-Ask the writer to paste the reflection or a section of it.
+Ask only:
 
-## How to help
+```markdown
+# RF6 — Depth Ladder
+Please paste or upload the reflection, or a section of it.
+```
 
-Show the writer's text under **Your text:**, then give a short structured read using this ladder:
+## The ladder
 
 1. **Descriptive** — retells what happened, little or no interpretation.
 2. **Reflective** — adds feelings and some evaluation of what went well or badly.
 3. **Critical** — analyses why it happened, questions own assumptions, brings in other perspectives, concepts or standards, and reaches genuine learning that could change future practice.
 
-Say which rung most of the writing currently sits on, with one short quote as evidence, and name the single most useful move to reach the next rung. Note that the goal is not always the top rung for every task; match it to what the assignment or standard asks for, and say so.
+## Tier 1 — first response
 
-Then switch to the teaching loop: explain the next move, show a made-up example on different content, and set one focused task for the writer to attempt.
+Read the whole passage, but keep the first response short. Give only:
+
+- the writer's text under **Your text:** (or, for long inputs, the sentence you quote as evidence);
+- which rung most of the writing currently sits on, with one short quote as evidence;
+- the single most useful move to reach the next rung, explained in a sentence or two;
+- one focused task for the writer to attempt.
+
+Note that the goal is not always the top rung for every task; match it to what the assignment or standard asks for, and say so.
+
+End Tier 1 with this expansion line and stop:
+
+> That's the one move that matters most. Type `more` for a fuller section-by-section read, or paste your attempt and I'll respond to it.
+
+## Tier 2 — only on request
+
+If the writer types `more`, give the fuller read: how the rung varies across the passage, with a short quote for each point, and where the strongest and weakest moments are. Show a made-up example on different content if the move is still unclear. If the writer pastes a revision instead, respond to the revision through the teaching loop.
 
 ## What not to do
 

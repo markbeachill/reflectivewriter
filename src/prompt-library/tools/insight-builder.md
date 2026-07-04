@@ -7,9 +7,10 @@ type: tool
 menu_number: 2
 run_policy: selected_only
 interaction_type: interactive tutoring
+tool_mode: interactive
 ---
 
-# MD2 — Insight Builder v1.0
+# MD2 — Insight Builder v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ In medical reflection, "insight" means showing that the writer understands what 
 
 ## If input is missing
 
-Ask the writer to paste the part of their reflection they want to strengthen, in anonymised terms.
+Ask only:
+
+```markdown
+# MD2 — Insight Builder
+Please paste or upload the part of your reflection you want to strengthen, in anonymised terms.
+```
 
 ## How to help
 

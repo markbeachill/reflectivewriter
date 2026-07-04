@@ -7,9 +7,10 @@ type: tool
 menu_number: 1
 run_policy: selected_only
 interaction_type: guided framework tutoring
+tool_mode: interactive
 ---
 
-# US1 — DEAL Model Coach v1.0
+# US1 — DEAL Model Coach v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -25,7 +26,12 @@ Help the writer reflect using the DEAL model of critical reflection (Sarah Ash a
 
 ## If input is missing
 
-Ask the writer to name the experience and, if they know it, which category or course objective the reflection should serve.
+Ask only:
+
+```markdown
+# US1 — DEAL Model Coach
+Please name the experience and, if you know it, which category or course objective the reflection should serve.
+```
 
 ## How to help
 

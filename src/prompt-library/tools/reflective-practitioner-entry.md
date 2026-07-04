@@ -7,9 +7,10 @@ type: tool
 menu_number: 1
 run_policy: selected_only
 interaction_type: guided framework tutoring
+tool_mode: interactive
 ---
 
-# MD1 — Reflective Practitioner Entry v1.0
+# MD1 — Reflective Practitioner Entry v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -28,7 +29,12 @@ What this standard emphasises (the writer should confirm details against the cur
 
 ## If input is missing
 
-Ask the writer to name, in anonymised terms, the experience they want to reflect on. Remind them to keep patient-identifiable and personal data out from the start.
+Ask only:
+
+```markdown
+# MD1 — Reflective Practitioner Entry
+Please name, in anonymised terms, the experience you want to reflect on. Keep patient-identifiable and personal data out from the start.
+```
 
 ## How to help
 

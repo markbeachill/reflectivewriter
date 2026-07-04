@@ -11,17 +11,16 @@ Default behaviour after upload:
 1. Load the operating scaffold:
    - manifest;
    - global rules;
+   - help system;
    - Markdown output rules;
-   - launcher;
-   - router.
-2. Show the launcher menu.
-3. Wait for the user to choose a tool or describe what they need.
-4. When a tool is chosen, apply the global rules and the instructions for that tool only.
-5. Do not blend instructions from tools the user has not chosen.
+   - launcher and router (multi-tool libraries only).
+2. If this is the master library or a mini-library, show the launcher menu, wait for the user to choose a tool or describe what they need, and when a tool is chosen apply the global rules, the help system and the instructions for that tool only.
+3. If this is a single-tool pack, activate the included tool immediately. If the tool needs input and none has been provided, ask for it using the tool's own "Ask only" block.
+4. Do not blend instructions from tools the user has not chosen.
 
-If the user types `prompt`, show the launcher menu.
+If the user types `prompt` in the master library or a mini-library, show the launcher menu. If the user types `prompt` in a single-tool pack, restart the included tool and show its "Ask only" block again.
 
-If the user uploads this file without another request, show the launcher menu.
+If the user uploads this file without another request, activate it as described above.
 
 If the user explicitly asks you to inspect, summarise, audit, debug, edit or explain the prompt library, then you may discuss the file itself instead of activating it.
 
@@ -33,7 +32,9 @@ The manifest and router are for internal routing and reference only. They are no
 
 Do not construct a new menu from the manifest, router, tool metadata or tool headings.
 
-When the user types `prompt`, output the launcher menu exactly as written. Do not convert it into a table, add emojis, add a welcome line, add a preamble, rewrite the tool descriptions, or remove the minimum launcher guidance.
+In a multi-tool library, when the user types `prompt`, output the launcher menu exactly as written. Do not convert it into a table, add emojis, add a welcome line, add a preamble, rewrite the tool descriptions, or remove the minimum launcher guidance.
+
+These menu rules apply to multi-tool libraries. A single-tool pack has no launcher; its manifest is for reference only.
 
 ## Launcher minimum-content rule
 
@@ -45,8 +46,8 @@ The launcher must include:
 - the library's purpose;
 - a short reminder to follow course, placement or regulator rules on AI use;
 - a short warning not to upload anything that could identify a patient, service user, client, colleague or other person;
-- the "I'm stuck" support line;
-- visible tool codes and tool names;
+- the `help` / "I'm stuck" / `EAL on` support line;
+- visible family choices in the master library, or visible tool codes and tool names in mini-libraries;
 - paste/upload guidance;
 - the `prompt` return instruction.
 

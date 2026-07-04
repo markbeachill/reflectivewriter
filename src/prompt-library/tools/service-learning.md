@@ -7,9 +7,10 @@ type: tool
 menu_number: 2
 run_policy: selected_only
 interaction_type: guided framework tutoring
+tool_mode: interactive
 ---
 
-# US2 — Service-Learning Reflection v1.0
+# US2 — Service-Learning Reflection v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer reflect on a service-learning or community-engaged experience, c
 
 ## If input is missing
 
-Ask the writer to name the experience and what their course wants the reflection to focus on.
+Ask only:
+
+```markdown
+# US2 — Service-Learning Reflection
+Please name the experience and what your course wants the reflection to focus on.
+```
 
 ## How to help
 

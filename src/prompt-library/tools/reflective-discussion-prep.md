@@ -7,9 +7,10 @@ type: tool
 menu_number: 6
 run_policy: selected_only
 interaction_type: advisory tutoring
+tool_mode: interactive
 ---
 
-# NH6 — Reflective Discussion Prep v1.0
+# NH6 — Reflective Discussion Prep v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer get ready for the reflective discussion that revalidation requir
 
 ## If input is missing
 
-Ask the writer which of their accounts they would like to prepare to discuss, in anonymised terms.
+Ask only:
+
+```markdown
+# NH6 — Reflective Discussion Prep
+Which of your accounts would you like to prepare to discuss? Describe it in anonymised terms.
+```
 
 ## How to help
 

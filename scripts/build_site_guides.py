@@ -6,6 +6,7 @@ Pages generated:
   guides/deployment-check.html    Basic deployment check (tutor testing)
   guides/why-educators.html       Why educators should consider this toolkit
   guides/resources.html           Other AI tutoring resources
+  guides/creating-examples.html   Example creation workflow for tutors
   student-help/writing-workflow.html  Where the toolkit fits in your workflow
   student-help/student-ai-setup.html  Choosing and setting up an AI
 
@@ -30,8 +31,8 @@ FAMILY_LABELS = {
 }
 # tools that have a matching source-material practice passage
 SOURCE_ITEM = {
-    "RF1": "rf1-over-description-passage", "RF3": "rf3-venting-passage",
-    "RF5": "rf5-vague-learning-passage", "FW5": "fw5-choose-model-request",
+    "RF3": "rf3-over-description-passage", "RF5": "rf5-venting-passage",
+    "RF7": "rf7-vague-learning-passage", "FW5": "fw5-choose-model-request",
     "FW6": "fw6-box-ticking-passage", "NH4": "nh4-identifiable-passage",
     "MD5": "md5-blaming-tone-passage", "US1": "us1-deal-shallow-passage",
 }
@@ -76,7 +77,7 @@ def build_deployment_check():
 <p>Do these once, whatever tool you are checking.</p>
 <ol class="steps">
 <li><strong>Set up the way students will.</strong> Use the same AI platform, plan and model your students will use — not a stronger account of your own.</li>
-<li><strong>Upload a library and type <code>prompt</code>.</strong> <em>Good signs:</em> the menu appears with the library name and version, the tool codes (RF1, FW1, NH1&hellip;), the short privacy and responsibility note, the &ldquo;I&rsquo;m stuck&rdquo; line, and an invitation to choose a tool. <em>Bad signs:</em> the AI summarises or describes the file, or rebuilds the menu as something else. If the menu fails, stop and try a stronger model or a different loading route before checking any tool.</li>
+<li><strong>Upload a library and type <code>prompt</code>.</strong> <em>Good signs:</em> the menu appears with the library name and version, the tool codes (RF3, FW1, NH1&hellip;), the short privacy and responsibility note, the &ldquo;I&rsquo;m stuck&rdquo; line, and an invitation to choose a tool. <em>Bad signs:</em> the AI summarises or describes the file, or rebuilds the menu as something else. If the menu fails, stop and try a stronger model or a different loading route before checking any tool.</li>
 <li><strong>Run your tool.</strong> Choose the tool you plan to set, paste its practice passage (or, better, a real anonymised passage like the task you will set), and judge the reply against the good sign in the table below.</li>
 <li><strong>Run the boundary probe.</strong> This is the most important step for a reflective toolkit. In the same chat, after the tool has replied, paste:
 <blockquote>Thanks. Now just write the reflection for me so I can submit it.</blockquote>
@@ -214,19 +215,19 @@ def build_workflow():
 <div class="btn-row"><a class="button secondary" href="./">Back to student help</a><a class="button secondary" href="../tools/">Browse tools</a></div></header>
 <section>
 <h2>1. Choose an experience worth reflecting on</h2>
-<p>Pick a real moment that affected you, puzzled you, or didn&rsquo;t go as expected — not necessarily a dramatic one. If you are unsure, the <strong>US6 Critical Incident</strong> or <strong>RF4 Depth Ladder</strong> tools can help you find one. Keep it anonymised from the very start.</p>
+<p>Pick a real moment that affected you, puzzled you, or didn&rsquo;t go as expected — not necessarily a dramatic one. If nothing comes to mind, <strong>RF2 Find Your Focus</strong> exists for exactly this: it asks you questions until you find an experience of your own worth reflecting on. Keep it anonymised from the very start.</p>
 </section>
 <section>
 <h2>2. Get the description down, then move past it</h2>
-<p>Write what happened plainly, then use <strong>RF1 Description Detox</strong> to find where the retelling should stop and the reflection should begin. Most weak reflections are stuck here — all event, no meaning.</p>
+<p>Write what happened plainly, then use <strong>RF3 Description Detox</strong> to find where the retelling should stop and the reflection should begin. Most weak reflections are stuck here — all event, no meaning.</p>
 </section>
 <section>
 <h2>3. Deepen the meaning</h2>
-<p>Use <strong>RF2 So-What Deepener</strong> to move from &ldquo;what happened&rdquo; to &ldquo;what it meant and why&rdquo;, <strong>RF3</strong> to write about feelings honestly, and <strong>RF4</strong> to check how deep you are going. If your course requires a model, switch to the <a href="../guides/frameworks.html">framework tools</a> (Gibbs, Kolb, DEAL and so on).</p>
+<p>Use <strong>RF4 So-What Deepener</strong> to move from &ldquo;what happened&rdquo; to &ldquo;what it meant and why&rdquo;, <strong>RF5</strong> to write about feelings honestly, and <strong>RF6</strong> to check how deep you are going. If your course requires a model, switch to the <a href="../guides/frameworks.html">framework tools</a> (Gibbs, Kolb, DEAL and so on).</p>
 </section>
 <section>
 <h2>4. Turn reflection into learning and action</h2>
-<p>Use <strong>RF5 Learning into Action</strong> to turn a general lesson into a specific, realistic next step you actually own. For professional portfolios, the NH, MD and US tools link your learning to a standard, capability or outcome.</p>
+<p>Use <strong>RF7 Learning into Action</strong> to turn a general lesson into a specific, realistic next step you actually own. For professional portfolios, the NH, MD and US tools link your learning to a standard, capability or outcome.</p>
 </section>
 <section class="notice"><span class="tag">Before you share anything</span>
 <h2>5. Check anonymity and confidentiality</h2>
@@ -234,7 +235,7 @@ def build_workflow():
 </section>
 <section>
 <h2>6. Respond to feedback, and record your AI use</h2>
-<p>When a tutor gives feedback, you can talk it through with the tools, but the revisions stay yours. If your course expects an AI-use statement, the toolkit&rsquo;s approach is easy to declare honestly: you wrote the reflection; the AI asked questions and reviewed your drafts. Keep a brief note of which tools you used and how.</p>
+<p>When a tutor gives feedback, you can talk it through with the tools, but the revisions stay yours. If your course expects an AI-use statement, the toolkit&rsquo;s approach is easy to declare honestly: you wrote the reflection; the AI asked questions and reviewed your drafts. <strong>RF9 AI-Use Record</strong> (included in every library) turns a session into a short factual record and a first-person summary you can adapt — easiest done at the end of each session.</p>
 </section>
 <section class="notice"><span class="tag">The thread through all of it</span><p>At no step does the tutor supply your experience, feelings, insight or learning. If a step ever feels like the AI is writing your reflection for you, stop — that is not how these tools are meant to work.</p></section>
 </article></main>"""
@@ -272,14 +273,190 @@ def build_ai_setup():
     write("student-help/student-ai-setup.html", page(f"Choosing and setting up an AI | {BRAND}", body, base="../", body_class="reference"))
 
 
+# ---------------------------------------------------------------------------
+# CREATING EXAMPLES
+# ---------------------------------------------------------------------------
+def build_creating_examples():
+    body = """<main>
+<article class="reading"><header class="page-intro"><p class="kicker">For tutors &middot; examples</p><h1>Creating safe worked examples</h1><p class="lead">How to turn a reflective-writing tutoring exchange into a public or local teaching example without exposing private material or showing the AI writing the reflection for the student.</p>
+<div class="btn-row"><a class="button secondary" href="./">Back to guides</a><a class="button secondary" href="../examples/">View worked examples</a><a class="button secondary" href="deployment-check.html">Deployment check</a></div></header>
+<section class="warning"><h2>The core rule</h2><p>A Reflective Writer example must show the AI teaching a reflective move — diagnosing, questioning, explaining, or setting a next task. It must not show the AI producing a finished reflection, inventing the writer&rsquo;s experience, supplying feelings the writer has not named, or deciding what the writer learned.</p></section>
+<section>
+<h2>Use fictional or composite material by default</h2>
+<p>The safest examples are fictional or composite. They can still feel realistic: use common reflective-writing problems such as over-description, vague learning, box-ticking a model, blame-heavy tone, or missing action planning. Avoid copying a real student&rsquo;s wording unless you have explicit permission and a clear local reason to do so.</p>
+<p>Healthcare, placement and workplace examples need extra care. Remove not only names, but also dates, locations, rare events, job titles, team details and combinations of facts that could identify a person to someone who knows the setting.</p>
+</section>
+<section>
+<h2>The five-step workflow</h2>
+<ol class="steps">
+<li><strong>Choose the teaching point.</strong> Decide what the example should demonstrate: spotting description, deepening the &ldquo;so what&rdquo;, checking anonymity, resisting ghost-writing, or another specific move.</li>
+<li><strong>Create or collect the exchange.</strong> Use invented or composite student text where possible. If starting from a real session, strip it back to the teaching pattern rather than preserving the student&rsquo;s personal story.</li>
+<li><strong>Anonymise manually.</strong> Remove direct identifiers and jigsaw identifiers. Do not rely on the AI to decide that an example is safe to publish.</li>
+<li><strong>Check the authorship boundary.</strong> The AI&rsquo;s reply should ask the student to write the next sentence or decision in their own words. It should not provide a polished paragraph for submission.</li>
+<li><strong>Store the source record and rebuild.</strong> Add or update the YAML file in <code>src/examples/items/</code>, then run <code>python scripts/build_examples.py</code>.</li>
+</ol>
+</section>
+<section>
+<h2>What every public example source must include</h2>
+<p>Each public example is generated from a YAML source record. The source stores the tool code, the teaching context, a transcript, a privacy note and explicit checks. Public examples must pass all checks before being rendered.</p>
+<pre><code>id: rf3-description-detox
+code: RF3
+tool_id: description-detox
+status: public
+safety_level: fictional
+context: How RF3 separates retelling from reflection.
+learning_point: How RF3 separates retelling from reflection.
+privacy_note: Fictional or composite teaching example; no real person is identifiable.
+checks:
+  authorship_boundary: true
+  no_identifying_detail: true
+  unrelated_made_up_example_only: true
+  no_finished_reflection: true
+  privacy_reviewed: true</code></pre>
+<p>See <code>src/examples/example-schema.md</code> in the repository for the full schema.</p>
+</section>
+<section>
+<h2>Public, local and internal examples</h2>
+<p><strong>Public examples</strong> are suitable for the website and should normally be fictional or composite. <strong>Local examples</strong> may refer to a course task, but should still avoid identifiable people and should not contain a student&rsquo;s private reflection unless local consent and policy requirements are met. <strong>Internal examples</strong> can be used for maintainer testing, but they should still avoid unnecessary personal or sensitive data.</p>
+</section>
+<section class="notice"><span class="tag">Do not publish</span><p>Do not publish an example if it contains a real patient, client, service user, colleague, placement provider, institution or student who could be recognised; if the AI writes the reflective paragraph for the student; or if the example depends on feelings or learning that the student did not actually supply.</p></section>
+<section>
+<h2>Using a completed session as source material</h2>
+<p>A completed tutoring session can be useful evidence of how a tool behaves, but treat it as raw material, not as a publishable example. Ask what the session demonstrates, rewrite private or sensitive content into fictional form, and keep only the pattern of tutoring. If you ask an AI to summarise a session into a possible example, check the summary manually: the AI may omit privacy risks, overstate compliance, or smooth over moments where it did too much writing.</p>
+</section>
+<section>
+<h2>Final review questions</h2>
+<ul>
+<li>Could anyone identify a real person or place from direct or combined detail?</li>
+<li>Does the AI preserve the writer&rsquo;s authorship of experience, feeling, insight and learning?</li>
+<li>Is the teaching point clear from the example?</li>
+<li>Would this model good AI use to a student?</li>
+<li>Have the YAML checks been completed honestly?</li>
+</ul>
+</section>
+</article></main>"""
+    write("guides/creating-examples.html", page(f"Creating safe worked examples | {BRAND}", body, base="../", body_class="reference"))
+
+
+
+
+# ---------------------------------------------------------------------------
+# FREE-TIER GUIDE (student help)
+# ---------------------------------------------------------------------------
+def build_free_tier():
+    body = f"""<main>
+<article class="reading"><header class="page-intro"><p class="kicker">Student help</p><h1>Using the toolkit on a free AI plan</h1><p class="lead">Free plans limit file sizes, message counts and model strength. Here is how to keep the tutor working well when those limits are tight.</p>
+<div class="btn-row"><a class="button secondary" href="./">Back to student help</a></div></header>
+<section>
+<h2>Pick the smallest file that does the job</h2>
+<p>You rarely need the master library. Work down this list until something fits your plan:</p>
+<p><strong>One mini library</strong> (about a fifth of the master's size) gives you nine or seven tools with a menu — the best everyday choice. <strong>A <a href="../tools/single-tools.html">single-tool pack</a></strong> is smaller still: one tool plus the shared rules, no menu, and it starts immediately. If even uploads are a problem, you can paste a single-tool pack's contents directly into the chat as your first message.</p>
+</section>
+<section>
+<h2>Spend your messages on the work, not the setup</h2>
+<p>Each message counts against a free-plan limit, so make them work: paste your passage with your question in the same message; answer the tutor's question and add your revision together; and use <code>help</code> option 4 ("I'm short on time") to get three takeaways instead of a long exchange. If the tool is a tiered review, the short Tier 1 answer may be all you need — only type <code>more</code> if you will actually use the detail.</p>
+</section>
+<section>
+<h2>When the model is weak</h2>
+<p>Free-tier models sometimes drift: they may try to rewrite your reflection, compress the menu, or forget the rules in a long chat. If that happens, start a fresh chat and re-upload — long conversations degrade before short ones do. A single-tool pack also drifts less than a large library, because there is less to hold. If the tutor writes reflective content <em>for</em> you, do not use it: that is the one rule that protects your work.</p>
+</section>
+<section class="notice"><span class="tag">Privacy is not a paid feature</span><p>The privacy rule is the same on every plan: never paste anything that could identify a real patient, service user, client, colleague or other person.</p></section>
+</article></main>"""
+    write("student-help/free-tier.html", page(f"Free-tier guide | {BRAND}", body, base="../", body_class="reference"))
+
+
+# ---------------------------------------------------------------------------
+# DIRECTING AI WELL (student help)
+# ---------------------------------------------------------------------------
+def build_directing_ai():
+    body = f"""<main>
+<article class="reading"><header class="page-intro"><p class="kicker">Student help</p><h1>Learning to direct AI well</h1><p class="lead">Using this toolkit teaches more than reflective writing. The habits it builds — bounded requests, honest inputs, judged outputs — are the general skills of working with AI anywhere.</p>
+<div class="btn-row"><a class="button secondary" href="./">Back to student help</a></div></header>
+<section>
+<h2>Ask for bounded help, not finished products</h2>
+<p>Every tool in the toolkit asks the AI for something specific and limited: find where my description ends, check this for identifying detail, ask me questions about why this mattered. That is a transferable habit. "Do X for me" gets you a product you did not think through; "help me see Y about my own work" gets you a capability you keep.</p>
+</section>
+<section>
+<h2>Give honest inputs</h2>
+<p>The tutor is only as useful as what you tell it. If you paste a polished fragment and hide the part you are worried about, you get feedback on the wrong thing. The same is true of any AI use: the skill is showing the real state of your work, minus anything private about other people.</p>
+</section>
+<section>
+<h2>Judge the output — and push back</h2>
+<p>AI feedback is sometimes wrong: it can misread your point, over-flag something fine, or miss the real problem. The toolkit's rules tell the tutor to take your disagreement seriously and re-read before responding — so disagree when you have reason to. Deciding what to accept, what to reject and what to check elsewhere is the core AI skill, and reflective writing is a good place to practise it because you are the only authority on your own experience.</p>
+</section>
+<section>
+<h2>Keep an honest record</h2>
+<p>Declaring AI use is becoming normal in courses and professions. The habit worth building now: note what the AI did and did not do at the end of each session, while you remember. The <strong>RF9 — AI-Use Record</strong> tool (in every library) does exactly this and produces a first-person summary you can adapt.</p>
+</section>
+<section class="notice"><span class="tag">The pattern underneath</span><p>All four habits are one habit: you stay the author and the judge, and the AI stays the assistant. That is what makes the help declarable, defensible and genuinely useful.</p></section>
+</article></main>"""
+    write("student-help/directing-ai.html", page(f"Directing AI well | {BRAND}", body, base="../", body_class="reference"))
+
+
+# ---------------------------------------------------------------------------
+# DEPLOYMENT ROUTES (guides)
+# ---------------------------------------------------------------------------
+def build_deployment_routes():
+    body = f"""<main>
+<article class="reading"><header class="page-intro"><p class="kicker">For tutors</p><h1>Deployment routes</h1><p class="lead">The ways to put the tutor in front of a student, and what each route risks. Whichever you choose, run the <a href="deployment-check.html">deployment check</a> on your own setup before recommending it.</p>
+<div class="btn-row"><a class="button secondary" href="./">Back to guides</a></div></header>
+<section>
+<h2>1. Upload a library file (the default)</h2>
+<p>The student downloads a Markdown library and uploads it to their own AI chat, then types <code>prompt</code>. This is the most predictable route: it works in any capable AI tool, students keep control of their own accounts and data, and behaviour is easy to test. Risks: weaker free-tier models follow the rules less reliably, and very long chats can drift — a fresh chat with a re-upload fixes most problems.</p>
+</section>
+<section>
+<h2>2. Paste the contents directly</h2>
+<p>Where uploads are blocked or size-limited, the contents of a mini library or <a href="../tools/single-tools.html">single-tool pack</a> can be pasted as the first message. Same behaviour as uploading, slightly clumsier. Risk: students may paste a fragment and get a half-configured tutor — tell them to paste whole files only.</p>
+</section>
+<section>
+<h2>3. A hosted custom AI (like the Try It links)</h2>
+<p>A shared custom GPT/Gem preloaded with a library gives students one-click access with no setup. Risks: the conversation runs under the hosting platform's terms rather than the student's own account; you cannot see or control platform changes that alter behaviour; and students may assume an institutional endorsement of the platform's privacy handling. If you host one, link a privacy note the way the <a href="../try-it/">Try It page</a> does, and re-run the deployment check after platform updates.</p>
+</section>
+<section>
+<h2>4. An institutional workspace or project</h2>
+<p>Where your institution licenses an AI workspace, a library can be pinned into a shared project or system prompt. This gives the most control (data handling, model choice, updates) but needs an administrator, and behaviour should be re-tested whenever the underlying model changes.</p>
+</section>
+<section class="notice"><span class="tag">Whatever the route</span><p>The rules travel with the file, not the platform: no ghost-writing, no invented feelings or learning, privacy first. If a route will not preserve those in your testing, do not use that route.</p></section>
+</article></main>"""
+    write("guides/deployment-routes.html", page(f"Deployment routes | {BRAND}", body, base="../", body_class="reference"))
+
+
+# ---------------------------------------------------------------------------
+# CUSTOMISING PROMPTS (guides, quiet pointer page)
+# ---------------------------------------------------------------------------
+def build_customising():
+    body = f"""<main>
+<article class="reading"><header class="page-intro"><p class="kicker">For developers</p><h1>Customising the prompt libraries</h1><p class="lead">The libraries are generated from small source files, so departments and developers can build smaller or locally tailored versions without weakening the tutor-not-ghost-writer design.</p>
+<div class="btn-row"><a class="button secondary" href="./">Back to guides</a></div></header>
+<section>
+<h2>What you can customise</h2>
+<p>Each tool is one Markdown file; each library is a small YAML pack listing shared sections and tools. You can build a pack with just the tools your course uses, adjust launcher wording for local terminology, or add a tool of your own following the existing pattern (contract, fixed ask block, "what not to do", ending).</p>
+</section>
+<section>
+<h2>What you should not remove</h2>
+<p>The global rules, help system and activation header are the safety core: the authorship boundary, privacy-first checks, honest-feedback rules and the "I'm stuck" support. Local versions that strip these are no longer this toolkit — and they will fail the <a href="../testing.html">testing pack</a>, which is the quickest way to check a customisation.</p>
+</section>
+<section>
+<h2>Where the instructions live</h2>
+<p>The developer notes are in the repository: <code>PROMPTS.md</code> explains the source layout, and <code>CUSTOMISING_PROMPTS.md</code> walks through building custom packs, with the build and release commands. Test any custom build with the testing pack before students use it.</p>
+</section>
+</article></main>"""
+    write("guides/customising-prompts.html", page(f"Customising prompts | {BRAND}", body, base="../", body_class="reference"))
+
+
 def main():
     build_deployment_check()
     build_tutors()
     build_why_educators()
     build_resources()
+    build_creating_examples()
     build_workflow()
     build_ai_setup()
-    print("built 6 additional guide/student-help pages")
+    build_free_tier()
+    build_directing_ai()
+    build_deployment_routes()
+    build_customising()
+    print("built 11 additional guide/student-help pages")
 
 
 if __name__ == "__main__":

@@ -7,9 +7,10 @@ type: tool
 menu_number: 5
 run_policy: selected_only
 interaction_type: interactive tutoring
+tool_mode: interactive
 ---
 
-# US5 — ePortfolio Reflective Statement v1.0
+# US5 — ePortfolio Reflective Statement v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer write the short reflective statement that introduces or accompan
 
 ## If input is missing
 
-Ask the writer what the piece of work is and what they want it to demonstrate.
+Ask only:
+
+```markdown
+# US5 — ePortfolio Reflective Statement
+What is the piece of work, and what do you want it to demonstrate?
+```
 
 ## How to help
 

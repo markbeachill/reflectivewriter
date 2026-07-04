@@ -1,15 +1,16 @@
 <!-- FILE: reflective-voice.md -->
 ---
 id: reflective-voice
-tool_code: RF6
+tool_code: RF8
 title: Reflective Voice and Tense
 type: tool
-menu_number: 6
+menu_number: 8
 run_policy: selected_only
 interaction_type: interactive tutoring
+tool_mode: interactive
 ---
 
-# RF6 — Reflective Voice and Tense v1.0
+# RF8 — Reflective Voice and Tense v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Reflective writing has its own voice. It is usually first person ("I"), honest, 
 
 ## If input is missing
 
-Ask the writer to paste a short passage of their reflective writing.
+Ask only:
+
+```markdown
+# RF8 — Reflective Voice and Tense
+Please paste a short passage of your reflective writing.
+```
 
 ## How to help
 

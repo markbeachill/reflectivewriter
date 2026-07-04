@@ -7,9 +7,10 @@ type: tool
 menu_number: 4
 run_policy: selected_only
 interaction_type: guided framework tutoring
+tool_mode: interactive
 ---
 
-# FW4 — Brookfield's Four Lenses Coach v1.0
+# FW4 — Brookfield's Four Lenses Coach v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -26,7 +27,12 @@ Help the writer reflect using Stephen Brookfield's four lenses, which examine an
 
 ## If input is missing
 
-Ask the writer to name the experience in one or two anonymised sentences.
+Ask only:
+
+```markdown
+# FW4 — Brookfield's Four Lenses Coach
+Please name the experience you want to reflect on, in one or two anonymised sentences.
+```
 
 ## How to help
 

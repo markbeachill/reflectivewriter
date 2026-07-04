@@ -1,15 +1,16 @@
 <!-- FILE: description-detox.md -->
 ---
 id: description-detox
-tool_code: RF1
+tool_code: RF3
 title: Description Detox
 type: tool
-menu_number: 1
+menu_number: 3
 run_policy: selected_only
 interaction_type: interactive tutoring
+tool_mode: interactive
 ---
 
-# RF1 — Description Detox v1.0
+# RF3 — Description Detox v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Most reflective writing that feels weak is too descriptive: it retells the event
 
 ## If input is missing
 
-Ask the writer to paste a paragraph or short passage from their reflective writing, and one line on the context (for example "first-year nursing placement reflection" or "a reflective essay for an education module").
+Ask only:
+
+```markdown
+# RF3 — Description Detox
+Please paste or upload a paragraph or short passage of your reflective writing, plus one line of context (for example "first-year nursing placement reflection" or "a reflective essay for an education module").
+```
 
 ## How to help
 

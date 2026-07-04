@@ -1,0 +1,26 @@
+id: rf2-find-your-focus
+code: RF2
+tool_id: find-your-focus
+title: RF2 — Find Your Focus worked example
+status: public
+safety_level: fictional
+context: How RF2 helps a writer with nothing written choose one experience worth reflecting on.
+learning_point: The writer supplies every candidate experience; the tutor only asks and helps them choose.
+privacy_note: Fictional or composite teaching example; no real person, placement, patient, service user, colleague or institution is identifiable.
+transcript:
+- role: tutor
+  html: <h2>RF2 — Find Your Focus</h2><p>Tell me the task in one line (for example "a placement reflection" or "a reflective essay for an education module"), and roughly what period or setting it should draw on. Keep everything anonymised.</p>
+- role: student
+  html: <p>A reflective piece for my teaching course, drawing on this term's school placement. Honestly nothing dramatic happened, so I don't know what to write about.</p>
+- role: tutor
+  html: '<p>Nothing dramatic is fine — ordinary moments usually reflect better than crises, because there''s more of you in them. Two questions, take whichever is easier:</p><p>Was there a lesson or a moment this term that has stayed on your mind, even in a small way? Or a moment where something didn''t go the way you expected?</p>'
+- role: student
+  html: <p>There was one lesson where I'd planned a group activity and one group just wouldn't engage. I ended up standing next to them for most of it. I keep thinking about it.</p>
+- role: tutor
+  html: '<p>That''s a strong candidate, and the fact you keep thinking about it is the giveaway — unresolved moments carry the most learning. Quick test: it''s specific (one lesson, one group), it''s yours (your plan, your decision to stand there), and there''s clearly something unfinished in it.</p><p>Try stating the focus in one anonymised sentence, something like the shape "the lesson where a group didn''t engage with my planned activity and I wasn''t sure how to respond" — but in your own words. Then, if your course requires a model, take it to a framework coach; if you''re writing freely, RF4 will help you work out why that moment mattered.</p>'
+checks:
+  authorship_boundary: true
+  no_identifying_detail: true
+  unrelated_made_up_example_only: true
+  no_finished_reflection: true
+  privacy_reviewed: true

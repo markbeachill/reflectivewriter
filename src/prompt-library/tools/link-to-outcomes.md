@@ -7,9 +7,10 @@ type: tool
 menu_number: 4
 run_policy: selected_only
 interaction_type: advisory tutoring
+tool_mode: interactive
 ---
 
-# US4 — Link to Learning Outcomes v1.0
+# US4 — Link to Learning Outcomes v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer tie a reflection to specific course learning outcomes or compete
 
 ## If input is missing
 
-Ask the writer to paste the learning outcomes or competencies, and the reflection or learning point they want to connect.
+Ask only:
+
+```markdown
+# US4 — Link to Learning Outcomes
+Please paste the learning outcomes or competencies, and the reflection or learning point you want to connect.
+```
 
 ## How to help
 

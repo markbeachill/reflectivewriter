@@ -1,8 +1,48 @@
 {
   "tools": [
     {
-      "id": "description-detox",
+      "id": "which-tool",
       "code": "RF1",
+      "title": "Which Tool Do I Need?",
+      "family": "reflective-foundations",
+      "family_label": "Reflective Foundations tools",
+      "mini_family_label": "Reflective foundations tools",
+      "master_manifest_description": "describe a problem in a sentence and be routed to the right tool",
+      "mini_manifest_description": "describe a problem in a sentence and be routed to the right tool",
+      "launcher_description": "describe your problem in a sentence and I'll suggest the right tool.",
+      "aliases": [
+        "RF1",
+        "Which Tool Do I Need",
+        "which tool",
+        "not sure",
+        "where do I start"
+      ],
+      "interaction_type": "routing helper",
+      "tool_mode": "routing_helper"
+    },
+    {
+      "id": "find-your-focus",
+      "code": "RF2",
+      "title": "Find Your Focus",
+      "family": "reflective-foundations",
+      "family_label": "Reflective Foundations tools",
+      "mini_family_label": "Reflective foundations tools",
+      "master_manifest_description": "choose an experience worth reflecting on before any writing starts",
+      "mini_manifest_description": "choose an experience worth reflecting on before any writing starts",
+      "launcher_description": "nothing written yet? find an experience worth reflecting on.",
+      "aliases": [
+        "RF2",
+        "Find Your Focus",
+        "find my focus",
+        "what should I reflect on",
+        "choose an experience"
+      ],
+      "interaction_type": "interactive tutoring",
+      "tool_mode": "interactive"
+    },
+    {
+      "id": "description-detox",
+      "code": "RF3",
       "title": "Description Detox",
       "family": "reflective-foundations",
       "family_label": "Reflective Foundations tools",
@@ -11,15 +51,15 @@
       "mini_manifest_description": "trim writing that is all description and find where reflection should begin",
       "launcher_description": "find where your writing is just retelling events, and where reflection should start.",
       "aliases": [
-        "1",
-        "RF1",
+        "RF3",
         "Description Detox"
       ],
-      "interaction_type": "interactive tutoring"
+      "interaction_type": "interactive tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "so-what-deepener",
-      "code": "RF2",
+      "code": "RF4",
       "title": "So-What Deepener",
       "family": "reflective-foundations",
       "family_label": "Reflective Foundations tools",
@@ -28,16 +68,16 @@
       "mini_manifest_description": "turn 'what happened' into 'what it meant and why it matters'",
       "launcher_description": "move from describing the event to analysing why it mattered.",
       "aliases": [
-        "2",
-        "RF2",
+        "RF4",
         "So-What Deepener",
         "So What Deepener"
       ],
-      "interaction_type": "interactive tutoring"
+      "interaction_type": "interactive tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "feelings-handled-well",
-      "code": "RF3",
+      "code": "RF5",
       "title": "Feelings, Handled Well",
       "family": "reflective-foundations",
       "family_label": "Reflective Foundations tools",
@@ -46,17 +86,17 @@
       "mini_manifest_description": "name emotions honestly and professionally without venting",
       "launcher_description": "write honestly about how you felt without venting or oversharing.",
       "aliases": [
-        "3",
-        "RF3",
+        "RF5",
         "Feelings, Handled Well",
         "Feelings Handled Well",
         "feelings"
       ],
-      "interaction_type": "interactive tutoring"
+      "interaction_type": "interactive tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "depth-ladder",
-      "code": "RF4",
+      "code": "RF6",
       "title": "Depth Ladder",
       "family": "reflective-foundations",
       "family_label": "Reflective Foundations tools",
@@ -65,15 +105,15 @@
       "mini_manifest_description": "see whether a reflection is surface, intermediate or critical, and find the next rung",
       "launcher_description": "check how deep your reflection goes and find the next step up.",
       "aliases": [
-        "4",
-        "RF4",
+        "RF6",
         "Depth Ladder"
       ],
-      "interaction_type": "structured review then tutoring"
+      "interaction_type": "structured review then tutoring",
+      "tool_mode": "tiered_review"
     },
     {
       "id": "learning-into-action",
-      "code": "RF5",
+      "code": "RF7",
       "title": "Learning into Action",
       "family": "reflective-foundations",
       "family_label": "Reflective Foundations tools",
@@ -82,16 +122,16 @@
       "mini_manifest_description": "turn an insight into a specific, realistic action they will actually take",
       "launcher_description": "turn what you learned into a clear, realistic next action.",
       "aliases": [
-        "5",
-        "RF5",
+        "RF7",
         "Learning into Action",
         "action"
       ],
-      "interaction_type": "interactive tutoring"
+      "interaction_type": "interactive tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "reflective-voice",
-      "code": "RF6",
+      "code": "RF8",
       "title": "Reflective Voice and Tense",
       "family": "reflective-foundations",
       "family_label": "Reflective Foundations tools",
@@ -100,12 +140,33 @@
       "mini_manifest_description": "get the first-person voice, tense and register right",
       "launcher_description": "get first person, tense and an honest, non-performative voice right.",
       "aliases": [
-        "6",
-        "RF6",
+        "RF8",
         "Reflective Voice and Tense",
         "voice"
       ],
-      "interaction_type": "interactive tutoring"
+      "interaction_type": "interactive tutoring",
+      "tool_mode": "interactive"
+    },
+    {
+      "id": "ai-use-record",
+      "code": "RF9",
+      "title": "AI-Use Record",
+      "family": "reflective-foundations",
+      "family_label": "Reflective Foundations tools",
+      "mini_family_label": "Shared tools (available in every library)",
+      "master_manifest_description": "keep an honest, declarable record of how AI was used on a reflection",
+      "mini_manifest_description": "keep an honest, declarable record of how AI was used on a reflection",
+      "launcher_description": "record how you used this tutor, ready to declare if your rules require it.",
+      "aliases": [
+        "RF9",
+        "AI-Use Record",
+        "AI use record",
+        "record AI use",
+        "declare AI use",
+        "AI declaration"
+      ],
+      "interaction_type": "structured review",
+      "tool_mode": "full_review"
     },
     {
       "id": "gibbs-cycle",
@@ -118,13 +179,13 @@
       "mini_manifest_description": "work through an experience using Gibbs' six stages",
       "launcher_description": "work through an experience using Gibbs' six stages.",
       "aliases": [
-        "1",
         "FW1",
         "Gibbs",
         "Gibbs' Reflective Cycle",
         "Gibbs Reflective Cycle"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "what-sowhat-nowwhat",
@@ -137,14 +198,14 @@
       "mini_manifest_description": "reflect using the three-question What / So What / Now What model",
       "launcher_description": "reflect using the simple three-question model (Borton; Driscoll; Rolfe et al.).",
       "aliases": [
-        "2",
         "FW2",
         "What So What Now What",
         "Rolfe",
         "Driscoll",
         "Borton"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "kolb-cycle",
@@ -157,12 +218,12 @@
       "mini_manifest_description": "reflect and plan using Kolb's four-stage experiential cycle",
       "launcher_description": "reflect and plan using Kolb's four stages.",
       "aliases": [
-        "3",
         "FW3",
         "Kolb",
         "Kolb's Experiential Learning Cycle"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "brookfield-lenses",
@@ -175,12 +236,12 @@
       "mini_manifest_description": "examine an experience from four different viewpoints",
       "launcher_description": "look at an experience through four different viewpoints.",
       "aliases": [
-        "4",
         "FW4",
         "Brookfield",
         "Four Lenses"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "choose-a-model",
@@ -193,12 +254,12 @@
       "mini_manifest_description": "decide which reflective model fits their task",
       "launcher_description": "work out which reflective model fits your task and word count.",
       "aliases": [
-        "5",
         "FW5",
         "Choose a Model",
         "which model"
       ],
-      "interaction_type": "advisory"
+      "interaction_type": "advisory",
+      "tool_mode": "routing_helper"
     },
     {
       "id": "anti-box-ticking",
@@ -211,12 +272,12 @@
       "mini_manifest_description": "check they are reflecting, not just mechanically filling a model's headings",
       "launcher_description": "make sure you are reflecting, not just filling in the model's boxes.",
       "aliases": [
-        "6",
         "FW6",
         "Anti-Box-Ticking Check",
         "box ticking"
       ],
-      "interaction_type": "structured review then tutoring"
+      "interaction_type": "structured review then tutoring",
+      "tool_mode": "tiered_review"
     },
     {
       "id": "nmc-revalidation-account",
@@ -229,13 +290,13 @@
       "mini_manifest_description": "draft one of the five reflective accounts for NMC revalidation",
       "launcher_description": "work through one of the five accounts and link it to the Code.",
       "aliases": [
-        "1",
         "NH1",
         "NMC",
         "revalidation",
         "NMC Revalidation Reflective Account"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "placement-reflection",
@@ -248,12 +309,12 @@
       "mini_manifest_description": "reflect on a practice placement experience as a student",
       "launcher_description": "reflect on a placement experience and link it to your proficiencies.",
       "aliases": [
-        "2",
         "NH2",
         "placement",
         "Practice Placement Reflection"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "significant-event",
@@ -266,13 +327,13 @@
       "mini_manifest_description": "reflect on a critical incident or significant event in practice",
       "launcher_description": "reflect carefully and constructively on a significant event or incident.",
       "aliases": [
-        "3",
         "NH3",
         "significant event",
         "critical incident",
         "Significant Event Reflection"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "anonymisation-check",
@@ -285,14 +346,14 @@
       "mini_manifest_description": "check a reflection contains nothing that could identify a patient, colleague or service user",
       "launcher_description": "check your reflection cannot identify a patient, service user or colleague.",
       "aliases": [
-        "4",
         "NH4",
         "anonymisation",
         "anonymise",
         "confidentiality",
         "Anonymisation and Confidentiality Check"
       ],
-      "interaction_type": "structured review"
+      "interaction_type": "structured review",
+      "tool_mode": "full_review"
     },
     {
       "id": "link-to-code",
@@ -305,12 +366,12 @@
       "mini_manifest_description": "map a reflection to the themes of the NMC Code",
       "launcher_description": "map your reflection to the four themes of the NMC Code.",
       "aliases": [
-        "5",
         "NH5",
         "the Code",
         "Link to the Code"
       ],
-      "interaction_type": "advisory tutoring"
+      "interaction_type": "advisory tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "reflective-discussion-prep",
@@ -323,12 +384,12 @@
       "mini_manifest_description": "prepare for the reflective discussion with another registrant",
       "launcher_description": "get ready for the reflective discussion with another registrant.",
       "aliases": [
-        "6",
         "NH6",
         "reflective discussion",
         "Reflective Discussion Prep"
       ],
-      "interaction_type": "advisory tutoring"
+      "interaction_type": "advisory tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "reflective-practitioner-entry",
@@ -341,13 +402,13 @@
       "mini_manifest_description": "draft a portfolio, appraisal or training reflection as a doctor or medical student",
       "launcher_description": "draft a portfolio or appraisal reflection focused on insight and learning.",
       "aliases": [
-        "1",
         "MD1",
         "portfolio",
         "appraisal",
         "Reflective Practitioner Entry"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "insight-builder",
@@ -360,12 +421,12 @@
       "mini_manifest_description": "move a reflection from description to demonstrable insight",
       "launcher_description": "turn an account of an event into demonstrable insight and learning.",
       "aliases": [
-        "2",
         "MD2",
         "insight",
         "Insight Builder"
       ],
-      "interaction_type": "interactive tutoring"
+      "interaction_type": "interactive tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "anonymisation-disclosure",
@@ -378,13 +439,13 @@
       "mini_manifest_description": "check a reflection is anonymised and understand how reflective notes can be used",
       "launcher_description": "check anonymity and understand how reflective notes may be used.",
       "aliases": [
-        "3",
         "MD3",
         "anonymisation",
         "disclosure",
         "Anonymisation and Disclosure Awareness"
       ],
-      "interaction_type": "structured review"
+      "interaction_type": "structured review",
+      "tool_mode": "full_review"
     },
     {
       "id": "significant-event-analysis",
@@ -397,13 +458,13 @@
       "mini_manifest_description": "reflect on a significant event, complaint or compliment",
       "launcher_description": "reflect constructively on an event, complaint or compliment.",
       "aliases": [
-        "4",
         "MD4",
         "significant event",
         "complaint",
         "Significant Event and Feedback Reflection"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "tone-safety-check",
@@ -416,12 +477,12 @@
       "mini_manifest_description": "check the tone is constructive, not blaming or heat-of-the-moment",
       "launcher_description": "check the tone is constructive, not blaming or written in the heat of the moment.",
       "aliases": [
-        "5",
         "MD5",
         "tone",
         "Tone and Safety Check"
       ],
-      "interaction_type": "structured review then tutoring"
+      "interaction_type": "structured review then tutoring",
+      "tool_mode": "tiered_review"
     },
     {
       "id": "capability-linkage",
@@ -434,13 +495,13 @@
       "mini_manifest_description": "link a reflection to a curriculum capability or competency",
       "launcher_description": "link your reflection to a curriculum capability in your own words.",
       "aliases": [
-        "6",
         "MD6",
         "capability",
         "curriculum",
         "Capability and Curriculum Linkage"
       ],
-      "interaction_type": "advisory tutoring"
+      "interaction_type": "advisory tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "deal-model",
@@ -453,12 +514,12 @@
       "mini_manifest_description": "reflect using Describe, Examine, Articulate Learning",
       "launcher_description": "reflect using Describe, Examine, and Articulate Learning (Ash & Clayton).",
       "aliases": [
-        "1",
         "US1",
         "DEAL",
         "DEAL Model"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "service-learning",
@@ -471,13 +532,13 @@
       "mini_manifest_description": "reflect on a community-engaged or service-learning experience",
       "launcher_description": "reflect on a community-engaged or service-learning experience.",
       "aliases": [
-        "2",
         "US2",
         "service learning",
         "civic",
         "Service-Learning Reflection"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "reflective-journal",
@@ -490,12 +551,12 @@
       "mini_manifest_description": "build a habit of regular journal entries with depth over time",
       "launcher_description": "build regular journal entries that deepen over time.",
       "aliases": [
-        "3",
         "US3",
         "journal",
         "Reflective Journal"
       ],
-      "interaction_type": "interactive tutoring"
+      "interaction_type": "interactive tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "link-to-outcomes",
@@ -508,13 +569,13 @@
       "mini_manifest_description": "tie a reflection to course learning objectives or competencies",
       "launcher_description": "connect a reflection to your course learning objectives.",
       "aliases": [
-        "4",
         "US4",
         "learning outcomes",
         "objectives",
         "Link to Learning Outcomes"
       ],
-      "interaction_type": "advisory tutoring"
+      "interaction_type": "advisory tutoring",
+      "tool_mode": "interactive"
     },
     {
       "id": "eportfolio-statement",
@@ -527,16 +588,16 @@
       "mini_manifest_description": "write a reflective statement that frames a piece of work in a portfolio",
       "launcher_description": "frame a piece of work with a reflective statement.",
       "aliases": [
-        "5",
         "US5",
         "eportfolio",
         "portfolio statement",
         "ePortfolio Reflective Statement"
       ],
-      "interaction_type": "interactive tutoring"
+      "interaction_type": "interactive tutoring",
+      "tool_mode": "interactive"
     },
     {
-      "id": "aha-moment",
+      "id": "critical-incident",
       "code": "US6",
       "title": "Critical Incident Reflection",
       "family": "us-academic",
@@ -546,13 +607,13 @@
       "mini_manifest_description": "reflect on a turning point or 'aha' moment in their learning",
       "launcher_description": "reflect on a turning point or 'aha' moment in your learning.",
       "aliases": [
-        "6",
         "US6",
         "critical incident",
         "aha moment",
         "Critical Incident Reflection"
       ],
-      "interaction_type": "guided framework tutoring"
+      "interaction_type": "guided framework tutoring",
+      "tool_mode": "interactive"
     }
   ]
 }

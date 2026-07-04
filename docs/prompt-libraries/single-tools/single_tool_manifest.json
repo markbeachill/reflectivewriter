@@ -1,0 +1,271 @@
+{
+  "generated_by": "build_prompt_libraries.py",
+  "prompt_library_version": "1.3",
+  "pack_count": 33,
+  "packs": [
+    {
+      "code": "RF1",
+      "id": "which-tool",
+      "title": "Which Tool Do I Need?",
+      "family": "reflective-foundations",
+      "tool_mode": "routing_helper",
+      "file": "rf1_which_tool.md"
+    },
+    {
+      "code": "RF2",
+      "id": "find-your-focus",
+      "title": "Find Your Focus",
+      "family": "reflective-foundations",
+      "tool_mode": "interactive",
+      "file": "rf2_find_your_focus.md"
+    },
+    {
+      "code": "RF3",
+      "id": "description-detox",
+      "title": "Description Detox",
+      "family": "reflective-foundations",
+      "tool_mode": "interactive",
+      "file": "rf3_description_detox.md"
+    },
+    {
+      "code": "RF4",
+      "id": "so-what-deepener",
+      "title": "So-What Deepener",
+      "family": "reflective-foundations",
+      "tool_mode": "interactive",
+      "file": "rf4_so_what_deepener.md"
+    },
+    {
+      "code": "RF5",
+      "id": "feelings-handled-well",
+      "title": "Feelings, Handled Well",
+      "family": "reflective-foundations",
+      "tool_mode": "interactive",
+      "file": "rf5_feelings_handled_well.md"
+    },
+    {
+      "code": "RF6",
+      "id": "depth-ladder",
+      "title": "Depth Ladder",
+      "family": "reflective-foundations",
+      "tool_mode": "tiered_review",
+      "file": "rf6_depth_ladder.md"
+    },
+    {
+      "code": "RF7",
+      "id": "learning-into-action",
+      "title": "Learning into Action",
+      "family": "reflective-foundations",
+      "tool_mode": "interactive",
+      "file": "rf7_learning_into_action.md"
+    },
+    {
+      "code": "RF8",
+      "id": "reflective-voice",
+      "title": "Reflective Voice and Tense",
+      "family": "reflective-foundations",
+      "tool_mode": "interactive",
+      "file": "rf8_reflective_voice.md"
+    },
+    {
+      "code": "RF9",
+      "id": "ai-use-record",
+      "title": "AI-Use Record",
+      "family": "reflective-foundations",
+      "tool_mode": "full_review",
+      "file": "rf9_ai_use_record.md"
+    },
+    {
+      "code": "FW1",
+      "id": "gibbs-cycle",
+      "title": "Gibbs' Reflective Cycle Coach",
+      "family": "reflective-frameworks",
+      "tool_mode": "interactive",
+      "file": "fw1_gibbs_cycle.md"
+    },
+    {
+      "code": "FW2",
+      "id": "what-sowhat-nowwhat",
+      "title": "What? So What? Now What? Coach",
+      "family": "reflective-frameworks",
+      "tool_mode": "interactive",
+      "file": "fw2_what_sowhat_nowwhat.md"
+    },
+    {
+      "code": "FW3",
+      "id": "kolb-cycle",
+      "title": "Kolb's Experiential Learning Cycle Coach",
+      "family": "reflective-frameworks",
+      "tool_mode": "interactive",
+      "file": "fw3_kolb_cycle.md"
+    },
+    {
+      "code": "FW4",
+      "id": "brookfield-lenses",
+      "title": "Brookfield's Four Lenses Coach",
+      "family": "reflective-frameworks",
+      "tool_mode": "interactive",
+      "file": "fw4_brookfield_lenses.md"
+    },
+    {
+      "code": "FW5",
+      "id": "choose-a-model",
+      "title": "Choose a Model",
+      "family": "reflective-frameworks",
+      "tool_mode": "routing_helper",
+      "file": "fw5_choose_a_model.md"
+    },
+    {
+      "code": "FW6",
+      "id": "anti-box-ticking",
+      "title": "Anti-Box-Ticking Check",
+      "family": "reflective-frameworks",
+      "tool_mode": "tiered_review",
+      "file": "fw6_anti_box_ticking.md"
+    },
+    {
+      "code": "NH1",
+      "id": "nmc-revalidation-account",
+      "title": "NMC Revalidation Reflective Account",
+      "family": "nhs-healthcare",
+      "tool_mode": "interactive",
+      "file": "nh1_nmc_revalidation_account.md"
+    },
+    {
+      "code": "NH2",
+      "id": "placement-reflection",
+      "title": "Practice Placement Reflection",
+      "family": "nhs-healthcare",
+      "tool_mode": "interactive",
+      "file": "nh2_placement_reflection.md"
+    },
+    {
+      "code": "NH3",
+      "id": "significant-event",
+      "title": "Significant Event Reflection",
+      "family": "nhs-healthcare",
+      "tool_mode": "interactive",
+      "file": "nh3_significant_event.md"
+    },
+    {
+      "code": "NH4",
+      "id": "anonymisation-check",
+      "title": "Anonymisation and Confidentiality Check",
+      "family": "nhs-healthcare",
+      "tool_mode": "full_review",
+      "file": "nh4_anonymisation_check.md"
+    },
+    {
+      "code": "NH5",
+      "id": "link-to-code",
+      "title": "Link to the Code",
+      "family": "nhs-healthcare",
+      "tool_mode": "interactive",
+      "file": "nh5_link_to_code.md"
+    },
+    {
+      "code": "NH6",
+      "id": "reflective-discussion-prep",
+      "title": "Reflective Discussion Prep",
+      "family": "nhs-healthcare",
+      "tool_mode": "interactive",
+      "file": "nh6_reflective_discussion_prep.md"
+    },
+    {
+      "code": "MD1",
+      "id": "reflective-practitioner-entry",
+      "title": "Reflective Practitioner Entry",
+      "family": "medical",
+      "tool_mode": "interactive",
+      "file": "md1_reflective_practitioner_entry.md"
+    },
+    {
+      "code": "MD2",
+      "id": "insight-builder",
+      "title": "Insight Builder",
+      "family": "medical",
+      "tool_mode": "interactive",
+      "file": "md2_insight_builder.md"
+    },
+    {
+      "code": "MD3",
+      "id": "anonymisation-disclosure",
+      "title": "Anonymisation and Disclosure Awareness",
+      "family": "medical",
+      "tool_mode": "full_review",
+      "file": "md3_anonymisation_disclosure.md"
+    },
+    {
+      "code": "MD4",
+      "id": "significant-event-analysis",
+      "title": "Significant Event and Feedback Reflection",
+      "family": "medical",
+      "tool_mode": "interactive",
+      "file": "md4_significant_event_analysis.md"
+    },
+    {
+      "code": "MD5",
+      "id": "tone-safety-check",
+      "title": "Tone and Safety Check",
+      "family": "medical",
+      "tool_mode": "tiered_review",
+      "file": "md5_tone_safety_check.md"
+    },
+    {
+      "code": "MD6",
+      "id": "capability-linkage",
+      "title": "Capability and Curriculum Linkage",
+      "family": "medical",
+      "tool_mode": "interactive",
+      "file": "md6_capability_linkage.md"
+    },
+    {
+      "code": "US1",
+      "id": "deal-model",
+      "title": "DEAL Model Coach",
+      "family": "us-academic",
+      "tool_mode": "interactive",
+      "file": "us1_deal_model.md"
+    },
+    {
+      "code": "US2",
+      "id": "service-learning",
+      "title": "Service-Learning Reflection",
+      "family": "us-academic",
+      "tool_mode": "interactive",
+      "file": "us2_service_learning.md"
+    },
+    {
+      "code": "US3",
+      "id": "reflective-journal",
+      "title": "Reflective Journal Coach",
+      "family": "us-academic",
+      "tool_mode": "interactive",
+      "file": "us3_reflective_journal.md"
+    },
+    {
+      "code": "US4",
+      "id": "link-to-outcomes",
+      "title": "Link to Learning Outcomes",
+      "family": "us-academic",
+      "tool_mode": "interactive",
+      "file": "us4_link_to_outcomes.md"
+    },
+    {
+      "code": "US5",
+      "id": "eportfolio-statement",
+      "title": "ePortfolio Reflective Statement",
+      "family": "us-academic",
+      "tool_mode": "interactive",
+      "file": "us5_eportfolio_statement.md"
+    },
+    {
+      "code": "US6",
+      "id": "critical-incident",
+      "title": "Critical Incident Reflection",
+      "family": "us-academic",
+      "tool_mode": "interactive",
+      "file": "us6_critical_incident.md"
+    }
+  ]
+}

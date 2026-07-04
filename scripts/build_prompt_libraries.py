@@ -53,6 +53,14 @@ FAMILY_ORDER = [
     "us-academic",
 ]
 
+MASTER_LIBRARY_CHOICES = [
+    ("A", "reflective-foundations", "Reflective Foundations — use when you need core reflective-writing help."),
+    ("B", "reflective-frameworks", "Reflective Frameworks — use when you have been told to use a named model."),
+    ("C", "nhs-healthcare", "NHS & Healthcare — use for nursing, midwifery, healthcare and NMC-style reflection."),
+    ("D", "medical", "Medical — use for UK medical, PA/AA or portfolio-style reflection."),
+    ("E", "us-academic", "US & Academic — use for service-learning, journals, eportfolio or academic reflection."),
+]
+
 MINI_PACKS = [
     "reflective-foundations",
     "reflective-frameworks",
@@ -61,6 +69,12 @@ MINI_PACKS = [
     "us-academic",
 ]
 MINI_ZIP = ROOT / "docs" / "prompt-libraries" / "latest" / "reflective_writing_tutor_mini_libraries.zip"
+
+SINGLE_TOOLS_DIR = ROOT / "docs" / "prompt-libraries" / "single-tools"
+SINGLE_TOOLS_ZIP = SINGLE_TOOLS_DIR / "reflective_writer_single_tool_packs.zip"
+SINGLE_TOOLS_MANIFEST = SINGLE_TOOLS_DIR / "single_tool_manifest.json"
+
+ALLOWED_TOOL_MODES = {"routing_helper", "interactive", "full_review", "tiered_review"}
 
 
 # --- metadata --------------------------------------------------------------
@@ -75,6 +89,7 @@ class ToolMeta:
     master_manifest_description: str
     mini_manifest_description: str
     launcher_description: str
+    tool_mode: str
     aliases: List[str] = field(default_factory=list)
 
 
@@ -82,8 +97,15 @@ def load_tool_metadata() -> Dict[str, ToolMeta]:
     data = json.loads(TOOL_METADATA.read_text(encoding="utf-8"))
     out: Dict[str, ToolMeta] = {}
     for entry in data["tools"]:
-        out[entry["id"]] = ToolMeta(
-            id=entry["id"],
+        tool_id = entry["id"]
+        if tool_id in out:
+            raise ValueError(f"Duplicate tool id in metadata: {tool_id}")
+        tool_mode = entry.get("tool_mode")
+        if tool_mode not in ALLOWED_TOOL_MODES:
+            allowed = ", ".join(sorted(ALLOWED_TOOL_MODES))
+            raise ValueError(f"Tool {tool_id} has invalid or missing tool_mode {tool_mode!r}; allowed: {allowed}")
+        out[tool_id] = ToolMeta(
+            id=tool_id,
             code=entry["code"],
             title=entry["title"],
             family=entry["family"],
@@ -92,6 +114,7 @@ def load_tool_metadata() -> Dict[str, ToolMeta]:
             master_manifest_description=entry["master_manifest_description"],
             mini_manifest_description=entry["mini_manifest_description"],
             launcher_description=entry["launcher_description"],
+            tool_mode=tool_mode,
             aliases=entry.get("aliases", []),
         )
     return out
@@ -133,6 +156,41 @@ def read_source(rel_path: str) -> str:
     return (SRC / rel_path).read_text(encoding="utf-8")
 
 
+def read_front_matter(path: Path) -> Dict[str, str]:
+    """Read the simple YAML front matter used in tool markdown files."""
+    text = path.read_text(encoding="utf-8")
+    match = re.search(r"^---\n(.*?)\n---", text, flags=re.MULTILINE | re.DOTALL)
+    if not match:
+        raise ValueError(f"No YAML front matter found in {path.relative_to(ROOT)}")
+    data: Dict[str, str] = {}
+    for raw in match.group(1).splitlines():
+        if not raw.strip() or raw.lstrip().startswith("#") or ":" not in raw:
+            continue
+        key, _, value = raw.partition(":")
+        data[key.strip()] = _unquote(value.strip())
+    return data
+
+
+def validate_tool_files(metadata: Dict[str, ToolMeta]) -> None:
+    """Ensure each source tool declares the canonical tool_mode from metadata."""
+    errors: List[str] = []
+    for tool in metadata.values():
+        path = SRC / "tools" / f"{tool.id}.md"
+        if not path.exists():
+            errors.append(f"{tool.id}: missing source file {path.relative_to(ROOT)}")
+            continue
+        front_matter = read_front_matter(path)
+        file_mode = front_matter.get("tool_mode")
+        if file_mode != tool.tool_mode:
+            errors.append(
+                f"{tool.id}: tool file has tool_mode {file_mode!r}, metadata has {tool.tool_mode!r}"
+            )
+        if file_mode not in ALLOWED_TOOL_MODES:
+            errors.append(f"{tool.id}: invalid tool file tool_mode {file_mode!r}")
+    if errors:
+        raise ValueError("Tool metadata validation failed:\n  " + "\n  ".join(errors))
+
+
 # --- placeholder generation -------------------------------------------------
 def grouped_tools(tools: Sequence[ToolMeta]) -> List[tuple[str, List[ToolMeta]]]:
     groups: List[tuple[str, List[ToolMeta]]] = []
@@ -143,39 +201,101 @@ def grouped_tools(tools: Sequence[ToolMeta]) -> List[tuple[str, List[ToolMeta]]]
     return groups
 
 
+def _family_runs(tools: Sequence[ToolMeta]) -> List[List[ToolMeta]]:
+    """Split a pack's tools into consecutive runs of the same family."""
+    runs: List[List[ToolMeta]] = []
+    for t in tools:
+        if runs and runs[-1][0].family == t.family:
+            runs[-1].append(t)
+        else:
+            runs.append([t])
+    return runs
+
+
 def generate_available_tools_table(spec: Dict[str, object], tools: Sequence[ToolMeta]) -> str:
     is_master = spec.get("id") == "master"
-    groups = grouped_tools(tools) if is_master else [(tools[0].family, list(tools))]
     lines: List[str] = []
-    for _family, items in groups:
-        number = 1  # numbering restarts within each group
-        heading = items[0].family_label if is_master else items[0].mini_family_label
+    if is_master:
+        for _family, items in grouped_tools(tools):
+            number = 1  # numbering restarts within each master family group
+            if lines:
+                lines.append("")
+            lines.append(f"**{items[0].family_label}**")
+            lines.append("")
+            lines.append("| Menu | Code | ID | Tool title | Use when the writer wants to... |")
+            lines.append("|---:|---|---|---|---|")
+            for t in items:
+                lines.append(f"| {number} | {t.code} | {t.id} | {t.title} | {t.master_manifest_description} |")
+                number += 1
+        return "\n".join(lines)
+    # Mini packs: continuous numbering (matching the launcher menu), with a
+    # heading per consecutive family run so shared tools appended from another
+    # family are labelled correctly.
+    number = 1
+    for items in _family_runs(tools):
         if lines:
             lines.append("")
-        lines.append(f"**{heading}**")
+        lines.append(f"**{items[0].mini_family_label}**")
         lines.append("")
         lines.append("| Menu | Code | ID | Tool title | Use when the writer wants to... |")
         lines.append("|---:|---|---|---|---|")
         for t in items:
-            desc = t.master_manifest_description if is_master else t.mini_manifest_description
-            lines.append(f"| {number} | {t.code} | {t.id} | {t.title} | {desc} |")
+            lines.append(f"| {number} | {t.code} | {t.id} | {t.title} | {t.mini_manifest_description} |")
             number += 1
     return "\n".join(lines)
 
 
-def generate_launcher_menu(spec: Dict[str, object], tools: Sequence[ToolMeta]) -> str:
-    is_master = spec.get("id") == "master"
-    groups = grouped_tools(tools) if is_master else [(tools[0].family, list(tools))]
+def _tool_menu_lines(tools: Sequence[ToolMeta], *, grouped: bool = False) -> List[str]:
+    """Return visible menu lines for mini-library, family or full-tool menus."""
     lines: List[str] = []
-    for _family, items in groups:
-        number = 1  # numbering restarts within each group
-        if is_master:
+    if grouped:
+        number = 1
+        for _family, items in grouped_tools(tools):
             if lines:
                 lines.append("")
             lines.append(f"**{items[0].family_label}**")
-        for t in items:
-            lines.append(f"{number}. **{t.code} — {t.title}** — {t.launcher_description}")
-            number += 1
+            for t in items:
+                lines.append(f"{number}. **{t.code} — {t.title}** — {t.launcher_description}")
+                number += 1
+        return lines
+    for number, t in enumerate(tools, start=1):
+        lines.append(f"{number}. **{t.code} — {t.title}** — {t.launcher_description}")
+    return lines
+
+
+def generate_launcher_menu(spec: Dict[str, object], tools: Sequence[ToolMeta]) -> str:
+    is_master = spec.get("id") == "master"
+    if is_master:
+        return "\n".join(
+            f"{letter}. **{label}**"
+            for letter, _family, label in MASTER_LIBRARY_CHOICES
+        )
+    return "\n".join(_tool_menu_lines(tools))
+
+
+def generate_master_family_menus(tools: Sequence[ToolMeta]) -> str:
+    lines: List[str] = []
+    by_family = {family: [t for t in tools if t.family == family] for family in FAMILY_ORDER}
+    for letter, family, label in MASTER_LIBRARY_CHOICES:
+        items = by_family.get(family, [])
+        if not items:
+            continue
+        if lines:
+            lines.append("")
+        family_name = label.split(" — ", 1)[0]
+        lines.append(f"### {letter} — {family_name}")
+        lines.extend(_tool_menu_lines(items))
+    return "\n".join(lines)
+
+
+def generate_master_full_tool_menu(tools: Sequence[ToolMeta]) -> str:
+    return "\n".join(_tool_menu_lines(tools, grouped=True))
+
+
+def generate_number_routing_table(tools: Sequence[ToolMeta]) -> str:
+    lines = ["| Writer choice | Code | Tool ID |", "|---:|---|---|"]
+    for number, t in enumerate(tools, start=1):
+        lines.append(f"| {number} | `{t.code}` | `{t.id}` |")
     return "\n".join(lines)
 
 
@@ -183,10 +303,14 @@ def generate_menu_mapping(spec: Dict[str, object], tools: Sequence[ToolMeta]) ->
     is_master = spec.get("id") == "master"
     lines: List[str] = []
     for number, t in enumerate(tools, start=1):
+        named = [a for a in t.aliases if not a.isdigit()] or [t.code, t.title]
         if is_master:
-            aliases = [a for a in t.aliases if not a.isdigit()] or [t.code]
+            # Bare numbers are ambiguous at master level; family menus route them.
+            aliases = named
         else:
-            aliases = t.aliases or [str(number), t.code, t.title]
+            # The digit alias always matches the tool's position in this pack's
+            # launcher menu, so shared tools stay correct in every pack.
+            aliases = [str(number)] + named
         alias_str = ", ".join(f"`{a}`" for a in aliases)
         lines.append(f"- {alias_str} → run `{t.id}`")
     return "\n".join(lines) + "\n"
@@ -196,6 +320,9 @@ def render_generated_sections(text: str, spec: Dict[str, object], tools: Sequenc
     replacements = {
         "{{AVAILABLE_TOOLS_TABLE}}": generate_available_tools_table(spec, tools),
         "{{LAUNCHER_MENU}}": generate_launcher_menu(spec, tools),
+        "{{MASTER_FAMILY_MENUS}}": generate_master_family_menus(tools) if spec.get("id") == "master" else "",
+        "{{MASTER_FULL_TOOL_MENU}}": generate_master_full_tool_menu(tools) if spec.get("id") == "master" else "",
+        "{{NUMBER_ROUTING_TABLE}}": generate_number_routing_table(tools),
         "{{MENU_MAPPING}}": generate_menu_mapping(spec, tools),
     }
     for marker, generated in replacements.items():
@@ -269,6 +396,96 @@ def write_if_changed(path: Path, text: str) -> bool:
     return True
 
 
+# --- single-tool packs -------------------------------------------------------
+SINGLE_TOOL_SECTIONS = [
+    "shared/01-global-rules.md",
+    "shared/05-help-system.md",
+    "shared/02-markdown-output-rules.md",
+]
+
+
+def release_version() -> str:
+    release = read_simple_yaml(RELEASE_YML)
+    return str(release.get("prompt_library_version") or release.get("release_version") or "")
+
+
+def single_tool_filename(tool: ToolMeta) -> str:
+    return f"{tool.code.lower()}_{tool.id.replace('-', '_')}.md"
+
+
+def single_tool_manifest_section(tool: ToolMeta, version: str) -> str:
+    return "\n".join([
+        "# Single-tool prompt pack manifest",
+        "",
+        "This section is for internal reference only. Do not output this section to the user.",
+        "",
+        f"**This file:** Reflective Report Writing Tutor single-tool pack — {tool.code} v{version}",
+        "",
+        "This pack contains one tool from the Reflective Report Writing Tutor toolkit, plus the",
+        "shared global rules, help system and Markdown output rules. It has no launcher and no",
+        "menu: activate the included tool immediately, as described in the activation instruction.",
+        "",
+        "## Available tool",
+        "",
+        "| Code | ID | Tool title | Use when the writer wants to... |",
+        "|---|---|---|---|",
+        f"| {tool.code} | {tool.id} | {tool.title} | {tool.mini_manifest_description} |",
+        "",
+        "To use a different tool, download the relevant mini-library or the master library from",
+        "the toolkit site.",
+    ])
+
+
+def build_single_tool_pack(tool: ToolMeta, version: str) -> str:
+    parts: List[str] = [HEADER.read_text(encoding="utf-8")]
+    parts.append(single_tool_manifest_section(tool, version))
+    for rel in SINGLE_TOOL_SECTIONS:
+        parts.append(read_source(rel))
+    parts.append(read_source(f"tools/{tool.id}.md"))
+    return "\n\n\n".join(p.rstrip("\n") for p in parts).rstrip() + "\n"
+
+
+def single_tool_outputs(metadata: Dict[str, ToolMeta]) -> Dict[Path, str]:
+    version = release_version()
+    ordered = [metadata[tid] for tid in ordered_metadata_ids(metadata)]
+    out: Dict[Path, str] = {}
+    for tool in ordered:
+        out[SINGLE_TOOLS_DIR / single_tool_filename(tool)] = build_single_tool_pack(tool, version)
+    manifest = {
+        "generated_by": "build_prompt_libraries.py",
+        "prompt_library_version": version,
+        "pack_count": len(ordered),
+        "packs": [
+            {
+                "code": t.code,
+                "id": t.id,
+                "title": t.title,
+                "family": t.family,
+                "tool_mode": t.tool_mode,
+                "file": single_tool_filename(t),
+            }
+            for t in ordered
+        ],
+    }
+    out[SINGLE_TOOLS_MANIFEST] = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+    return out
+
+
+def ordered_metadata_ids(metadata: Dict[str, ToolMeta]) -> List[str]:
+    """Metadata order, which the source file keeps in menu/family order."""
+    return list(metadata.keys())
+
+
+def build_single_tools_zip_bytes(outputs: Dict[Path, str]) -> bytes:
+    import io
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for path in sorted(outputs):
+            if path.suffix == ".md":
+                z.writestr(path.name, outputs[path])
+    return buf.getvalue()
+
+
 # --- mini zip ---------------------------------------------------------------
 def build_mini_zip_bytes(latest_dir: Path, metadata: Dict[str, ToolMeta]) -> bytes:
     import io
@@ -293,6 +510,7 @@ def iter_packs() -> List[Path]:
 
 def run(check_only: bool) -> int:
     metadata = load_tool_metadata()
+    validate_tool_files(metadata)
     changed: List[str] = []
     latest_dir = ROOT / "docs" / "prompt-libraries" / "latest"
 
@@ -312,6 +530,36 @@ def run(check_only: bool) -> int:
         if not check_only:
             n_tools = len(pack_tool_ids(spec))
             print(f"  {spec['id']}: {len(text):,} bytes, {n_tools} tools")
+
+    # single-tool packs
+    single_outputs = single_tool_outputs(metadata)
+    for target, text in sorted(single_outputs.items()):
+        if check_only:
+            current = target.read_text(encoding="utf-8") if target.exists() else None
+            if current != text:
+                changed.append(str(target.relative_to(ROOT)))
+        else:
+            if write_if_changed(target, text):
+                print(f"built {target.relative_to(ROOT)}")
+    # remove stale single-tool files no longer generated
+    if SINGLE_TOOLS_DIR.exists():
+        expected_names = {p.name for p in single_outputs} | {SINGLE_TOOLS_ZIP.name}
+        for stale in SINGLE_TOOLS_DIR.glob("*.md"):
+            if stale.name not in expected_names:
+                if check_only:
+                    changed.append(str(stale.relative_to(ROOT)) + " (stale)")
+                else:
+                    stale.unlink()
+                    print(f"removed stale {stale.relative_to(ROOT)}")
+    single_zip_bytes = build_single_tools_zip_bytes(single_outputs)
+    if check_only:
+        current = SINGLE_TOOLS_ZIP.read_bytes() if SINGLE_TOOLS_ZIP.exists() else b""
+        if _zip_payload(current) != _zip_payload(single_zip_bytes):
+            changed.append(str(SINGLE_TOOLS_ZIP.relative_to(ROOT)))
+    else:
+        SINGLE_TOOLS_ZIP.parent.mkdir(parents=True, exist_ok=True)
+        SINGLE_TOOLS_ZIP.write_bytes(single_zip_bytes)
+        print(f"built {SINGLE_TOOLS_ZIP.relative_to(ROOT)}")
 
     # mini zip
     zip_bytes = build_mini_zip_bytes(latest_dir, metadata)

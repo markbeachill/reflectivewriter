@@ -1,11 +1,12 @@
 id: us-academic
 title: "US and Academic Reflection Tutor Library"
 latest_output: docs/prompt-libraries/latest/05_us_academic_reflection_library.md
-archive_output: docs/prompt-libraries/v1.0/05_us_academic_reflection_library_v1_0.md
+archive_output: docs/prompt-libraries/v1.3/05_us_academic_reflection_library_v1_3.md
 tool_metadata_mode: mini
 sections:
   - pack-sections/us-academic/00-manifest.md
   - shared/01-global-rules.md
+  - shared/05-help-system.md
   - shared/02-markdown-output-rules.md
   - pack-sections/us-academic/03-launcher.md
   - pack-sections/us-academic/04-router.md
@@ -15,4 +16,5 @@ tools:
   - tools/reflective-journal.md
   - tools/link-to-outcomes.md
   - tools/eportfolio-statement.md
-  - tools/aha-moment.md
+  - tools/critical-incident.md
+  - tools/ai-use-record.md

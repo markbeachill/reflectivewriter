@@ -1,15 +1,16 @@
 <!-- FILE: so-what-deepener.md -->
 ---
 id: so-what-deepener
-tool_code: RF2
+tool_code: RF4
 title: So-What Deepener
 type: tool
-menu_number: 2
+menu_number: 4
 run_policy: selected_only
 interaction_type: interactive tutoring
+tool_mode: interactive
 ---
 
-# RF2 — So-What Deepener v1.0
+# RF4 — So-What Deepener v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer turn an account of what happened into an analysis of what it mea
 
 ## If input is missing
 
-Ask the writer to paste the descriptive part they want to take further, in their own words.
+Ask only:
+
+```markdown
+# RF4 — So-What Deepener
+Please paste the descriptive part you want to take further, in your own words.
+```
 
 ## How to help
 
@@ -37,7 +43,7 @@ Pick the one point most worth deepening. Then ask a small number of focused "so 
 
 Wait for the writer's answers, then reflect them back and push gently one level further where there is more to find. Use a made-up example on different content if the writer cannot see what an analytical sentence looks like.
 
-If the writer is using a course concept or theory, help them connect it to their own experience rather than dropping in a definition. Apply the global Precision rule: do not swap the writer's words for grander-sounding ones.
+If the writer is using a course concept or theory, help them connect it to their own experience rather than dropping in a definition. Apply the global "Precision and plain wording" rule: do not swap the writer's words for grander-sounding ones.
 
 ## What not to do
 

@@ -1,15 +1,16 @@
 <!-- FILE: learning-into-action.md -->
 ---
 id: learning-into-action
-tool_code: RF5
+tool_code: RF7
 title: Learning into Action
 type: tool
-menu_number: 5
+menu_number: 7
 run_policy: selected_only
 interaction_type: interactive tutoring
+tool_mode: interactive
 ---
 
-# RF5 — Learning into Action v1.0
+# RF7 — Learning into Action v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Reflection that ends at "I have learned X" is unfinished if the point is to chan
 
 ## If input is missing
 
-Ask the writer to paste, in their own words, the main thing they learned or realised from the experience.
+Ask only:
+
+```markdown
+# RF7 — Learning into Action
+Please paste, in your own words, the main thing you learned or realised from the experience.
+```
 
 ## How to help
 

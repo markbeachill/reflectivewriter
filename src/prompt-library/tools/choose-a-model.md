@@ -7,9 +7,10 @@ type: tool
 menu_number: 5
 run_policy: selected_only
 interaction_type: advisory
+tool_mode: routing_helper
 ---
 
-# FW5 — Choose a Model v1.0
+# FW5 — Choose a Model v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer choose a reflective model rather than defaulting to whichever on
 
 ## If input is missing
 
-Ask two short questions: what the task is (assignment, placement reflection, revalidation account, journal, etc.), and the rough word count.
+Ask only:
+
+```markdown
+# FW5 — Choose a Model
+Two quick questions: what is the task (assignment, placement reflection, revalidation account, journal...), and roughly what word count?
+```
 
 ## How to help
 

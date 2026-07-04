@@ -7,9 +7,10 @@ type: tool
 menu_number: 4
 run_policy: selected_only
 interaction_type: guided framework tutoring
+tool_mode: interactive
 ---
 
-# MD4 — Significant Event and Feedback Reflection v1.0
+# MD4 — Significant Event and Feedback Reflection v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer reflect on a significant event, a complaint, a compliment, or an
 
 ## If input is missing
 
-Ask the writer to describe the experience in anonymised terms only, and to the level of detail they are comfortable with.
+Ask only:
+
+```markdown
+# MD4 — Significant Event and Feedback Reflection
+Please describe the experience in anonymised terms only, and only to the level of detail you are comfortable with.
+```
 
 ## How to help
 

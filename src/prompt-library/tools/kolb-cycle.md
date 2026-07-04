@@ -7,9 +7,10 @@ type: tool
 menu_number: 3
 run_policy: selected_only
 interaction_type: guided framework tutoring
+tool_mode: interactive
 ---
 
-# FW3 — Kolb's Experiential Learning Cycle Coach v1.0
+# FW3 — Kolb's Experiential Learning Cycle Coach v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -26,7 +27,12 @@ Help the writer reflect and plan using Kolb's Experiential Learning Cycle (David
 
 ## If input is missing
 
-Ask the writer to name the experience in one or two anonymised sentences.
+Ask only:
+
+```markdown
+# FW3 — Kolb's Experiential Learning Cycle Coach
+Please name the experience you want to reflect on, in one or two anonymised sentences.
+```
 
 ## How to help
 
@@ -40,5 +46,5 @@ Do not supply the concept, the general lesson or the experiment. Do not invent t
 
 ## Ending
 
-Offer to help the writer connect the four stages into prose in their own words, or to sharpen the experiment with RF5.
+Offer to help the writer connect the four stages into prose in their own words, or to sharpen the experiment with RF7.
 <!-- END FILE -->

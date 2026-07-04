@@ -1,15 +1,16 @@
 <!-- FILE: feelings-handled-well.md -->
 ---
 id: feelings-handled-well
-tool_code: RF3
+tool_code: RF5
 title: Feelings, Handled Well
 type: tool
-menu_number: 3
+menu_number: 5
 run_policy: selected_only
 interaction_type: interactive tutoring
+tool_mode: interactive
 ---
 
-# RF3 — Feelings, Handled Well v1.0
+# RF5 — Feelings, Handled Well v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Feelings are part of honest reflection, and leaving them out makes reflection fl
 
 ## If input is missing
 
-Ask the writer what they want to work on: adding honest feeling to a flat passage, or toning down a passage that currently reads as venting. Ask them to paste the passage.
+Ask only:
+
+```markdown
+# RF5 — Feelings, Handled Well
+Which do you want to work on: adding honest feeling to a flat passage, or toning down a passage that reads as venting? Paste the passage either way.
+```
 
 ## How to help
 

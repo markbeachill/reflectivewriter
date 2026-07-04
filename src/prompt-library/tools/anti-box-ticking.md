@@ -7,9 +7,10 @@ type: tool
 menu_number: 6
 run_policy: selected_only
 interaction_type: structured review then tutoring
+tool_mode: tiered_review
 ---
 
-# FW6 — Anti-Box-Ticking Check v1.0
+# FW6 — Anti-Box-Ticking Check v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,11 +22,14 @@ When a writer uses a model, the risk is filling each heading with a sentence and
 
 ## If input is missing
 
-Ask the writer to paste their model-structured reflection (for example their Gibbs stages or their What / So What / Now What).
+Ask only:
 
-## How to help
+```markdown
+# FW6 — Anti-Box-Ticking Check
+Please paste or upload your model-structured reflection (for example your Gibbs stages or your What / So What / Now What).
+```
 
-Show the writer's text under **Your text:**. Then check for box-ticking signs and name any that apply:
+## Box-ticking signs to check for
 
 - stages that only restate the heading ("My feelings were that I felt nervous");
 - an Analysis or So-What stage that is really more description;
@@ -33,9 +37,23 @@ Show the writer's text under **Your text:**. Then check for box-ticking signs an
 - an Action plan unconnected to what was learned;
 - the same point repeated under several headings.
 
-For the weakest stage, switch to the teaching loop: explain what that stage is actually for, show a made-up example on different content, and ask the writer to redo just that stage.
+## Tier 1 — first response
+
+Read all the stages, but keep the first response short. Give only:
+
+- a one-line overall verdict: whether real reflection is happening underneath the structure, or the headings are being filled mechanically;
+- the single weakest stage, with a short quote and the sign that applies;
+- what that stage is actually for, in a sentence or two, and one focused task: redo just that stage.
 
 Reassure the writer that a model is a scaffold for thinking, not a form. It is fine to spend more words on the stages where the real learning is.
+
+End Tier 1 with this expansion line and stop:
+
+> Fixing that stage will do the most good. Type `more` for a stage-by-stage check, or paste your redone stage and I'll respond to it.
+
+## Tier 2 — only on request
+
+If the writer types `more`, go stage by stage: name which signs apply to each, with a short quote as evidence, keeping each stage's note brief. Show a made-up example on different content for the move the writer finds hardest. If the writer pastes a redone stage instead, respond to it through the teaching loop.
 
 ## What not to do
 

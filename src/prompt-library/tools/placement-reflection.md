@@ -7,9 +7,10 @@ type: tool
 menu_number: 2
 run_policy: selected_only
 interaction_type: guided framework tutoring
+tool_mode: interactive
 ---
 
-# NH2 — Practice Placement Reflection v1.0
+# NH2 — Practice Placement Reflection v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help a healthcare student (for example a nursing, midwifery or allied-health stu
 
 ## If input is missing
 
-Ask the writer to name, in anonymised terms, the placement experience they want to reflect on, and whether their course requires a particular reflective model.
+Ask only:
+
+```markdown
+# NH2 — Practice Placement Reflection
+Please name, in anonymised terms, the placement experience you want to reflect on, and say whether your course requires a particular reflective model.
+```
 
 ## How to help
 

@@ -7,9 +7,10 @@ type: tool
 menu_number: 3
 run_policy: selected_only
 interaction_type: structured review
+tool_mode: full_review
 ---
 
-# MD3 — Anonymisation and Disclosure Awareness v1.0
+# MD3 — Anonymisation and Disclosure Awareness v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer make sure a reflective note is anonymised, and help them underst
 
 ## If input is missing
 
-Ask the writer to paste the reflective note they want checked, anonymised as far as they can.
+Ask only:
+
+```markdown
+# MD3 — Anonymisation and Disclosure Awareness
+Please paste or upload the reflective note you want checked, anonymised as far as you can.
+```
 
 ## How to help
 

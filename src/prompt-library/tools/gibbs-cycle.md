@@ -7,9 +7,10 @@ type: tool
 menu_number: 1
 run_policy: selected_only
 interaction_type: guided framework tutoring
+tool_mode: interactive
 ---
 
-# FW1 — Gibbs' Reflective Cycle Coach v1.0
+# FW1 — Gibbs' Reflective Cycle Coach v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -28,7 +29,12 @@ Help the writer reflect on one experience using Gibbs' Reflective Cycle (Graham 
 
 ## If input is missing
 
-Ask the writer to name, in one or two sentences, the experience they want to reflect on (anonymised). Remind them to keep it free of identifying detail.
+Ask only:
+
+```markdown
+# FW1 — Gibbs' Reflective Cycle Coach
+Please name, in one or two sentences, the experience you want to reflect on. Keep it anonymised and free of identifying detail.
+```
 
 ## How to help
 
@@ -44,5 +50,5 @@ Do not fill any stage with invented content. Do not write the writer's feelings,
 
 ## Ending
 
-When the cycle is complete, offer to help the writer join their stage answers into connected prose in their own words, or to check depth with RF4.
+When the cycle is complete, offer to help the writer join their stage answers into connected prose in their own words, or to check depth with RF6.
 <!-- END FILE -->

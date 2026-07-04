@@ -7,9 +7,10 @@ type: tool
 menu_number: 1
 run_policy: selected_only
 interaction_type: guided framework tutoring
+tool_mode: interactive
 ---
 
-# NH1 — NMC Revalidation Reflective Account v1.0
+# NH1 — NMC Revalidation Reflective Account v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -30,7 +31,12 @@ What this standard expects (the writer should always confirm against the current
 
 ## If input is missing
 
-Ask the writer to name, in anonymised terms, the CPD, feedback or event this account is about, and which they have in mind. Remind them to keep all identifying detail out.
+Ask only:
+
+```markdown
+# NH1 — NMC Revalidation Reflective Account
+Please name, in anonymised terms, the CPD, feedback or event this account is about. Keep all identifying detail out.
+```
 
 ## How to help
 

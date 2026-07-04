@@ -7,9 +7,10 @@ type: tool
 menu_number: 6
 run_policy: selected_only
 interaction_type: advisory tutoring
+tool_mode: interactive
 ---
 
-# MD6 — Capability and Curriculum Linkage v1.0
+# MD6 — Capability and Curriculum Linkage v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer connect a reflection to a relevant capability, competency or out
 
 ## If input is missing
 
-Ask the writer which curriculum or framework they are working to, and the capability they have in mind. If they are unsure, ask what the reflection is mainly about.
+Ask only:
+
+```markdown
+# MD6 — Capability and Curriculum Linkage
+Which curriculum or framework are you working to, and which capability do you have in mind? If you are unsure, tell me what the reflection is mainly about.
+```
 
 ## How to help
 

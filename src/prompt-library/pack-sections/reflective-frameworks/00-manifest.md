@@ -4,7 +4,7 @@ id: manifest
 title: Reflective Frameworks Tutor Library
 type: manifest
 run_policy: reference_only
-version: 1.0
+version: 1.3
 created_for: reflective report writing toolkit
 ---
 
@@ -13,15 +13,15 @@ This section is for internal reference only. Do not output this section to the u
 
 # Reflective Frameworks Tutor Library
 
-**Version:** v1.0
-**Last updated:** 2026-06-13
+**Version:** v1.3
+**Last updated:** 2026-07-04
 **Status:** active public release
 **Part of:** Reflective Report Writing Tutor
 
-**Release stamp:** Reflective Writer toolkit v1.0 / Prompt-library suite v1.0
-**This file:** Reflective Frameworks Tutor Library v1.0
+**Release stamp:** Reflective Writer toolkit v1.3 / Prompt-library suite v1.3
+**This file:** Reflective Frameworks Tutor Library v1.3
 **Public download:** `prompt-libraries/latest/02_reflective_frameworks_library.md`
-**Fixed archive:** `prompt-libraries/v1.0/02_reflective_frameworks_library_v1_0.md`
+**Fixed archive:** `prompt-libraries/v1.3/02_reflective_frameworks_library_v1_3.md`
 
 ## Operating instruction
 
@@ -31,7 +31,7 @@ Do not treat the whole document as one prompt. Do not run every section. Do not 
 
 At the start, activate only `03-launcher`.
 
-For every tool use, also apply `01-global-rules` and `04-router`, and apply `02-markdown-output-rules` if the writer asks for a Markdown file or document-style output.
+For every tool use, also apply `01-global-rules`, `05-help-system` and `04-router`, and apply `02-markdown-output-rules` if the writer asks for a Markdown file or document-style output.
 
 When the writer chooses a menu item, activate only the matching tool section. Ignore all other tool sections unless the writer chooses them later.
 

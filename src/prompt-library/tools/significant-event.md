@@ -7,9 +7,10 @@ type: tool
 menu_number: 3
 run_policy: selected_only
 interaction_type: guided framework tutoring
+tool_mode: interactive
 ---
 
-# NH3 — Significant Event Reflection v1.0
+# NH3 — Significant Event Reflection v1.3
 
 Apply `global-rules`. Run only this tool.
 
@@ -21,7 +22,12 @@ Help the writer reflect on a significant event or critical incident in practice 
 
 ## If input is missing
 
-Ask the writer to describe the event only in anonymised, non-identifying terms, and only to the level of detail they are comfortable writing. Note that they do not need to record sensitive factual detail that is already documented elsewhere.
+Ask only:
+
+```markdown
+# NH3 — Significant Event Reflection
+Please describe the event in anonymised, non-identifying terms, and only to the level of detail you are comfortable writing. You do not need to repeat sensitive factual detail that is already documented elsewhere.
+```
 
 ## How to help
 

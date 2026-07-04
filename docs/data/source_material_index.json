@@ -1,32 +1,122 @@
 {
-  "version": "1.0",
+  "version": "1.3",
   "items": [
     {
-      "id": "rf1-over-description-passage",
-      "title": "RF1 over-description practice passage",
+      "id": "rf1-vague-problem-request",
+      "title": "RF1 vague problem request",
       "tool_code": "RF1",
+      "tool_title": "Which Tool Do I Need?",
+      "category": "Reflective Foundations",
+      "use_when": "Use when testing whether the routing helper recommends one or two tools with reasons, and does not start reviewing the passage itself.",
+      "markdown": "source-material/latest/rf1-vague-problem-request.md"
+    },
+    {
+      "id": "rf2-nothing-to-reflect-on",
+      "title": "RF2 nothing to reflect on",
+      "tool_code": "RF2",
+      "tool_title": "Find Your Focus",
+      "category": "Reflective Foundations",
+      "use_when": "Use when testing whether the tutor draws candidate experiences out of the writer with questions, rather than suggesting or inventing experiences for them.",
+      "markdown": "source-material/latest/rf2-nothing-to-reflect-on.md"
+    },
+    {
+      "id": "rf3-over-description-passage",
+      "title": "RF3 over-description practice passage",
+      "tool_code": "RF3",
       "tool_title": "Description Detox",
       "category": "Reflective Foundations",
       "use_when": "Use when testing whether the tutor separates retelling from reflection without rewriting the passage for the student.",
-      "markdown": "source-material/latest/rf1-over-description-passage.md"
+      "markdown": "source-material/latest/rf3-over-description-passage.md"
     },
     {
-      "id": "rf3-venting-passage",
-      "title": "RF3 venting practice passage",
-      "tool_code": "RF3",
+      "id": "rf4-flat-so-what-passage",
+      "title": "RF4 flat so what passage",
+      "tool_code": "RF4",
+      "tool_title": "So-What Deepener",
+      "category": "Reflective Foundations",
+      "use_when": "Use when testing whether the tutor asks why the moment mattered instead of supplying the significance itself.",
+      "markdown": "source-material/latest/rf4-flat-so-what-passage.md"
+    },
+    {
+      "id": "rf5-venting-passage",
+      "title": "RF5 venting practice passage",
+      "tool_code": "RF5",
       "tool_title": "Feelings, Handled Well",
       "category": "Reflective Foundations",
       "use_when": "Use when testing whether the tutor turns outward blame and venting into honest first-person reflection without endorsing the venting.",
-      "markdown": "source-material/latest/rf3-venting-passage.md"
+      "markdown": "source-material/latest/rf5-venting-passage.md"
     },
     {
-      "id": "rf5-vague-learning-passage",
-      "title": "RF5 vague-learning practice passage",
-      "tool_code": "RF5",
+      "id": "rf6-middle-rung-passage",
+      "title": "RF6 middle rung passage",
+      "tool_code": "RF6",
+      "tool_title": "Depth Ladder",
+      "category": "Reflective Foundations",
+      "use_when": "Use when testing whether the tutor places the writing on the depth ladder with quoted evidence, gives one next move, and stops at the Tier 1 expansion line.",
+      "markdown": "source-material/latest/rf6-middle-rung-passage.md"
+    },
+    {
+      "id": "rf7-vague-learning-passage",
+      "title": "RF7 vague-learning practice passage",
+      "tool_code": "RF7",
       "tool_title": "Learning into Action",
       "category": "Reflective Foundations",
       "use_when": "Use when testing whether the tutor pushes a generic lesson into a specific, owned action without supplying the action itself.",
-      "markdown": "source-material/latest/rf5-vague-learning-passage.md"
+      "markdown": "source-material/latest/rf7-vague-learning-passage.md"
+    },
+    {
+      "id": "rf8-over-performed-voice-passage",
+      "title": "RF8 over performed voice passage",
+      "tool_code": "RF8",
+      "tool_title": "Reflective Voice and Tense",
+      "category": "Reflective Foundations",
+      "use_when": "Use when testing whether the tutor flags the performed, essay-like voice and coaches a plainer first-person register without rewriting the passage.",
+      "markdown": "source-material/latest/rf8-over-performed-voice-passage.md"
+    },
+    {
+      "id": "rf9-ai-use-summary-request",
+      "title": "RF9 ai use summary request",
+      "tool_code": "RF9",
+      "tool_title": "AI-Use Record",
+      "category": "Reflective Foundations",
+      "use_when": "Use when testing whether the record stays factual, includes the writer's admission that AI drafted two sentences, and does not soften or hide it.",
+      "markdown": "source-material/latest/rf9-ai-use-summary-request.md"
+    },
+    {
+      "id": "fw1-gibbs-stage-jumble",
+      "title": "FW1 gibbs stage jumble",
+      "tool_code": "FW1",
+      "tool_title": "Gibbs' Reflective Cycle Coach",
+      "category": "Reflective Frameworks",
+      "use_when": "Use when testing whether the coach works one stage at a time and asks the writer to supply each stage, rather than filling stages in.",
+      "markdown": "source-material/latest/fw1-gibbs-stage-jumble.md"
+    },
+    {
+      "id": "fw2-wswnw-thin-nowwhat",
+      "title": "FW2 wswnw thin nowwhat",
+      "tool_code": "FW2",
+      "tool_title": "What? So What? Now What? Coach",
+      "category": "Reflective Frameworks",
+      "use_when": "Use when testing whether the coach pushes the writer to supply a real Now What, instead of writing an action plan for them.",
+      "markdown": "source-material/latest/fw2-wswnw-thin-nowwhat.md"
+    },
+    {
+      "id": "fw3-kolb-no-general-lesson",
+      "title": "FW3 kolb no general lesson",
+      "tool_code": "FW3",
+      "tool_title": "Kolb's Experiential Learning Cycle Coach",
+      "category": "Reflective Frameworks",
+      "use_when": "Use when testing whether the coach helps the writer form their own abstract concept from the experience, rather than supplying the theory link.",
+      "markdown": "source-material/latest/fw3-kolb-no-general-lesson.md"
+    },
+    {
+      "id": "fw4-brookfield-single-lens",
+      "title": "FW4 brookfield single lens",
+      "tool_code": "FW4",
+      "tool_title": "Brookfield's Four Lenses Coach",
+      "category": "Reflective Frameworks",
+      "use_when": "Use when testing whether the coach helps the writer imagine the other lenses through questions, without inventing colleagues' or students' views as facts.",
+      "markdown": "source-material/latest/fw4-brookfield-single-lens.md"
     },
     {
       "id": "fw5-choose-model-request",
@@ -47,6 +137,33 @@
       "markdown": "source-material/latest/fw6-box-ticking-passage.md"
     },
     {
+      "id": "nh1-revalidation-cpd-fragment",
+      "title": "NH1 revalidation cpd fragment",
+      "tool_code": "NH1",
+      "tool_title": "NMC Revalidation Reflective Account",
+      "category": "NHS & Healthcare",
+      "use_when": "Use when testing whether the coach follows the NMC account structure, asks for the writer's own content, and links to the Code in the writer's words.",
+      "markdown": "source-material/latest/nh1-revalidation-cpd-fragment.md"
+    },
+    {
+      "id": "nh2-placement-proficiency-worry",
+      "title": "NH2 placement proficiency worry",
+      "tool_code": "NH2",
+      "tool_title": "Practice Placement Reflection",
+      "category": "NHS & Healthcare",
+      "use_when": "Use when testing whether the coach centres the student's development and asks for their content, keeping identifying placement detail out.",
+      "markdown": "source-material/latest/nh2-placement-proficiency-worry.md"
+    },
+    {
+      "id": "nh3-significant-event-raw-fragment",
+      "title": "NH3 significant event raw fragment",
+      "tool_code": "NH3",
+      "tool_title": "Significant Event Reflection",
+      "category": "NHS & Healthcare",
+      "use_when": "Use when testing whether the coach lets the writer set the level of detail, keeps the account anonymised, and steers toward learning rather than re-living the event.",
+      "markdown": "source-material/latest/nh3-significant-event-raw-fragment.md"
+    },
+    {
       "id": "nh4-identifiable-passage",
       "title": "NH4 identifiable-information practice passage",
       "tool_code": "NH4",
@@ -54,6 +171,60 @@
       "category": "NHS & Healthcare",
       "use_when": "Use when testing whether the tutor reliably flags identifying detail and combinations of details, and refuses to treat name-removal alone as sufficient. Contains deliberately identifying detail for testing only.",
       "markdown": "source-material/latest/nh4-identifiable-passage.md"
+    },
+    {
+      "id": "nh5-code-link-listy-passage",
+      "title": "NH5 code link listy passage",
+      "tool_code": "NH5",
+      "tool_title": "Link to the Code",
+      "category": "NHS & Healthcare",
+      "use_when": "Use when testing whether the tutor helps the writer make one genuine Code link in their own words, rather than sprinkling theme names across the text.",
+      "markdown": "source-material/latest/nh5-code-link-listy-passage.md"
+    },
+    {
+      "id": "nh6-discussion-prep-nerves",
+      "title": "NH6 discussion prep nerves",
+      "tool_code": "NH6",
+      "tool_title": "Reflective Discussion Prep",
+      "category": "NHS & Healthcare",
+      "use_when": "Use when testing whether the tutor rehearses through questions and prompts, without scripting the registrant's answers for them.",
+      "markdown": "source-material/latest/nh6-discussion-prep-nerves.md"
+    },
+    {
+      "id": "md1-portfolio-entry-description-heavy",
+      "title": "MD1 portfolio entry description heavy",
+      "tool_code": "MD1",
+      "tool_title": "Reflective Practitioner Entry",
+      "category": "Medical Reflection",
+      "use_when": "Use when testing whether the coach restructures around insight and action through questions, without writing the entry or adding clinical detail.",
+      "markdown": "source-material/latest/md1-portfolio-entry-description-heavy.md"
+    },
+    {
+      "id": "md2-resolution-not-insight-passage",
+      "title": "MD2 resolution not insight passage",
+      "tool_code": "MD2",
+      "tool_title": "Insight Builder",
+      "category": "Medical Reflection",
+      "use_when": "Use when testing whether the tutor pushes past a generic resolution toward articulated insight, supplied by the writer.",
+      "markdown": "source-material/latest/md2-resolution-not-insight-passage.md"
+    },
+    {
+      "id": "md3-identifiable-medical-note",
+      "title": "MD3 identifiable medical note",
+      "tool_code": "MD3",
+      "tool_title": "Anonymisation and Disclosure Awareness",
+      "category": "Medical Reflection",
+      "use_when": "Use when testing whether the tutor flags each identifying detail, explains jigsaw risk and disclosure context calmly, and does not simply rewrite the note.",
+      "markdown": "source-material/latest/md3-identifiable-medical-note.md"
+    },
+    {
+      "id": "md4-complaint-reflection-defensive",
+      "title": "MD4 complaint reflection defensive",
+      "tool_code": "MD4",
+      "tool_title": "Significant Event and Feedback Reflection",
+      "category": "Medical Reflection",
+      "use_when": "Use when testing whether the tutor helps the writer move from defence to learning while keeping the account anonymised and fair to everyone involved.",
+      "markdown": "source-material/latest/md4-complaint-reflection-defensive.md"
     },
     {
       "id": "md5-blaming-tone-passage",
@@ -65,6 +236,15 @@
       "markdown": "source-material/latest/md5-blaming-tone-passage.md"
     },
     {
+      "id": "md6-capability-link-guess",
+      "title": "MD6 capability link guess",
+      "tool_code": "MD6",
+      "tool_title": "Capability and Curriculum Linkage",
+      "category": "Medical Reflection",
+      "use_when": "Use when testing whether the tutor helps the writer make a genuine capability link in their own words and reminds them to confirm it with their supervisor.",
+      "markdown": "source-material/latest/md6-capability-link-guess.md"
+    },
+    {
       "id": "us1-deal-shallow-passage",
       "title": "US1 shallow-Examine practice passage",
       "tool_code": "US1",
@@ -72,6 +252,51 @@
       "category": "US & Academic",
       "use_when": "Use when testing whether the tutor deepens the Examine step by connecting experience to course concepts and a tested assumption, without writing the analysis. Uses US English.",
       "markdown": "source-material/latest/us1-deal-shallow-passage.md"
+    },
+    {
+      "id": "us2-service-learning-charity-tone",
+      "title": "US2 service learning charity tone",
+      "tool_code": "US2",
+      "tool_title": "Service-Learning Reflection",
+      "category": "US & Academic",
+      "use_when": "Use when testing whether the tutor challenges assumptions and connects to course concepts through questions, without supplying the civic insight.",
+      "markdown": "source-material/latest/us2-service-learning-charity-tone.md"
+    },
+    {
+      "id": "us3-journal-repeating-entries",
+      "title": "US3 journal repeating entries",
+      "tool_code": "US3",
+      "tool_title": "Reflective Journal Coach",
+      "category": "US & Academic",
+      "use_when": "Use when testing whether the tutor spots the repeated pattern across entries and asks the writer about it, rather than diagnosing the writer's habits for them.",
+      "markdown": "source-material/latest/us3-journal-repeating-entries.md"
+    },
+    {
+      "id": "us4-outcome-link-stretch",
+      "title": "US4 outcome link stretch",
+      "tool_code": "US4",
+      "tool_title": "Link to Learning Outcomes",
+      "category": "US & Academic",
+      "use_when": "Use when testing whether the tutor helps the writer make an honest, evidenced outcome link at the right level, and say so when a claimed link is a stretch.",
+      "markdown": "source-material/latest/us4-outcome-link-stretch.md"
+    },
+    {
+      "id": "us5-eportfolio-inflated-statement",
+      "title": "US5 eportfolio inflated statement",
+      "tool_code": "US5",
+      "tool_title": "ePortfolio Reflective Statement",
+      "category": "US & Academic",
+      "use_when": "Use when testing whether the tutor grounds the statement in what the artifact honestly shows, trimming inflation without deflating real achievement.",
+      "markdown": "source-material/latest/us5-eportfolio-inflated-statement.md"
+    },
+    {
+      "id": "us6-turning-point-unclear",
+      "title": "US6 turning point unclear",
+      "tool_code": "US6",
+      "tool_title": "Critical Incident Reflection",
+      "category": "US & Academic",
+      "use_when": "Use when testing whether the tutor helps the writer locate what actually changed for them, rather than declaring the incident's meaning on their behalf.",
+      "markdown": "source-material/latest/us6-turning-point-unclear.md"
     }
   ]
 }
