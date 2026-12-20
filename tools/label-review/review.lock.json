@@ -1,0 +1,18 @@
+{
+  "files": {
+    "README.md": "3b38c504ac5fa50c0db087cd42f082805219573c6c0d96c84604e43ffd20901c",
+    "Review.cmd": "1b7f57d36146daab115765af4813e5cf73f53be3f22af106ba28d6b2c93cd7f6",
+    "gallery.html": "e9a3a8ddce18e941e9d6810acd883f220375ec204d7d532f852c20dd1200d9ec",
+    "map.py": "f384c377d7b14a22278a531fbdacc23328d238a10b9199f76245f5947947fc10",
+    "package-lock.json": "cdfc90c63142f59172175eba785d795769debb2a0fa8886484f0074d1b931e3a",
+    "package.json": "28b4653a56922d5c03b462c8e2a881013ae0dd8e9e9e867ab8c9ff5cb66490ce",
+    "run.mjs": "a525ca15fd9da230f391852d7ab3a638247813a893bbd13ddce43cd2c28c6670",
+    "scenes.mjs": "b45abb12bbd9e3aada1278daa099f06cb697b5cdff03f4d88b7be2457bfe6ae6"
+  },
+  "prompts": {
+    "rf6-chat": "259bccac58029c423ceb1a844ccaadf2671688b43b410bc511f21dda99ae8502",
+    "rf6-direct": "75b21c69ef42d2c275046bec4eb6a913144ec874bfb7e29f174215540ebd1a4a",
+    "rf8-chat": "88c0014abb6e233690768b5f2a834eb54ab839336476de8c68556313bedd10f2",
+    "rf8-direct": "98319dd857e9abad164820c84808b9e24a64f00f53d624a7b8c19517620c7bfe"
+  }
+}
