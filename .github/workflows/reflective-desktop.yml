@@ -1,5 +1,8 @@
 name: Reflective Desktop
 on:
+  push:
+    branches: [main]
+    paths: ['desktop/RELEASE']
   workflow_dispatch:
   pull_request:
     paths:
@@ -37,3 +40,25 @@ jobs:
             desktop/dist/*.zip
             desktop/dist/*.exe
           if-no-files-found: error
+
+  publish:
+    needs: windows
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Reflective-Desktop-Windows
+          path: installers
+      - name: Publish verified Windows installer and portable ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat desktop/RELEASE)
+          test "$version" = "$(node -p "require('./desktop/package.json').version")"
+          test -s "installers/Reflective-Desktop-$version-x64.exe"
+          test -s "installers/Reflective-Desktop-$version-x64.zip"
+          gh release create "desktop-v$version" installers/* --target "$GITHUB_SHA" --title "Reflective Desktop $version" --notes "RF6 and RF8 use consistent titles across the website, tool selection, preview and feedback. Choose the Windows installer or extract the portable ZIP. Both are unsigned. Use anonymised examples."

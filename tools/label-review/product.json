@@ -1,0 +1,22 @@
+{
+  "product": "reflective",
+  "title": "Reflective Writer",
+  "site": "docs",
+  "ui": "desktop/ui",
+  "catalogue": "desktop/ui/catalogue.js",
+  "bundle": "desktop/ui/templates.js",
+  "engine": "journal",
+  "sources": [
+    "docs/index.html",
+    "desktop/ui/index.html",
+    "desktop/ui/app.js",
+    "desktop/main.js",
+    "scripts/build_site_main.py",
+    "docs/tools/single-tools.html",
+    "desktop/ui/model.js"
+  ],
+  "rebuild": "python scripts/build_site_main.py && python desktop/prepare.py",
+  "topic": "A team meeting",
+  "text": "I moved on when the group fell quiet. I assumed silence meant agreement. Next time I will pause and invite another view.",
+  "reply": "What made you interpret silence as agreement? What else might it have meant?"
+}

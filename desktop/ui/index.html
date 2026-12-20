@@ -4,11 +4,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Reflective Desktop</title><link rel="stylesheet" href="style.css">
 <script defer src="platform/editor.js"></script><script defer src="platform/diff.js"></script><script defer src="platform/docx.js"></script>
-<script defer src="templates.js"></script><script defer src="model.js"></script><script defer src="app.js"></script>
+<script defer src="templates.js"></script><script defer src="model.js"></script><script defer src="product-labels.js"></script><script defer src="catalogue.js"></script><script defer src="app.js"></script>
 </head><body>
 <header><button id="toggle" aria-label="Show or hide journal" title="Journal">☰</button>
 <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ceefdc"/><g stroke="#163e38" fill="none" stroke-width="2"><path d="M6 9q6 -2 10 2 4 -4 10 -2v14q-6 -2 -10 1 -4 -3 -10 -1zM16 11v13"/></g></svg>
-<strong>Reflective Desktop</strong><span class="grow"></span><span id="status" role="status">Opening…</span><button id="settings">Journal settings</button><button id="export">Export ↓</button></header>
+<strong data-label="app-name">Reflective Desktop</strong><span class="grow"></span><span id="status" role="status">Opening…</span><button id="settings">Journal settings</button><button id="export">Export ↓</button></header>
 <div id="layout">
 <aside><div class="row"><h2>Journal</h2><span id="count"></span></div>
 <button id="new" class="primary wide">＋ New reflection</button>
@@ -26,17 +26,17 @@
 <section id="panel">
 <div id="tabs"><button data-tab="tutor">Tutor</button><button data-tab="action">Action plan</button><button data-tab="history">Versions</button></div>
 <div id="tutor" class="pane">
-<h2>Ask for feedback</h2>
+<h2 data-label="review">Ask for feedback</h2>
 <p>Choose a passage in your reflection. Only the excerpt below goes into the prompt.</p>
 <label for="tool">Focus</label>
-<select id="tool"><option value="rf6">RF6 · Depth Ladder</option><option value="rf8">RF8 · Voice and tense</option></select>
+<select id="tool"><option value="rf6">RF6 · Depth Ladder</option><option value="rf8">RF8 · Reflective Voice and Tense</option></select>
 <label for="excerpt">Anonymised excerpt</label>
 <textarea id="excerpt" rows="5" spellcheck="false" placeholder="Select text on the left, or paste a redacted passage here."></textarea>
 <div class="notice" id="warning"></div>
 <label for="delivery">How to ask</label><select id="delivery"><option value="chat">Copy into my AI chat</option><option value="direct">Ollama on this computer</option><option value="openai">OpenAI API</option><option value="anthropic">Anthropic API</option><option value="google">Google Gemini API</option><option value="openrouter">OpenRouter API</option></select>
 <div id="local" hidden><label for="llm">Model name</label><input id="llm" autocomplete="off"><p id="endpoint">Uses 127.0.0.1:11434. Verify your model runs locally.</p><div id="credentials" hidden><label for="key">API key for this request</label><input id="key" type="password" autocomplete="off"><p>The provider may charge for processing and retain data. Use only an approved service. Keys are cleared when you send or switch providers.</p></div></div>
 <button id="preview" class="primary wide">Preview prompt</button>
-<hr><h2>Feedback</h2>
+<hr><h2 data-label="feedback">Feedback</h2>
 <textarea rows="4" id="reply" placeholder="Paste a tutor reply or note what you will try. Remove identifying details."></textarea><button id="addReply">Keep feedback</button><div id="responses"></div>
 </div>
 <div id="action" class="pane" hidden><h2>Return to this moment</h2>

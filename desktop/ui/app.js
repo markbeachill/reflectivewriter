@@ -1,8 +1,13 @@
 "use strict";
 const $=id=>document.getElementById(id), api=window.desktop;
+const ui=ProductLabels.select(window.PRODUCT_CATALOGUE,"reflective-desktop");
+ui.bind(document);
+document.title=ui.label("app-name");
+const toolName=id=>ui.tools[id].code+" · "+ui.tools[id].title;
+for(const option of $("tool").options) option.textContent=toolName(option.value);
 const fields={title:"title",next:"action",due:"date",review:"review",record:"record"};
 const editor=DraftDeskEditor.textareaEditor($("writing"),{
-  label:"Reflection",placeholder:"Begin with one moment. Leave out names, locations and details that could identify someone.",
+  label:ui.label("document-name"),placeholder:"Begin with one moment. Leave out names, locations and details that could identify someone.",
   onChange:text=>{entry.text=text;words();change();},
   onCommand:cmd=>{if(cmd==="snapshot")$("snapshot").click();else return false;}
 });
@@ -177,13 +182,13 @@ function preview(){
     }
   },"primary");
   send.disabled=true;box.onchange=()=>send.disabled=!box.checked;
-  modal(tool.toUpperCase()+" · Check the whole prompt",node("p",direct?"Send the full text below to "+endpoint+". Closing this preview cannot recall the request. Check your organisation’s rules and the service’s retention settings.":"Copies to the system clipboard. Your AI service may retain what you paste."),
+  modal(toolName(tool)+" · Check the whole prompt",node("p",direct?"Send the full text below to "+endpoint+". Closing this preview cannot recall the request. Check your organisation’s rules and the service’s retention settings.":"Copies to the system clipboard. Your AI service may retain what you paste."),
     node("pre",prompt),label,send);
 }
 function settings(){
-  modal("Journal settings",node("p","Reflective Desktop 0.1.0 · ReflectiveWriter "+templates["rf6-chat"].version),
+  modal("Journal settings",node("p",ui.label("app-name")+" 0.2.0 · "+ui.label("library-name")+" "+templates["rf6-chat"].version),
     node("p","Use anonymised writing. Saved journals and previous copies are plain files in this user's Reflective Desktop profile. Backups include feedback and versions. Protect exports and backups separately."),
-    btn("Check GitHub for updates",async()=>modal("Reflective Desktop",node("p",await api.updates()))),
+    btn("Check GitHub for updates",async()=>modal(ui.label("app-name"),node("p",await api.updates()))),
     btn("Toggle light / dark",()=>{document.body.classList.toggle("dark");localStorage.setItem("reflective.theme",document.body.classList.contains("dark")?"dark":"light");}),
     btn(volatile?"Return to saved journal":"Open temporary journal",()=>confirmAction("Switch journals?",volatile?"Temporary reflections will be discarded.":"Saved entries stay on this device. Temporary entries are held in memory until you switch back or close. Exports and clipboard copies remain.","Switch",async()=>{
       if(!await flush())return;
@@ -231,7 +236,7 @@ async function init(){
     addReply:()=>{
       const text=$("reply").value.trim();if(!text)return;
       if(risks(text).length)throw Error("Remove possible identifying details before keeping feedback.");
-      entry.feedback.unshift({text,label:$("tool").value.toUpperCase(),when:now()});
+      entry.feedback.unshift({text,label:toolName($("tool").value),when:now()});
       $("reply").value="";feedback();change();
     },
     export:()=>{
