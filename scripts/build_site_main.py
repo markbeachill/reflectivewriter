@@ -15,7 +15,7 @@ PL = "prompt-libraries/latest"
 # ---------------------------------------------------------------------------
 # HOME
 # ---------------------------------------------------------------------------
-desktop_version = (_Path(__file__).resolve().parents[1]/"desktop/RELEASE").read_text().strip()
+desktop_version = "0.2.1"  # Last published version while the next installers build.
 download_base = f"https://github.com/markbeachill/reflectivewriter/releases/download/desktop-v{desktop_version}/Reflective-Desktop-{desktop_version}"
 desktop_name = escape(apps["reflective-desktop"]["labels"]["app-name"])
 (_Path(__file__).resolve().parents[1]/"docs/reflective.svg").write_bytes((_Path(__file__).resolve().parents[1]/"desktop/build/icon.svg").read_bytes())
