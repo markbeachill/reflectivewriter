@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Reflective Desktop</title><link rel="stylesheet" href="style.css">
+<script defer src="platform/editor.js"></script><script defer src="platform/diff.js"></script><script defer src="platform/docx.js"></script>
+<script defer src="templates.js"></script><script defer src="model.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><button id="toggle" aria-label="Show or hide journal" title="Journal">☰</button>
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ceefdc"/><g stroke="#163e38" fill="none" stroke-width="2"><path d="M6 9q6 -2 10 2 4 -4 10 -2v14q-6 -2 -10 1 -4 -3 -10 -1zM16 11v13"/></g></svg>
+<strong>Reflective Desktop</strong><span class="grow"></span><span id="status" role="status">Opening…</span><button id="settings">Journal settings</button><button id="export">Export ↓</button></header>
+<div id="layout">
+<aside><div class="row"><h2>Journal</h2><span id="count"></span></div>
+<button id="new" class="primary wide">＋ New reflection</button>
+<input id="find" type="search" placeholder="Search reflections" aria-label="Search reflections">
+<select id="filter" aria-label="Filter reflections"><option value="all">All reflections</option><option value="due">Due for review</option><option value="open">Actions to revisit</option><option value="done">Reviewed</option></select>
+<nav id="entries" aria-label="Journal entries"></nav>
+<button id="import">Import text…</button><button id="backup">Back up journal…</button></aside>
+<main><section id="page">
+<div class="row"><label for="model">Writing guide</label><select id="model"><option value="three">What? So what? Now what?</option><option value="gibbs">Gibbs’ cycle</option><option value="kolb">Kolb’s cycle</option><option value="free">Free reflection</option></select><span class="grow"></span><button id="remove" title="Delete reflection" aria-label="Delete reflection">Delete</button></div>
+<input id="title" maxlength="140" aria-label="Reflection title" placeholder="Untitled reflection">
+<div id="steps"></div><div id="question"></div>
+<div id="writing"></div>
+<div class="row bottom"><span id="words"></span><span class="grow"></span><button id="snapshot">Save version</button><button id="use" class="primary">Review selection →</button></div>
+</section></main>
+<section id="panel">
+<div id="tabs"><button data-tab="tutor">Tutor</button><button data-tab="action">Action plan</button><button data-tab="history">Versions</button></div>
+<div id="tutor" class="pane">
+<h2>Ask for feedback</h2>
+<p>Choose a passage in your reflection. Only the excerpt below goes into the prompt.</p>
+<label for="tool">Focus</label>
+<select id="tool"><option value="rf6">RF6 · Depth Ladder</option><option value="rf8">RF8 · Voice and tense</option></select>
+<label for="excerpt">Anonymised excerpt</label>
+<textarea id="excerpt" rows="5" spellcheck="false" placeholder="Select text on the left, or paste a redacted passage here."></textarea>
+<div class="notice" id="warning"></div>
+<label for="delivery">How to ask</label><select id="delivery"><option value="chat">Copy into my AI chat</option><option value="direct">Ollama on this computer</option><option value="openai">OpenAI API</option><option value="anthropic">Anthropic API</option><option value="google">Google Gemini API</option><option value="openrouter">OpenRouter API</option></select>
+<div id="local" hidden><label for="llm">Model name</label><input id="llm" autocomplete="off"><p id="endpoint">Uses 127.0.0.1:11434. Verify your model runs locally.</p><div id="credentials" hidden><label for="key">API key for this request</label><input id="key" type="password" autocomplete="off"><p>The provider may charge for processing and retain data. Use only an approved service. Keys are cleared when you send or switch providers.</p></div></div>
+<button id="preview" class="primary wide">Preview prompt</button>
+<hr><h2>Feedback</h2>
+<textarea rows="4" id="reply" placeholder="Paste a tutor reply or note what you will try. Remove identifying details."></textarea><button id="addReply">Keep feedback</button><div id="responses"></div>
+</div>
+<div id="action" class="pane" hidden><h2>Return to this moment</h2>
+<label for="next">What will you try?</label><textarea id="next" rows="5" placeholder="Choose one change you can observe."></textarea>
+<label for="due">Review on</label><input id="due" type="date">
+<label for="review">What happened when you tried it?</label><textarea id="review" rows="5"></textarea><p>Write a follow-up to mark this entry reviewed.</p>
+<hr><label for="record">AI-use record</label><textarea id="record" rows="5" placeholder="Which tool did you use? What did you accept, reject or change, and why?"></textarea></div>
+<div id="history" class="pane" hidden><h2>Saved versions</h2><p>Save a version before you revise. Compare it with your current writing and restore it if needed.</p><div id="versions"></div></div>
+</section></div>
+<dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><span class="grow"></span><button id="dismiss" aria-label="Close">✕</button></div><div id="content"></div></dialog>
+</body></html>

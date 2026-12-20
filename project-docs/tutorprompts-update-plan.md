@@ -6,7 +6,7 @@ Based on local ReflectiveWriter 1.3 (`aef65c3`), TutorPrompts 4.5.0 (`04191ba`, 
 
 ## Implementation status
 
-The local 1.4 candidate supersedes the proposed patch sequence below. See [the current build guide](shared-assembly.md). The old US6 file was an unregistered duplicate. The active source is critical-incident.md. The current recipe format is JSON. Each product and the shared builder have separate Git histories. The website journeys and a dedicated application remain proposals.
+The local 1.4 candidate supersedes the proposed patch sequence below. See [the current build guide](shared-assembly.md). The old US6 file was an unregistered duplicate. The active source is critical-incident.md. The current recipe format is JSON. Each product and the shared builder have separate Git histories. The website journeys remain proposals. The later [desktop preview](../desktop/README.md) implements the separately branded application on the shared desktop platform. It includes optional direct delivery. Use fictional material for evaluation.
 
 ## Recommendation
 

@@ -11,7 +11,7 @@ Omit --out to inspect the manifest. Use an empty destination for a new build. Du
 
 The local 1.4 candidate keeps RF1–RF9 and the professional families. All 39 downloads used the shared engine before the 1.4 content edits. The plain-text rw.txt shortcut now follows the master. The practice index checks all 33 tool codes against their titles. Old 1.0–1.3 archives remain unchanged.
 
-RF6 invites one evidence-based next step. RF8 distinguishes a single choice from a pattern. Both must respect anonymity before quoting. Run the new fictional checks in the educator test cards before release. RF6 and RF8 also have chat and direct recipes, for example rf6-chat.json. Each template has a single [[EXCERPT]] field. There is no connection to a live AI service. Keep real drafts out of tests.
+RF6 invites one evidence-based next step. RF8 distinguishes a single choice from a pattern. Both must respect anonymity before quoting. Run the new fictional checks in the educator test cards before release. RF6 and RF8 also have chat and direct recipes, for example rf6-chat.json. Each template has a single [[EXCERPT]] field. The builder is offline. The desktop application can use these templates with an explicitly selected AI service. Keep real drafts out of tests.
 
 ## Maintenance
 

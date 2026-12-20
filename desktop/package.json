@@ -1,0 +1,62 @@
+{
+  "name": "reflective-desktop",
+  "productName": "Reflective Desktop",
+  "version": "0.1.0",
+  "description": "Local reflective journal with guided practice and revision.",
+  "author": "Reflective Writer",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "homepage": "https://markbeachill.github.io/reflectivewriter/",
+  "scripts": {
+    "prepare-ui": "python prepare.py",
+    "start": "npm run prepare-ui && electron .",
+    "test": "npm run prepare-ui && node test.cjs",
+    "dist:win": "npm run test && electron-builder --win --publish never",
+    "dist:portable": "npm run test && electron-builder --win zip --publish never",
+    "smoke": "npm run prepare-ui && node smoke.cjs"
+  },
+  "allowScripts": {
+    "electron@39.8.10": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0",
+    "jsdom": "26.1.0"
+  },
+  "build": {
+    "appId": "io.github.markbeachill.reflectivedesktop",
+    "productName": "Reflective Desktop",
+    "files": [
+      "main.js",
+      "preload.js",
+      "journal.js",
+      "platform/**/*",
+      "ui/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signExecutable": false,
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false
+    },
+    "artifactName": "Reflective-Desktop-${version}-${arch}.${ext}"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/markbeachill/reflectivewriter.git"
+  },
+  "overrides": {
+    "extract-zip": {
+      "yauzl": "^3.2.0"
+    }
+  },
+  "desktopName": "reflective-desktop.desktop"
+}
