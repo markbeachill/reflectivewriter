@@ -1,0 +1,2 @@
+# Used by scripts/build_examples.py to read src/examples/items/*.yml.
+PyYAML==6.0.3

@@ -82,10 +82,13 @@ kept apart from `style.css`; it is scoped under `.ai-chat-page` so the two never
 
 ## Building
 
-Requires Python 3 (standard library only). The detailed maintainer build guide is
+The full build uses Python 3.12 and PyYAML for the worked examples. The detailed maintainer build guide is
 [`BUILD_AND_GENERATOR_GUIDE.md`](BUILD_AND_GENERATOR_GUIDE.md); the short version is below.
 
 ```bash
+# Install dependencies in your Python environment
+python -m pip install -r requirements.txt
+
 # Rebuild all generated outputs
 python scripts/build_all.py
 
