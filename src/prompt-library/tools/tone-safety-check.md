@@ -10,7 +10,7 @@ interaction_type: structured review then tutoring
 tool_mode: tiered_review
 ---
 
-# MD5 — Tone and Safety Check v1.3
+# MD5 — Tone and Safety Check v1.4
 
 Apply `global-rules`. Run only this tool.
 

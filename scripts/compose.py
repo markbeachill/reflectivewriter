@@ -83,6 +83,8 @@ def build(recipe, roots):
         trace.append({"source": owner + ":" + rel, "sha256": digest(raw)})
         return raw.decode("utf-8").replace("\r\n", "\n")
 
+    require(len(layout["sections"]) == len(set(layout["sections"])), "Duplicate section")
+    require("shared/05-help-system.md" in layout["sections"] or app, "Library help is required")
     paths = []
     for t in chosen:
         releases[t.owner] = catalogues[t.owner][2]
@@ -92,7 +94,7 @@ def build(recipe, roots):
         fields = dict(re.findall(r"(?m)^(\w+): (.+)$", front))
         for k, v in (("tool_code", t.code), ("id", t.id), ("run_policy", "selected_only")):
             require(fields.get(k) == v, f"{t.key}: inconsistent {k}")
-        require(t.tool_mode in TOOL_MODES and fields.get("tool_mode", t.tool_mode) == t.tool_mode,
+        require(t.tool_mode in TOOL_MODES and fields.get("tool_mode") == t.tool_mode,
                 f"{t.key}: inconsistent mode")
         require(t.key in layout["approved"], f"{t.key}: outside reviewed {profile} {kind} tools")
         if t.owner != profile:
@@ -121,6 +123,8 @@ def build(recipe, roots):
 
     def renumber(text, number):
         text = re.sub(r"(?m)^master_number: .*\n", "", text)
+        if app:
+            return re.sub(r"(?m)^menu_number: .*\n", "", text)
         return re.sub(r"(?m)^menu_number: .*$", f"menu_number: {number}", text)
 
     spec = dict(id=name, kind=kind, app_delivery=delivery, tools=paths, tool_metadata_mode="mini",
@@ -132,6 +136,7 @@ def build(recipe, roots):
         if not app:
             require(f"{i} | {t.code} | {t.title} | {t.id}" in output and
                     f"{i}. **{t.code} — {t.title}**" in output, "Routing mismatch")
+    require(not re.search(r"\{\{[^{}\n]+\}\}", output), "Unresolved placeholder")
     if app:
         require(re.findall(r"\[\[(\w+)\]\]", output) == ["EXCERPT"], "Invalid app fields")
         require("return to the menu" not in output and "id: launcher" not in output, "Navigation leak")
@@ -154,7 +159,10 @@ def main():
         return
     args.out.mkdir(exist_ok=True, parents=True)
     name = manifest["recipe"]["id"]
-    for ext, content in ((".md", output), (".json", data)):
+    targets = ((".md", output), (".json", data))
+    for ext, _ in targets:
+        require(not (args.out / (name + ext)).exists(), f"Output already exists: {name + ext}")
+    for ext, content in targets:
         path = args.out / (name + ext)
         with path.open("xb") as f:
             f.write(content.encode())

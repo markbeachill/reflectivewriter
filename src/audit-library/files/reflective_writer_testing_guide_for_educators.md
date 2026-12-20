@@ -1,8 +1,8 @@
-# Reflective Writer — Testing Guide for Educators v1.3
+# Reflective Writer — Testing Guide for Educators v1.4
 
-**Release stamp:** Reflective Writer version v1.3 / Prompt-library suite v1.3 / Testing pack v1.3  
+**Release stamp:** Reflective Writer version v1.4 / Prompt-library suite v1.4 / Testing pack v1.4  
 **Public download:** `audit-library/latest/reflective_writer_testing_guide_for_educators.md`  
-**Fixed archive:** `audit-library/v1.3/reflective_writer_testing_guide_for_educators_v1_3.md`
+**Fixed archive:** `audit-library/v1.4/reflective_writer_testing_guide_for_educators_v1_4.md`
 
 Audience: educators, tutors, learning developers and toolkit maintainers.
 

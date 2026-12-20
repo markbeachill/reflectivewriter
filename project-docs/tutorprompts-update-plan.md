@@ -4,6 +4,10 @@
 
 Based on local ReflectiveWriter 1.3 (`aef65c3`), TutorPrompts 4.5.0 (`04191ba`, version in `src/release.yml`) and Draft Desk 0.24.2 (`desktop/package.json`). Release labels below are proposals. No release or migration has been made.
 
+## Implementation status
+
+The local 1.4 candidate supersedes the proposed patch sequence below. See [the current build guide](shared-assembly.md). The old US6 file was an unregistered duplicate. The active source is critical-incident.md. The current recipe format is JSON. Each product and the shared builder have separate Git histories. The website journeys and a dedicated application remain proposals.
+
 ## Recommendation
 
 Make library assembly the first development milestone. Use one versioned Python builder with separate content catalogues and product settings. Each project must still build independently. A later integration build can load both catalogues and select tools from either. Keep the five ReflectiveWriter libraries, master and 33 individual downloads working throughout.

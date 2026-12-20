@@ -10,7 +10,7 @@ interaction_type: guided framework tutoring
 tool_mode: interactive
 ---
 
-# FW3 — Kolb's Experiential Learning Cycle Coach v1.3
+# FW3 — Kolb's Experiential Learning Cycle Coach v1.4
 
 Apply `global-rules`. Run only this tool.
 

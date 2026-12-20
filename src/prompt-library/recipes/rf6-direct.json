@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "rf6-direct",
+  "profile": "reflectivewriter",
+  "kind": "app",
+  "include_tools": [
+    "RF6"
+  ],
+  "delivery": "direct"
+}

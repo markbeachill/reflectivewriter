@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4 — 2026-12-20
+
+Shared library assembly and reflective feedback improvements.
+
+- RF6 checks for evidence and RF8 teaches choices in context. Remove outdated practice routes and validate tool titles.
+
 ## v1.3 — 2026-07-04
 
 Journey-ordered menus, single-tool downloads, complete practice-passage coverage, and a testing/audit regression update.

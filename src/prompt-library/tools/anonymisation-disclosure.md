@@ -10,7 +10,7 @@ interaction_type: structured review
 tool_mode: full_review
 ---
 
-# MD3 — Anonymisation and Disclosure Awareness v1.3
+# MD3 — Anonymisation and Disclosure Awareness v1.4
 
 Apply `global-rules`. Run only this tool.
 

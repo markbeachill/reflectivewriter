@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "reflection",
+  "profile": "reflectivewriter",
+  "kind": "custom",
+  "include_tools": [
+    "RF8",
+    "RF3",
+    "RF6"
+  ]
+}

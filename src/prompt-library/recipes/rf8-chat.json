@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "rf8-chat",
+  "profile": "reflectivewriter",
+  "kind": "app",
+  "include_tools": [
+    "RF8"
+  ],
+  "delivery": "chat"
+}

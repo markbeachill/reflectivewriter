@@ -77,6 +77,14 @@ def parse(path: Path) -> Item:
 
 def load_items() -> List[Item]:
     items = [parse(p) for p in sorted(SRC_DIR.glob("*.md"))]
+    registry = json.loads((ROOT / "src/prompt-library/tool-metadata.json").read_text(encoding="utf-8"))
+    titles = {tool["code"]: tool["title"] for tool in registry["tools"]}
+    for item in items:
+        if titles.get(item.tool_code) != item.tool_title:
+            raise ValueError(f"{item.id}: wrong practice route for {item.tool_code}")
+    missing = titles.keys() - {item.tool_code for item in items}
+    if missing:
+        raise ValueError(f"Missing practice passages for {sorted(missing)}")
     order = {c: i for i, c in enumerate(CATEGORY_ORDER)}
     items.sort(key=lambda it: (order.get(it.category, 99), it.tool_code))
     return items
@@ -176,7 +184,7 @@ def build(check: bool) -> int:
             p.unlink()
     for path, content in expected.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
+        path.write_text(content, encoding="utf-8", newline="\n")
     print(f"built source-material: {len(items)} items + index + data json")
     return 0
 

@@ -1,7 +1,7 @@
 id: us-academic
 title: "US and Academic Reflection Tutor Library"
 latest_output: docs/prompt-libraries/latest/05_us_academic_reflection_library.md
-archive_output: docs/prompt-libraries/v1.3/05_us_academic_reflection_library_v1_3.md
+archive_output: docs/prompt-libraries/v1.4/05_us_academic_reflection_library_v1_4.md
 tool_metadata_mode: mini
 sections:
   - pack-sections/us-academic/00-manifest.md

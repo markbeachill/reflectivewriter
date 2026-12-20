@@ -10,7 +10,7 @@ interaction_type: structured review
 tool_mode: full_review
 ---
 
-# RF9 — AI-Use Record v1.3
+# RF9 — AI-Use Record v1.4
 
 Apply `global-rules`. Run only this tool.
 
