@@ -9,6 +9,7 @@ from compose import build, read_json
 from check_labels import apps
 from product_labels import emit
 emit(root/"src/product.labels.json", here/"ui/catalogue.js")
+(here/'ui/icon.svg').write_bytes((here/'build/icon.svg').read_bytes())
 templates = {}
 for tool in ("rf6", "rf8"):
     for delivery in ("chat", "direct"):

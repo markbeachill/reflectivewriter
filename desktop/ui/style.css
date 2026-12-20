@@ -1,18 +1,18 @@
 *{box-sizing:border-box}
-:root{--ink:#1d3533;--muted:#526963;--line:#dae3df;--bg:#fff;--soft:#f3f7f5;--green:#106652;--selected:#deeee8;--paper:#f9f7f1;--gold:#784a1f}
+:root{--ink:#24292f;--muted:#59636e;--line:#dcdfea;--bg:#fff;--soft:#eef0f8;--accent:#3b4d8f;--selected:#dce2f8;--paper:#f9f7f1;--gold:#784a1f}
 body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.5 "Segoe UI",sans-serif}
-body.dark{color-scheme:dark;--ink:#e2eeea;--muted:#b1c6be;--line:#3a504f;--bg:#172929;--soft:#203432;--green:#116c57;--selected:#2a5046;--paper:#33302b;--gold:#f2c796}
+body.dark{color-scheme:dark;--ink:#e9ecfc;--muted:#bdc6df;--line:#404964;--bg:#191d2e;--soft:#252b40;--accent:#485da2;--selected:#35426e;--paper:#33302b;--gold:#f2c796}
 [hidden]{display:none!important}
 button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:var(--bg);min-width:0}
 input,select,textarea{width:100%}select{cursor:pointer}button{cursor:pointer;font-weight:550;font-size:13px}
 button:hover{background:var(--selected)}button:disabled{opacity:.55;cursor:default}
-:focus-visible{outline:2px solid #40a18c;outline-offset:1px}
-button.primary{background:var(--green);color:white;border-color:transparent}button.primary:hover{filter:brightness(1.15)}
+:focus-visible{outline:2px solid #788fdf;outline-offset:1px}
+button.primary{background:var(--accent);color:white;border-color:transparent}button.primary:hover{filter:brightness(1.15)}
 .wide{width:100%;margin:9px 0}h2{font:600 18px/1.3 "Segoe UI";margin:4px 0 12px}
 .grow{flex:1}.row,header,#tabs{display:flex;align-items:center;gap:9px}
-header{padding:0 16px;height:60px;background:#143d39;color:#fff}
-header strong{font-size:17px;letter-spacing:-.3px}header button{background:none;border-color:#53716b;color:#fff}header button:hover{background:#25534c}#toggle{border:none;font-size:18px}
-#status{color:#cce8dc;font-size:12px}
+header{padding:0 16px;height:60px;background:#29386f;color:#fff}
+header strong{font-size:17px;letter-spacing:-.3px}header button{background:none;border-color:#8795c3;color:#fff}header button:hover{background:#405390}#toggle{border:none;font-size:18px}
+#status{color:#e1e6ff;font-size:12px}
 #layout{height:calc(100vh - 60px);display:grid;grid-template-columns:225px minmax(0,1fr) clamp(300px,27vw,410px)}
 aside{padding:20px 14px 14px;background:var(--soft);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:7px;min-height:0}
 aside h2{margin:0}aside select{background:transparent;border:none;font-size:13px}
@@ -36,9 +36,9 @@ textarea{resize:vertical;display:block;line-height:1.6;margin-bottom:9px}
 .notice{background:var(--paper);padding:11px;border-radius:8px;color:var(--gold);font-size:13px}
 hr{border:0;border-top:1px solid var(--line);margin:19px 0}
 dialog{width:min(610px,90vw);background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:16px;padding:24px;max-height:88vh}
-dialog::backdrop{background:#09272380}dialog button,.pane button{margin:5px 5px 3px 0}
+dialog::backdrop{background:#1b244b80}dialog button,.pane button{margin:5px 5px 3px 0}
 dialog h2{margin:0}dialog pre,.note,.compare{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:12px;background:var(--soft);border-radius:8px;margin:12px 0;max-height:45vh;overflow:auto}
 del{background:#f5cec7;color:#672715}ins{background:#c8efdc;color:#12392c}
 #layout.fold{grid-template-columns:0 minmax(0,1fr) clamp(300px,29vw,410px)}.fold aside{visibility:hidden}
-@media(max-width:1020px){#layout,#layout.fold{grid-template-columns:minmax(0,1fr) 300px}aside{position:fixed;z-index:5;width:250px;top:60px;bottom:0;box-shadow:5px 10px 25px #16312d22}#page{padding:16px}header{gap:6px}#page .row label{display:none}}
+@media(max-width:1020px){#layout,#layout.fold{grid-template-columns:minmax(0,1fr) 300px}aside{position:fixed;z-index:5;width:250px;top:60px;bottom:0;box-shadow:5px 10px 25px #20294922}#page{padding:16px}header{gap:6px}#page .row label{display:none}}
 @media(max-height:710px){#page{padding-top:12px}#title{margin:10px 0}#question{margin:7px 0;padding:8px}}
