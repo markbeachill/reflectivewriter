@@ -1,7 +1,7 @@
 {
   "name": "reflective-desktop",
   "productName": "Reflective Desktop",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Local reflective journal with guided practice and revision.",
   "author": "Reflective Writer",
   "license": "UNLICENSED",
@@ -14,7 +14,8 @@
     "test": "npm run prepare-ui && node test.cjs",
     "dist:win": "npm run test && electron-builder --win --publish never",
     "dist:portable": "npm run test && electron-builder --win zip --publish never",
-    "smoke": "npm run prepare-ui && node smoke.cjs"
+    "smoke": "npm run prepare-ui && node smoke.cjs",
+    "dist:linux": "npm test && electron-builder --linux AppImage --x64 --publish never"
   },
   "allowScripts": {
     "electron@39.8.10": true,
@@ -47,7 +48,15 @@
       "oneClick": false,
       "perMachine": false
     },
-    "artifactName": "Reflective-Desktop-${version}-${arch}.${ext}"
+    "artifactName": "Reflective-Desktop-${version}-${arch}.${ext}",
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Office",
+      "icon": "build/icon.png",
+      "artifactName": "Reflective-Desktop-${version}-linux-x86_64.${ext}"
+    }
   },
   "repository": {
     "type": "git",
