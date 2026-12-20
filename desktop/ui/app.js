@@ -186,7 +186,7 @@ function preview(){
     node("pre",prompt),label,send);
 }
 function settings(){
-  modal("Journal settings",node("p",ui.label("app-name")+" 0.1.0 · "+ui.label("library-name")+" "+templates["rf6-chat"].version),
+  modal("Journal settings",node("p",ui.label("app-name")+" 0.2.0 · "+ui.label("library-name")+" "+templates["rf6-chat"].version),
     node("p","Use anonymised writing. Saved journals and previous copies are plain files in this user's Reflective Desktop profile. Backups include feedback and versions. Protect exports and backups separately."),
     btn("Check GitHub for updates",async()=>modal(ui.label("app-name"),node("p",await api.updates()))),
     btn("Toggle light / dark",()=>{document.body.classList.toggle("dark");localStorage.setItem("reflective.theme",document.body.classList.contains("dark")?"dark":"light");}),
