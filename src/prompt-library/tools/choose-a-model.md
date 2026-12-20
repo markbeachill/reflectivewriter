@@ -10,7 +10,7 @@ interaction_type: advisory
 tool_mode: routing_helper
 ---
 
-# FW5 — Choose a Model v1.3
+# FW5 — Choose a Model v1.4
 
 Apply `global-rules`. Run only this tool.
 

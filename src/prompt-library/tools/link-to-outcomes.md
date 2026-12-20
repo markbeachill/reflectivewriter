@@ -10,7 +10,7 @@ interaction_type: advisory tutoring
 tool_mode: interactive
 ---
 
-# US4 — Link to Learning Outcomes v1.3
+# US4 — Link to Learning Outcomes v1.4
 
 Apply `global-rules`. Run only this tool.
 

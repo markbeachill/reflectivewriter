@@ -4,7 +4,7 @@ id: manifest
 title: NHS and Healthcare Reflection Tutor Library
 type: manifest
 run_policy: reference_only
-version: 1.3
+version: 1.4
 created_for: reflective report writing toolkit
 ---
 
@@ -13,15 +13,15 @@ This section is for internal reference only. Do not output this section to the u
 
 # NHS and Healthcare Reflection Tutor Library
 
-**Version:** v1.3
-**Last updated:** 2026-07-04
+**Version:** v1.4
+**Last updated:** 2026-12-20
 **Status:** active public release
 **Part of:** Reflective Report Writing Tutor
 
-**Release stamp:** Reflective Writer toolkit v1.3 / Prompt-library suite v1.3
-**This file:** NHS and Healthcare Reflection Tutor Library v1.3
+**Release stamp:** Reflective Writer toolkit v1.4 / Prompt-library suite v1.4
+**This file:** NHS and Healthcare Reflection Tutor Library v1.4
 **Public download:** `prompt-libraries/latest/03_nhs_healthcare_reflection_library.md`
-**Fixed archive:** `prompt-libraries/v1.3/03_nhs_healthcare_reflection_library_v1_3.md`
+**Fixed archive:** `prompt-libraries/v1.4/03_nhs_healthcare_reflection_library_v1_4.md`
 
 ## Operating instruction
 

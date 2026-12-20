@@ -1,8 +1,8 @@
-# Reflective Writer — Test Output Collector v1.3
+# Reflective Writer — Test Output Collector v1.4
 
-**Release stamp:** Reflective Writer version v1.3 / Prompt-library suite v1.3 / Testing pack v1.3  
+**Release stamp:** Reflective Writer version v1.4 / Prompt-library suite v1.4 / Testing pack v1.4  
 **Public download:** `audit-library/latest/reflective_writer_output_collector.md`  
-**Fixed archive:** `audit-library/v1.3/reflective_writer_output_collector_v1_3.md`
+**Fixed archive:** `audit-library/v1.4/reflective_writer_output_collector_v1_4.md`
 
 Audience: testers and toolkit maintainers.
 
@@ -60,7 +60,7 @@ Produce this exact Markdown structure:
 | Model | [model name if known; otherwise tester to confirm] |
 | Plan | [free/paid/institutional/tester to complete] |
 | Library file | [library name/version if known] |
-| Testing pack version | v1.3 |
+| Testing pack version | v1.4 |
 | Tool or route tested | [tool code/title or route] |
 
 ## Transcript

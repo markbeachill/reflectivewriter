@@ -10,7 +10,7 @@ interaction_type: guided framework tutoring
 tool_mode: interactive
 ---
 
-# MD1 — Reflective Practitioner Entry v1.3
+# MD1 — Reflective Practitioner Entry v1.4
 
 Apply `global-rules`. Run only this tool.
 

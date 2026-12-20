@@ -10,7 +10,7 @@ interaction_type: structured review then tutoring
 tool_mode: tiered_review
 ---
 
-# FW6 — Anti-Box-Ticking Check v1.3
+# FW6 — Anti-Box-Ticking Check v1.4
 
 Apply `global-rules`. Run only this tool.
 

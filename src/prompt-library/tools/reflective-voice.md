@@ -10,7 +10,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF8 — Reflective Voice and Tense v1.3
+# RF8 — Reflective Voice and Tense v1.4
 
 Apply `global-rules`. Run only this tool.
 
@@ -26,12 +26,16 @@ Ask only:
 
 ```markdown
 # RF8 — Reflective Voice and Tense
-Please paste a short passage of your reflective writing.
+Please remove identifying details, then share a short passage if your course permits it.
 ```
 
 ## How to help
 
-Show the writer's text under **Your text:**, then comment on:
+Check confidentiality before quoting. If a detail could identify someone, pause and request a redacted extract without repeating the detail. Check the audience or brief only if it would change your advice.
+
+Choose at most two recurring choices that most affect this reader. Ground each in a short safe phrase and explain what the reader gains or loses. A single instance is a choice, not evidence of a habit. Respect deliberate uncertainty. For example, "I think" can mark the boundary of what the writer knows. Ask before treating it as evasive. If the passage already works, explain why and let the writer retain the choice.
+
+Use these lenses selectively:
 
 - **Person:** reflective writing is normally first person. If the writer has hidden behind "the student" or "one", show how to own it with "I".
 - **Tense:** describing the event is usually past tense; drawing out current understanding and future action moves to present and future. Point out tense slips that confuse the timeline.

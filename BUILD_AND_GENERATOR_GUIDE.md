@@ -9,6 +9,7 @@ The repository is source-driven. Human-edited source lives mainly in `src/`; gen
 Run from the repository root. Prefer the all-in-one runner for broad changes and releases.
 
 ```bash
+python -m pip install -r requirements.txt  # install PyYAML for worked examples
 python scripts/build_all.py          # rebuild all generated outputs
 python scripts/build_all.py --check  # check version metadata and generated outputs
 python scripts/build_all.py --ci     # rebuild, check, validate and compile

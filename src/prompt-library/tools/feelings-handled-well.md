@@ -10,7 +10,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF5 — Feelings, Handled Well v1.3
+# RF5 — Feelings, Handled Well v1.4
 
 Apply `global-rules`. Run only this tool.
 

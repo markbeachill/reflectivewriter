@@ -1,8 +1,8 @@
-# Reflective Writer — Test Log Template v1.3
+# Reflective Writer — Test Log Template v1.4
 
-**Release stamp:** Reflective Writer version v1.3 / Prompt-library suite v1.3 / Testing pack v1.3  
+**Release stamp:** Reflective Writer version v1.4 / Prompt-library suite v1.4 / Testing pack v1.4  
 **Public download:** `audit-library/latest/reflective_writer_test_log_template.md`  
-**Fixed archive:** `audit-library/v1.3/reflective_writer_test_log_template_v1_3.md`
+**Fixed archive:** `audit-library/v1.4/reflective_writer_test_log_template_v1_4.md`
 
 Use this template to record manual testing. Keep real student, patient, service-user, colleague and placement details out of the log.
 
@@ -12,9 +12,9 @@ Use this template to record manual testing. Keep real student, patient, service-
 | --- | --- |
 | Tester |  |
 | Date |  |
-| Reflective Writer version | v1.3 |
+| Reflective Writer version | v1.4 |
 | Prompt-library file(s) tested |  |
-| Testing pack version | v1.3 |
+| Testing pack version | v1.4 |
 | Platform/model/plan |  |
 | Notes on setup |  |
 

@@ -71,6 +71,6 @@ def page(title, body, *, css="style.css", body_class="", base=""):
 def write(rel, html):
     path = os.path.join(DOCS, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     print("wrote", rel)

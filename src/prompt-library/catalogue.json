@@ -1,0 +1,53 @@
+{
+  "name": "reflectivewriter",
+  "layouts": {
+    "custom": {
+      "header": "pack-sections/composed/start.md",
+      "sections": [
+        "shared/01-global-rules.md",
+        "shared/05-help-system.md",
+        "shared/02-markdown-output-rules.md",
+        "pack-sections/composed/menu.md"
+      ],
+      "approved": [
+        "tutorprompts:style-clarity-review",
+        "reflectivewriter:reflective-voice",
+        "reflectivewriter:depth-ladder",
+        "reflectivewriter:description-detox"
+      ]
+    },
+    "app": {
+      "header": "pack-sections/composed/session.md",
+      "sections": [
+        "shared/01-global-rules.md",
+        "pack-sections/composed/support.md"
+      ],
+      "footer": [
+        "pack-sections/composed/excerpt.md"
+      ],
+      "approved": [
+        "reflectivewriter:reflective-voice",
+        "reflectivewriter:depth-ladder"
+      ]
+    }
+  },
+  "imports": {
+    "tutorprompts:style-clarity-review": {
+      "sha256": "d893f1c4d772aef27ae037f7545f52d8bc07f72f1b05519635f9ac33d81be0c5",
+      "replace": [
+        [
+          "WT6 reviews how the writing is worded. If you notice a problem with the argument, reasoning, evidence or structure, do not use an improvement on it. You may mention it in one line in the overall advice and suggest the matching tool, such as AT2 Argument Map or AT4 Evidence Gap Checker for reasoning and evidence, or a Structure Tutor tool for organisation.",
+          "WT6 addresses wording. Keep feedback within this selection. If reasoning needs attention, invite the writer to consider the evidence themselves."
+        ],
+        [
+          "Apply the global rule Precision before polish, including its examples of similar-looking terms.",
+          "Apply Precision and plain wording. Use fictional material for demonstrations."
+        ],
+        [
+          "Do not rewrite the whole piece unless asked.",
+          "Never supply submission-ready wording, even on request. Never infer a feeling, insight or intention. Check for identifying details before quoting and pause for redaction if necessary."
+        ]
+      ]
+    }
+  }
+}

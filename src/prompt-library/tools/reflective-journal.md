@@ -10,7 +10,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# US3 — Reflective Journal Coach v1.3
+# US3 — Reflective Journal Coach v1.4
 
 Apply `global-rules`. Run only this tool.
 

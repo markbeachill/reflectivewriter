@@ -263,7 +263,7 @@ def write_outputs() -> list[str]:
     for path, text in expected_outputs().items():
         old = path.read_text(encoding="utf-8") if path.exists() else None
         if old != text:
-            path.write_text(text, encoding="utf-8")
+            path.write_text(text, encoding="utf-8", newline="\n")
             changes.append(rel(path) or str(path))
     return changes
 

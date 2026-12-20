@@ -10,7 +10,7 @@ interaction_type: guided framework tutoring
 tool_mode: interactive
 ---
 
-# FW2 — What? So What? Now What? Coach v1.3
+# FW2 — What? So What? Now What? Coach v1.4
 
 Apply `global-rules`. Run only this tool.
 

@@ -269,7 +269,7 @@ def build(check: bool = False) -> int:
             path.unlink()
     for path, content in expected.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
+        path.write_text(content, encoding="utf-8", newline="\n")
         print("wrote", path.relative_to(DOCS))
     print(f"built {len(META['tools'])} example pages + index from {EXAMPLES_DIR.relative_to(ROOT)}")
     return 0

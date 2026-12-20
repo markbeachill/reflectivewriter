@@ -27,6 +27,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from prompt_engine import assemble
 import json
 import os
 import re
@@ -54,11 +55,11 @@ FAMILY_ORDER = [
 ]
 
 MASTER_LIBRARY_CHOICES = [
-    ("A", "reflective-foundations", "Reflective Foundations — use when you need core reflective-writing help."),
-    ("B", "reflective-frameworks", "Reflective Frameworks — use when you have been told to use a named model."),
-    ("C", "nhs-healthcare", "NHS & Healthcare — use for nursing, midwifery, healthcare and NMC-style reflection."),
-    ("D", "medical", "Medical — use for UK medical, PA/AA or portfolio-style reflection."),
-    ("E", "us-academic", "US & Academic — use for service-learning, journals, eportfolio or academic reflection."),
+    ("A", "reflective-foundations", "Reflective Foundations â€” use when you need core reflective-writing help."),
+    ("B", "reflective-frameworks", "Reflective Frameworks â€” use when you have been told to use a named model."),
+    ("C", "nhs-healthcare", "NHS & Healthcare â€” use for nursing, midwifery, healthcare and NMC-style reflection."),
+    ("D", "medical", "Medical â€” use for UK medical, PA/AA or portfolio-style reflection."),
+    ("E", "us-academic", "US & Academic â€” use for service-learning, journals, eportfolio or academic reflection."),
 ]
 
 MINI_PACKS = [
@@ -174,6 +175,8 @@ def read_front_matter(path: Path) -> Dict[str, str]:
 def validate_tool_files(metadata: Dict[str, ToolMeta]) -> None:
     """Ensure each source tool declares the canonical tool_mode from metadata."""
     errors: List[str] = []
+    for orphan in sorted({p.stem for p in (SRC / "tools").glob("*.md")} - set(metadata)):
+        errors.append(f"Unregistered tool source {orphan}.md")
     for tool in metadata.values():
         path = SRC / "tools" / f"{tool.id}.md"
         if not path.exists():
@@ -255,11 +258,11 @@ def _tool_menu_lines(tools: Sequence[ToolMeta], *, grouped: bool = False) -> Lis
                 lines.append("")
             lines.append(f"**{items[0].family_label}**")
             for t in items:
-                lines.append(f"{number}. **{t.code} — {t.title}** — {t.launcher_description}")
+                lines.append(f"{number}. **{t.code} â€” {t.title}** â€” {t.launcher_description}")
                 number += 1
         return lines
     for number, t in enumerate(tools, start=1):
-        lines.append(f"{number}. **{t.code} — {t.title}** — {t.launcher_description}")
+        lines.append(f"{number}. **{t.code} â€” {t.title}** â€” {t.launcher_description}")
     return lines
 
 
@@ -282,8 +285,8 @@ def generate_master_family_menus(tools: Sequence[ToolMeta]) -> str:
             continue
         if lines:
             lines.append("")
-        family_name = label.split(" — ", 1)[0]
-        lines.append(f"### {letter} — {family_name}")
+        family_name = label.split(" â€” ", 1)[0]
+        lines.append(f"### {letter} â€” {family_name}")
         lines.extend(_tool_menu_lines(items))
     return "\n".join(lines)
 
@@ -312,7 +315,7 @@ def generate_menu_mapping(spec: Dict[str, object], tools: Sequence[ToolMeta]) ->
             # launcher menu, so shared tools stay correct in every pack.
             aliases = [str(number)] + named
         alias_str = ", ".join(f"`{a}`" for a in aliases)
-        lines.append(f"- {alias_str} → run `{t.id}`")
+        lines.append(f"- {alias_str} â†’ run `{t.id}`")
     return "\n".join(lines) + "\n"
 
 
@@ -362,26 +365,8 @@ def build_pack(spec: Dict[str, object], metadata: Dict[str, ToolMeta]) -> tuple[
         if key not in spec:
             raise ValueError(f"pack {spec.get('id')} missing required key: {key}")
 
-    tool_meta = ordered_tool_meta(spec, metadata)
-    mode = str(spec.get("tool_metadata_mode", "master"))
-
-    parts: List[str] = [HEADER.read_text(encoding="utf-8")]
-    for rel in spec["sections"]:  # type: ignore[union-attr]
-        section = read_source(str(rel))
-        section = render_generated_sections(section, spec, tool_meta)
-        parts.append(section)
-
-    menu_i = 0
-    for rel in spec["tools"]:  # type: ignore[union-attr]
-        rel = str(rel)
-        block = read_source(rel)
-        if rel.startswith("tools/"):
-            menu_i += 1
-            if mode == "mini":
-                block = mini_tool_metadata(block, menu_i)
-        parts.append(block)
-
-    output_text = "\n\n\n".join(p.rstrip("\n") for p in parts).rstrip() + "\n"
+    output_text = assemble(spec, ordered_tool_meta(spec, metadata), read_source,
+                           render_generated_sections, mini_tool_metadata)
     latest = ROOT / str(spec["latest_output"])
     archive = ROOT / str(spec["archive_output"]) if spec.get("archive_output") else None
     return latest, archive, output_text
@@ -392,7 +377,7 @@ def write_if_changed(path: Path, text: str) -> bool:
     if old == text:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
     return True
 
 
@@ -419,7 +404,7 @@ def single_tool_manifest_section(tool: ToolMeta, version: str) -> str:
         "",
         "This section is for internal reference only. Do not output this section to the user.",
         "",
-        f"**This file:** Reflective Report Writing Tutor single-tool pack — {tool.code} v{version}",
+        f"**This file:** Reflective Report Writing Tutor single-tool pack â€” {tool.code} v{version}",
         "",
         "This pack contains one tool from the Reflective Report Writing Tutor toolkit, plus the",
         "shared global rules, help system and Markdown output rules. It has no launcher and no",
@@ -437,12 +422,15 @@ def single_tool_manifest_section(tool: ToolMeta, version: str) -> str:
 
 
 def build_single_tool_pack(tool: ToolMeta, version: str) -> str:
-    parts: List[str] = [HEADER.read_text(encoding="utf-8")]
-    parts.append(single_tool_manifest_section(tool, version))
-    for rel in SINGLE_TOOL_SECTIONS:
-        parts.append(read_source(rel))
-    parts.append(read_source(f"tools/{tool.id}.md"))
-    return "\n\n\n".join(p.rstrip("\n") for p in parts).rstrip() + "\n"
+    spec = dict(id=tool.id, sections=["manifest", *SINGLE_TOOL_SECTIONS],
+                tools=[f"tools/{tool.id}.md"])
+
+    def source(rel):
+        if rel == "manifest":
+            return single_tool_manifest_section(tool, version)
+        return read_source(rel)
+
+    return assemble(spec, [tool], source, lambda text, *_: text, mini_tool_metadata)
 
 
 def single_tool_outputs(metadata: Dict[str, ToolMeta]) -> Dict[Path, str]:
@@ -476,13 +464,20 @@ def ordered_metadata_ids(metadata: Dict[str, ToolMeta]) -> List[str]:
     return list(metadata.keys())
 
 
+def add_markdown(z, name, text):
+    info = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+    info.create_system = 3
+    info.compress_type = zipfile.ZIP_DEFLATED
+    z.writestr(info, text.encode("utf-8"))
+
+
 def build_single_tools_zip_bytes(outputs: Dict[Path, str]) -> bytes:
     import io
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for path in sorted(outputs):
             if path.suffix == ".md":
-                z.writestr(path.name, outputs[path])
+                add_markdown(z, path.name, outputs[path])
     return buf.getvalue()
 
 
@@ -496,7 +491,7 @@ def build_mini_zip_bytes(latest_dir: Path, metadata: Dict[str, ToolMeta]) -> byt
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for name in names:
-            z.write(latest_dir / name, arcname=name)
+            add_markdown(z, name, (latest_dir / name).read_text(encoding="utf-8"))
     return buf.getvalue()
 
 
@@ -517,7 +512,11 @@ def run(check_only: bool) -> int:
     for pack_file in iter_packs():
         spec = read_simple_yaml(pack_file)
         latest, archive, text = build_pack(spec, metadata)
-        for target in (latest, archive):
+        targets = [latest, archive]
+        if spec["id"] == "master":
+            # The public plain-text shortcut must always follow the master.
+            targets.append(latest_dir / "rw.txt")
+        for target in targets:
             if target is None:
                 continue
             if check_only:

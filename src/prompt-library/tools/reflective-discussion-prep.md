@@ -10,7 +10,7 @@ interaction_type: advisory tutoring
 tool_mode: interactive
 ---
 
-# NH6 — Reflective Discussion Prep v1.3
+# NH6 — Reflective Discussion Prep v1.4
 
 Apply `global-rules`. Run only this tool.
 

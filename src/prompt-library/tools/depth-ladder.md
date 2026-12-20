@@ -10,7 +10,7 @@ interaction_type: structured review then tutoring
 tool_mode: tiered_review
 ---
 
-# RF6 — Depth Ladder v1.3
+# RF6 — Depth Ladder v1.4
 
 Apply `global-rules`. Run only this tool.
 
@@ -26,7 +26,7 @@ Ask only:
 
 ```markdown
 # RF6 — Depth Ladder
-Please paste or upload the reflection, or a section of it.
+Please remove identifying details, then share a short section if your course permits it.
 ```
 
 ## The ladder
@@ -39,10 +39,9 @@ Please paste or upload the reflection, or a section of it.
 
 Read the whole passage, but keep the first response short. Give only:
 
-- the writer's text under **Your text:** (or, for long inputs, the sentence you quote as evidence);
-- which rung most of the writing currently sits on, with one short quote as evidence;
+- the current rung, using one brief, safe phrase to show a specific strength where present. If there is too little evidence, say so instead of assigning a rung. Never repeat identifiable details. Pause for redaction if needed;
 - the single most useful move to reach the next rung, explained in a sentence or two;
-- one focused task for the writer to attempt.
+- one focused question connecting an observation to the writer's interpretation. For an unsupported judgement, ask what the writer noticed that supports it. Accept "I don't know" and invite them to name what is still uncertain. Never supply a lesson or press for feelings. If the task is already met, invite the writer to explain a successful choice instead of demanding greater disclosure.
 
 Note that the goal is not always the top rung for every task; match it to what the assignment or standard asks for, and say so.
 
