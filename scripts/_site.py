@@ -40,8 +40,12 @@ DESCRIPTION = (
 
 
 def page(title, body, *, css="style.css", body_class="", base=""):
+    from check_labels import apps
+    from html import escape
+    site_name = escape(apps["reflective-web"]["labels"]["app-name"])
     nav_items = [
         ("Home", f"{base}index.html"),
+        (escape(apps["reflective-desktop"]["labels"]["app-name"]), f"{base}desktop/"),
         ("Try it", f"{base}try-it/"),
         ("Tools", f"{base}tools/"),
         ("Examples", f"{base}examples/"),
@@ -57,11 +61,12 @@ def page(title, body, *, css="style.css", body_class="", base=""):
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>{title}</title>
+<link rel="icon" href="{base}reflective.svg"/>
 <meta content="{DESCRIPTION}" name="description"/>
 <link href="{base}{css}" rel="stylesheet"/>
 </head>
 <body{cls}>
-<header><div class="container nav"><a class="brand" href="{base}index.html">{BRAND}<small>{TAGLINE}</small></a><nav><ul>{nav}</ul></nav></div></header>
+<header><div class="container nav"><a class="brand" href="{base}index.html">{site_name}<small>{TAGLINE}</small></a><nav><ul>{nav}</ul></nav></div></header>
 {body}
 <footer class="footer"><div class="container"><p>{BRAND}. Part of the AI Personal Tutor Toolkit family. Structured support for writing your own reflective reports.</p><p class="footer-links"><a href="{base}guides/anonymisation.html">Anonymisation</a> | <a href="{base}guides/frameworks.html">Frameworks</a> | <a href="{base}changelog/">Changelog</a> | <a href="{base}about.html">About this site</a></p></div></footer>
 </body>
