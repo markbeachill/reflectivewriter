@@ -27,6 +27,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from prompt_engine import assemble
 import json
 import os
 import re
@@ -362,26 +363,8 @@ def build_pack(spec: Dict[str, object], metadata: Dict[str, ToolMeta]) -> tuple[
         if key not in spec:
             raise ValueError(f"pack {spec.get('id')} missing required key: {key}")
 
-    tool_meta = ordered_tool_meta(spec, metadata)
-    mode = str(spec.get("tool_metadata_mode", "master"))
-
-    parts: List[str] = [HEADER.read_text(encoding="utf-8")]
-    for rel in spec["sections"]:  # type: ignore[union-attr]
-        section = read_source(str(rel))
-        section = render_generated_sections(section, spec, tool_meta)
-        parts.append(section)
-
-    menu_i = 0
-    for rel in spec["tools"]:  # type: ignore[union-attr]
-        rel = str(rel)
-        block = read_source(rel)
-        if rel.startswith("tools/"):
-            menu_i += 1
-            if mode == "mini":
-                block = mini_tool_metadata(block, menu_i)
-        parts.append(block)
-
-    output_text = "\n\n\n".join(p.rstrip("\n") for p in parts).rstrip() + "\n"
+    output_text = assemble(spec, ordered_tool_meta(spec, metadata), read_source,
+                           render_generated_sections, mini_tool_metadata)
     latest = ROOT / str(spec["latest_output"])
     archive = ROOT / str(spec["archive_output"]) if spec.get("archive_output") else None
     return latest, archive, output_text
@@ -437,12 +420,15 @@ def single_tool_manifest_section(tool: ToolMeta, version: str) -> str:
 
 
 def build_single_tool_pack(tool: ToolMeta, version: str) -> str:
-    parts: List[str] = [HEADER.read_text(encoding="utf-8")]
-    parts.append(single_tool_manifest_section(tool, version))
-    for rel in SINGLE_TOOL_SECTIONS:
-        parts.append(read_source(rel))
-    parts.append(read_source(f"tools/{tool.id}.md"))
-    return "\n\n\n".join(p.rstrip("\n") for p in parts).rstrip() + "\n"
+    spec = dict(id=tool.id, sections=["manifest", *SINGLE_TOOL_SECTIONS],
+                tools=[f"tools/{tool.id}.md"])
+
+    def source(rel):
+        if rel == "manifest":
+            return single_tool_manifest_section(tool, version)
+        return read_source(rel)
+
+    return assemble(spec, [tool], source, lambda text, *_: text, mini_tool_metadata)
 
 
 def single_tool_outputs(metadata: Dict[str, ToolMeta]) -> Dict[Path, str]:
