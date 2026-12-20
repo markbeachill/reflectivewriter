@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "product": "reflective",
+  "defaultLocale": "en-GB",
+  "apps": {
+    "reflective-web": {
+      "default": "reflective",
+      "libraries": [
+        "reflective"
+      ],
+      "labels": {
+        "en-GB": {
+          "app-name": "Reflective Writer"
+        }
+      }
+    },
+    "reflective-desktop": {
+      "default": "reflective",
+      "libraries": [
+        "reflective"
+      ],
+      "labels": {
+        "en-GB": {
+          "app-name": "Reflective Desktop"
+        }
+      }
+    }
+  },
+  "libraries": {
+    "reflective": {
+      "tools": {
+        "rf6": {
+          "code": "RF6"
+        },
+        "rf8": {
+          "code": "RF8"
+        }
+      },
+      "labels": {
+        "en-GB": {
+          "library-name": "Reflective Writer"
+        }
+      }
+    }
+  },
+  "labels": {
+    "en-GB": {
+      "review": "Explore my reflection",
+      "ai-role": "Reflective coach",
+      "user-role": "Practitioner",
+      "document-name": "Reflection",
+      "feedback": "Reflective feedback",
+      "tool.rf6.title": "Depth Ladder",
+      "tool.rf8.title": "Reflective Voice and Tense"
+    }
+  }
+}

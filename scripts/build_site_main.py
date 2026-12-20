@@ -7,12 +7,15 @@ import build_prompt_libraries as bpl  # noqa: E402
 
 from _site import page, write, BRAND, TAGLINE, VERSION
 
+from check_labels import apps
+from html import escape
+web = apps["reflective-web"]
 PL = "prompt-libraries/latest"
 
 # ---------------------------------------------------------------------------
 # HOME
 # ---------------------------------------------------------------------------
-home_body = f"""<main><section class="hero"><div class="container hero-grid"><div><p class="kicker">Purpose</p><h1>Write your own reflection. Use AI as a tutor.</h1><p class="lead">These toolkit files turn an ordinary AI tool into a reflective-writing tutor. It helps you move from describing what happened to working out what it meant — without writing the reflection for you. Your experience, your feelings, your learning stay yours.</p><div class="btn-row"><a class="button" download="" href="{PL}/reflective_writing_tutor_mini_libraries.zip">Download all mini libraries</a><a class="button secondary" download="" href="{PL}/reflective_writing_tutor_master_library.md">Download master library</a><a class="button secondary" href="try-it/">Try it online</a></div></div><div class="panel"><span class="tag">How it works</span><h2>Choose the help you need.</h2><p>Download a library, upload it to an AI tool, then type <code>prompt</code> to see the menu. Already written something? Choose a tool and paste a passage. Nothing written yet? The coach tools start from your experience, one question at a time — <strong>RF2 Find Your Focus</strong> can even help you choose what to reflect on.</p><p>If you get stuck at any point, say "I'm stuck" and the tutor will take a step back to help you find a manageable next move.</p><p>Not sure where to start? Try the Reflective Foundations library.</p></div></div></section>
+home_body = f"""<main><section class="hero"><div class="container hero-grid"><div><p class="kicker">{escape(web['labels']['library-name'])}</p><h1>Write your own reflection. Use AI as a tutor.</h1><p class="lead">These toolkit files turn an ordinary AI tool into a reflective-writing tutor. It helps you move from describing what happened to working out what it meant — without writing the reflection for you. Your experience, your feelings, your learning stay yours.</p><div class="btn-row"><a class="button" download="" href="{PL}/reflective_writing_tutor_mini_libraries.zip">Download all mini libraries</a><a class="button secondary" download="" href="{PL}/reflective_writing_tutor_master_library.md">Download master library</a><a class="button secondary" href="try-it/">Try it online</a></div></div><div class="panel"><span class="tag">How it works</span><h2>Choose the help you need.</h2><p>Download a library, upload it to an AI tool, then type <code>prompt</code> to see the menu. Already written something? Choose a tool and paste a passage. Nothing written yet? The coach tools start from your experience, one question at a time — <strong>RF2 Find Your Focus</strong> can even help you choose what to reflect on.</p><p>If you get stuck at any point, say "I'm stuck" and the tutor will take a step back to help you find a manageable next move.</p><p>Not sure where to start? Try the Reflective Foundations library.</p></div></div></section>
 <div class="container"><section class="panel" id="which-library"><h2>Which library do I need?</h2><p>Answer the first question that fits you:</p>
 <p><strong>Are you a nurse, midwife, nursing associate or healthcare student?</strong> → <a href="tools/nhs-healthcare.html">NHS &amp; Healthcare</a> — NMC revalidation, placements and the Code are built in.</p>
 <p><strong>Are you a doctor, medical student, PA or AA?</strong> → <a href="tools/medical.html">Medical Reflection</a> — built around UK reflective-practice guidance for portfolios and appraisal.</p>
@@ -66,9 +69,9 @@ tool_page(
         ("RF3", "Description Detox", "Your writing retells events and stops before reflecting.", "Where description ends and reflection should begin."),
         ("RF4", "So-What Deepener", "You can describe it but not say why it mattered.", "Questions that move you from event to meaning."),
         ("RF5", "Feelings, Handled Well", "Feelings are missing, or the passage reads as venting.", "Honest, professional emotional writing tied to learning."),
-        ("RF6", "Depth Ladder", "You are unsure how deep your reflection goes.", "Where it sits: descriptive, reflective or critical, and the next rung."),
+        ("RF6", web["tools"]["rf6"]["title"], "You are unsure how deep your reflection goes.", "Where it sits: descriptive, reflective or critical, and the next rung."),
         ("RF7", "Learning into Action", "Your reflection ends at \u201cI have learned X\u201d.", "A specific, realistic action you actually own."),
-        ("RF8", "Reflective Voice and Tense", "The voice feels like an essay, or over-performed.", "First person, consistent tense, an honest register."),
+        ("RF8", web["tools"]["rf8"]["title"], "The voice feels like an essay, or over-performed.", "First person, consistent tense, an honest register."),
         ("RF2", "Find Your Focus", "You have nothing written and don\u2019t know what to reflect on.", "One experience of your own worth reflecting on."),
         ("RF9", "AI-Use Record", "Your course or employer expects AI use to be declared.", "An honest, factual record and a first-person summary to adapt."),
         ("RF1", "Which Tool Do I Need?", "You know something is wrong but not which tool fits.", "One or two recommendations with the exact text to give each."),
