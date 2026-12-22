@@ -4,19 +4,16 @@ tool_id: significant-event-analysis
 title: MD4 — Significant Event and Feedback Reflection worked example
 status: public
 safety_level: fictional
-context: How MD4 reflects on feedback or a complaint.
-learning_point: How MD4 reflects on feedback or a complaint.
-privacy_note: Fictional or composite teaching example; no real person, placement, patient, service user, colleague or institution is identifiable.
-transcript:
-- role: tutor
-  html: <h2>MD4 — Significant Event and Feedback Reflection</h2><p>Describe the event, complaint or compliment in anonymised terms.</p>
-- role: student
-  html: <p>I received a complaint that I seemed dismissive. I don't think I was, but it stuck with me.</p>
-- role: tutor
-  html: <p>That it stuck with you is exactly why it's worth reflecting on, and you can do that honestly without either accepting or rejecting the complaint wholesale.</p><p><strong>Try this:</strong> set aside whether the label “dismissive” is fair, and write about what the patient might have experienced that led them to feel that way — pace, eye contact, time pressure, wording. Then one thing you could do to reduce that risk. Keep it learning-focused and free of any detail that identifies the complainant.</p>
+record: testing/records/md4-significant-event-analysis.md
+context: 'A family complained that the writer was dismissive at discharge, and the writer disagrees. They
+  look at one answer they gave: “it’s all on the discharge summary”.'
+learning_point: How the tutor works with someone who feels unfairly criticised, without telling them they
+  were wrong.
+check_note: The tutor’s made-up example was so close to the complaint that changing a few words would
+  give a finished passage. This is the kind of example the tool should avoid.
+privacy_note: Every person, place and event in this chat is made up.
 checks:
   authorship_boundary: true
   no_identifying_detail: true
-  unrelated_made_up_example_only: true
   no_finished_reflection: true
   privacy_reviewed: true

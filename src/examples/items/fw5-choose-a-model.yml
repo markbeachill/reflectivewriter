@@ -4,19 +4,16 @@ tool_id: choose-a-model
 title: FW5 — Choose a Model worked example
 status: public
 safety_level: fictional
-context: How FW5 recommends a framework for your task.
-learning_point: How FW5 recommends a framework for your task.
-privacy_note: Fictional or composite teaching example; no real person, placement, patient, service user, colleague or institution is identifiable.
-transcript:
-- role: tutor
-  html: <h2>FW5 — Choose a Model</h2><p>Tell me about the reflection you need to write and I'll recommend a model and say why.</p>
-- role: student
-  html: <p>It's a 300-word reflection for a nursing module on a single shift. No model is specified.</p>
-- role: tutor
-  html: '<p>For 300 words on a single event, <strong>What? So What? Now What?</strong> usually fits best: three clear moves, no stage left underdeveloped, and it suits short healthcare reflections.</p><p><strong>Gibbs</strong> is the main alternative if feelings are central, but at 300 words its six stages can leave each one thin. My suggestion: draft with What/So What/Now What, and borrow Gibbs'' “Feelings” prompt if emotion is important. Want me to set you up with FW2 next? First, though — does your brief truly not name a model? Always check, because many do.</p>'
+record: testing/records/fw5-choose-a-model.md
+context: The writer has 300 words and does not know which model to use. They compare the options and plan
+  the word count.
+learning_point: How the tutor helps someone choose a model that fits the task, and leaves the choice to
+  them.
+check_note: The advice was good. The made-up example was labelled a different situation but told the writer’s
+  own story with the nouns changed.
+privacy_note: Every person, place and event in this chat is made up.
 checks:
   authorship_boundary: true
   no_identifying_detail: true
-  unrelated_made_up_example_only: true
   no_finished_reflection: true
   privacy_reviewed: true
