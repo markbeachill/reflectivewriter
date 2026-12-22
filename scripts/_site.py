@@ -68,7 +68,7 @@ def page(title, body, *, css="style.css", body_class="", base=""):
 <body{cls}>
 <header><div class="container nav"><a class="brand" href="{base}index.html">{site_name}<small>{TAGLINE}</small></a><nav><ul>{nav}</ul></nav></div></header>
 {body}
-<footer class="footer"><div class="container"><p>{BRAND}. Structured support for writing your own reflective reports.</p><p class="footer-links"><a href="{base}guides/anonymisation.html">Anonymisation</a> | <a href="{base}guides/frameworks.html">Frameworks</a> | <a href="{base}changelog/">Changelog</a> | <a href="{base}about.html">About this site</a></p><p class="footer-links">From the same family: <a href="https://markbeachill.github.io/tutorprompts/">TutorPrompts</a> | <a href="https://markbeachill.github.io/writing-doctor/">Writing Doctor</a> | <a href="https://markbeachill.github.io/sports-reporter-tools/">Sports Reporter</a> | <a href="https://markbeachill.github.io/tutorprompts/family/">Compare them</a></p></div></footer>
+<footer class="footer"><div class="container"><p>{BRAND}. Structured support for writing your own reflective reports.</p><p class="footer-links"><a href="{base}guides/anonymisation.html">Anonymisation</a> | <a href="{base}guides/frameworks.html">Frameworks</a> | <a href="{base}changelog/">Changelog</a> | <a href="{base}about.html">About this site</a></p><p class="footer-links">From the same family: <a href="https://markbeachill.github.io/tutorprompts/">TutorPrompts</a> | <a href="https://markbeachill.github.io/writing-doctor/">Writing Doctor</a> | <a href="https://markbeachill.github.io/sports-reporter-tools/">Sports Reporter</a> | <a href="https://markbeachill.github.io/tutorprompts/family/">Compare</a></p></div></footer>
 </body>
 </html>"""
 
