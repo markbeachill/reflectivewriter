@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5 — 2026-12-22
+
+Made-up examples that leave the thinking to the writer, and repaired menu characters.
+
+- Shared rules: a made-up example must use a different setting, a different kind of problem and a different sentence pattern.
+- Repaired garbled dashes and arrows in the menus and tool lists.
+
 ## v1.4 — 2026-12-20
 
 Shared library assembly and reflective feedback improvements.

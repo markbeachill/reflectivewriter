@@ -10,7 +10,7 @@ interaction_type: guided framework tutoring
 tool_mode: interactive
 ---
 
-# US2 — Service-Learning Reflection v1.4
+# US2 — Service-Learning Reflection v1.5
 
 Apply `global-rules`. Run only this tool.
 

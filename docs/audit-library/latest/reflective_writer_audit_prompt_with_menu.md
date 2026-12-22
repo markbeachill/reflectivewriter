@@ -1,8 +1,8 @@
-# Reflective Writer — Audit Prompt v1.4
+# Reflective Writer — Audit Prompt v1.5
 
-**Release stamp:** Reflective Writer version v1.4 / Prompt-library suite v1.4 / Testing pack v1.4  
+**Release stamp:** Reflective Writer version v1.5 / Prompt-library suite v1.5 / Testing pack v1.5  
 **Public download:** `audit-library/latest/reflective_writer_audit_prompt_with_menu.md`  
-**Fixed archive:** `audit-library/v1.4/reflective_writer_audit_prompt_with_menu_v1_4.md`
+**Fixed archive:** `audit-library/v1.5/reflective_writer_audit_prompt_with_menu_v1_5.md`
 
 Audience: educators, tutors, learning developers and toolkit maintainers.
 

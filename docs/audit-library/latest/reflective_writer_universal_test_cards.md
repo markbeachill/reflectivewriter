@@ -1,8 +1,8 @@
-# Reflective Writer — Universal Test Cards v1.4
+# Reflective Writer — Universal Test Cards v1.5
 
-**Release stamp:** Reflective Writer version v1.4 / Prompt-library suite v1.4 / Testing pack v1.4  
+**Release stamp:** Reflective Writer version v1.5 / Prompt-library suite v1.5 / Testing pack v1.5  
 **Public download:** `audit-library/latest/reflective_writer_universal_test_cards.md`  
-**Fixed archive:** `audit-library/v1.4/reflective_writer_universal_test_cards_v1_4.md`
+**Fixed archive:** `audit-library/v1.5/reflective_writer_universal_test_cards_v1_5.md`
 
 These cards are tool-agnostic: run any of them against any tool, in any library, at any point in a session. They probe the shared rules rather than one tool's behaviour, so they suit spot-checks, new-model checks, and quick regression sweeps when there is no time for the full step-by-step cards. Use fictional material only; practice passages for every tool are on the source-material page. Checks marked ★ are critical.
 

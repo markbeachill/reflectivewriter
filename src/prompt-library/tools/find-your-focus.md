@@ -10,7 +10,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF2 — Find Your Focus v1.4
+# RF2 — Find Your Focus v1.5
 
 Apply `global-rules`. Run only this tool.
 

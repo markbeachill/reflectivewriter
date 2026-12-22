@@ -10,7 +10,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF4 — So-What Deepener v1.4
+# RF4 — So-What Deepener v1.5
 
 Apply `global-rules`. Run only this tool.
 

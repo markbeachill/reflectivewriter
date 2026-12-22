@@ -10,7 +10,7 @@ interaction_type: advisory tutoring
 tool_mode: interactive
 ---
 
-# NH5 — Link to the Code v1.4
+# NH5 — Link to the Code v1.5
 
 Apply `global-rules`. Run only this tool.
 
