@@ -30,12 +30,12 @@ async function test(){
     const html=fs.readFileSync(path.join(__dirname,"ui/index.html"),"utf8");
     const dom=new JSDOM(html,{url:"https://reflective.example/",runScripts:"outside-only"});
     const w=dom.window,doc=w.document,$=id=>doc.getElementById(id);
-    let close,backup,exported,clipboard;
+    let close,backup,exported,clipboard,helped=0;
     w.structuredClone=structuredClone;w.TextEncoder=TextEncoder;
     w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
     w.HTMLDialogElement.prototype.close=function(){this.open=false;};
     w.navigator.clipboard={writeText:t=>{clipboard=t;}};
-    w.desktop={copy:t=>{clipboard=t;},load:db.load,save:db.save,onClose:f=>{close=f;},backup:d=>{backup=structuredClone(d);return true;},
+    w.desktop={version:()=>"9.8.7",aiHelp:()=>{helped++;},copy:t=>{clipboard=t;},load:db.load,save:db.save,onClose:f=>{close=f;},backup:d=>{backup=structuredClone(d);return true;},
       restore:()=>structuredClone(backup),exportFile:(kind,bytes)=>{exported={kind,bytes};return true;},
       ask:async(model,prompt)=>{assert.ok(prompt.endsWith(text+"\n"));return "Feedback";}};
     for(const script of doc.querySelectorAll("script[src]")){
@@ -70,7 +70,13 @@ async function test(){
     assert.equal(e.versions.length,2);
     await click("export");await click(find("Word (.docx)"));assert.equal(exported.bytes[0],80);
     await click("backup");await click(find("Choose location"));await click("dismiss");
-    await click("settings");await click(find("Restore backup…"));await click(find("Import"));
+    await click("aiHelp");assert.equal(helped,1);
+    await click("settings");
+    assert.equal(doc.querySelector("#content h3").textContent,"How to use AI");
+    assert.equal(doc.querySelector("#content h3"),$("content").firstElementChild);
+    assert.match($("content").textContent,/ 9\.8\.7 /);
+    await click(doc.querySelector("#content button"));assert.equal(helped,2);
+    await click(find("Restore backup…"));await click(find("Import"));
     await close();assert.equal(db.load().entries.length,2);
     await click("settings");await click(find("Open temporary journal"));await click(find("Switch"));
     w.confirm=()=>true;input("draft","Do not persist");await close();assert.ok(!JSON.stringify(db.load()).includes("Do not persist"));

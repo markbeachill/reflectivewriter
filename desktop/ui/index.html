@@ -33,7 +33,7 @@
 <label for="excerpt">Anonymised excerpt</label>
 <textarea id="excerpt" rows="5" spellcheck="false" placeholder="Select text on the left, or paste a redacted passage here."></textarea>
 <div class="notice" id="warning"></div>
-<label for="delivery">How to ask</label><select id="delivery"><option value="chat">Copy into my AI chat</option><option value="direct">Ollama on this computer</option><option value="openai">OpenAI API</option><option value="anthropic">Anthropic API</option><option value="google">Google Gemini API</option><option value="openrouter">OpenRouter API</option></select>
+<div class="row ask"><label for="delivery">How to ask</label><span class="grow"></span><button id="aiHelp" title="Opens the Reflective Writer website">Help: which should I choose?</button></div><select id="delivery"><option value="chat">Copy into my AI chat</option><option value="direct">Ollama on this computer</option><option value="openai">OpenAI API</option><option value="anthropic">Anthropic API</option><option value="google">Google Gemini API</option><option value="openrouter">OpenRouter API</option></select>
 <div id="local" hidden><label for="llm">Model name</label><input id="llm" autocomplete="off"><p id="endpoint">Uses 127.0.0.1:11434. Verify your model runs locally.</p><div id="credentials" hidden><label for="key">API key for this request</label><input id="key" type="password" autocomplete="off"><p>The provider may charge for processing and retain data. Use only an approved service. Keys are cleared when you send or switch providers.</p></div></div>
 <button id="preview" class="primary wide">Preview prompt</button>
 <hr><h2 data-label="feedback">Feedback</h2>

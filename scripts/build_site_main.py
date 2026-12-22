@@ -198,9 +198,59 @@ desktop_body = f"""<main class="container journal-tour">
 <li><strong>Review.</strong> Choose Preview prompt. Copy it to your own chat or use a configured provider. Keep useful feedback beside your writing. Revise in your own words and compare drafts under Versions.</li>
 <li><strong>Follow up.</strong> Under Action plan, record one change, such as asking everyone for a different view. Pick a review date. After the next meeting, record what happened.</li></ol></section>
 <div class="tour-notes"><section><h2>What stays on your computer?</h2><p>You can write, save versions and export offline. Word and Markdown exports cover one reflection. Use Back up journal to keep versions and feedback too.</p></section>
-<section><h2>What goes to AI?</h2><p>Preview the prompt and selected excerpt before sharing. Remove identifying details and check your organisation’s rules. A connected provider may store what you send or charge for it. <a href="../guides/anonymisation.html">Read the anonymisation guide</a>.</p></section></div>
+<section><h2>What goes to AI?</h2><p>Preview the prompt and selected excerpt before sharing. Remove identifying details and check your organisation’s rules. A connected provider may store what you send or charge for it. <a href="how-to-use-ai.html">See which way of using AI suits you</a>. <a href="../guides/anonymisation.html">Read the anonymisation guide</a>.</p></section></div>
 <section class="panel" id="install"><h2>Download {desktop_name} {desktop_version}</h2>
 {desktop_downloads}
 <p>On Windows, run the installer or extract the complete portable ZIP. For a browser option, <a href="../try-it/">try the hosted tutor</a>. It cannot open your local journal.</p>
 <p><a href="https://github.com/markbeachill/reflectivewriter/releases">Release history</a></p></section></main>"""
 write("desktop/index.html", page(desktop_name + " | " + escape(web["labels"]["app-name"]), desktop_body, base="../"))
+
+# Opened by the desktop app's Help buttons. The choices match "How to ask" in desktop/ui/index.html.
+ai_help_body = f"""<main><article class="reading"><header class="page-intro"><p class="kicker"><a href="./">{desktop_name}</a></p><h1>How to use AI with {desktop_name}</h1>
+<p class="lead">{desktop_name} has no AI of its own. Under <strong>How to ask</strong>, on the Tutor tab, you choose which AI reads your passage and how it gets there.</p></header>
+<section><p><strong>Not sure? Choose Copy into my AI chat.</strong> It needs no setting up, and it works with the free version of the AI chat you already use.</p></section>
+<section id="choose"><h2>Which should I choose?</h2>
+<table><thead><tr><th>If this is you</th><th>Choose</th><th>Cost</th></tr></thead><tbody>
+<tr><td>You are new to this, or you are under 18</td><td><a href="#copy">Copy into my AI chat</a></td><td>Free, or the chat plan you already have</td></tr>
+<tr><td>You want your reflection to stay on your own computer</td><td><a href="#ollama">Ollama on this computer</a></td><td>Free, but needs a fairly powerful computer</td></tr>
+<tr><td>You want replies to arrive in the app, without paying</td><td><a href="#key">OpenRouter API</a>, with a free model</td><td>Free, with a daily limit</td></tr>
+<tr><td>You want one particular AI and are happy to pay for what you use</td><td><a href="#key">OpenAI, Anthropic, Google or OpenRouter API</a></td><td>Pay as you go</td></tr>
+</tbody></table></section>
+<section id="copy"><h2>Copy into my AI chat (recommended)</h2>
+<ol><li>Select a passage, take out anything that could identify someone, and choose <strong>Preview prompt</strong>.</li>
+<li>Read it, tick the box and choose <strong>Copy prompt</strong>.</li>
+<li>Open your AI chat, paste the prompt (Ctrl+V) and send it.</li>
+<li>Copy the reply into the box under <strong>{escape(apps["reflective-desktop"]["labels"]["feedback"])}</strong> and choose <strong>Keep feedback</strong>.</li></ol>
+<p>Any of these will do. If you already use one, stay with it.</p>
+<ul><li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, from OpenAI</li>
+<li><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, from Anthropic</li>
+<li><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>, from Google</li>
+<li><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Microsoft Copilot</a></li>
+<li><a href="https://chat.mistral.ai/chat" target="_blank" rel="noopener">Le Chat</a>, from Mistral</li></ul>
+<p>If your university or employer gives you an approved AI chat, use that one.</p></section>
+<section id="ollama"><h2>Ollama on this computer</h2>
+<p><a href="https://ollama.com/" target="_blank" rel="noopener">Ollama</a> runs an AI model on your computer. There is no key and nothing to pay, and with a model you have downloaded your passage stays on your computer. The answers are usually weaker than the big services give.</p>
+<ol><li><a href="https://ollama.com/download" target="_blank" rel="noopener">Download Ollama</a> and install it.</li>
+<li>Download a model with it. Ollama's website lists them, with their sizes. Avoid models marked cloud, which run on Ollama's computers.</li>
+<li>In {desktop_name}, choose <strong>Ollama on this computer</strong> and type the model's name exactly as Ollama shows it.</li></ol></section>
+<section id="key"><h2>Use an API key</h2>
+<p>An API key is a long password that lets an app use an AI service on your account. You normally pay the service for each request. Paying for ChatGPT Plus, Claude Pro or a similar chat plan does not include this: it is a separate account with its own bill.</p>
+<ol><li>Make a key on the service's website. Most ask you to add a payment method first. Set a spending limit if the service offers one.</li>
+<li>Choose the service under <strong>How to ask</strong>, then type a model name and paste the key. {desktop_name} does not keep the key, so you paste it for each request.</li></ol>
+<table><thead><tr><th>Get a key</th><th>A model name to start with</th></tr></thead><tbody>
+<tr><td><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI</a></td><td><code>gpt-6.2-sol</code></td></tr>
+<tr><td><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Anthropic</a> (Claude)</td><td><code>claude-sonnet-5-5</code></td></tr>
+<tr><td><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (Gemini, for people aged 18 and over)</td><td><code>gemini-3.8-flash</code></td></tr>
+<tr><td><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">OpenRouter</a> (many AIs with one key)</td><td><code>openrouter/free</code> for its free models</td></tr>
+</tbody></table>
+<p>Services replace their models often. If a name stops working, look for the current one on the service's website. Never share a key. If someone else may have seen it, delete it there and make a new one.</p></section>
+<section class="notice" id="privacy"><span class="tag">Privacy first</span><h2>Before you send anything</h2>
+<ul><li>Except with a downloaded Ollama model, the AI service receives the passage you send, under its own terms. Some keep it or use it to improve their AI, free ones especially.</li>
+<li>Take out names, dates, places and details that together could identify someone. <a href="../guides/anonymisation.html">Read the anonymisation guide</a>.</li>
+<li>Follow your course, employer and regulator rules. They may name the AI you are allowed to use.</li>
+<li>Each service has a minimum age. API keys are meant for adults.</li></ul></section>
+<section id="problems"><h2>If it doesn't work</h2>
+<ul><li>Check the model name for spelling, and copy the key again.</li><li>Check that your account with the service has credit, or wait if you have reached a limit.</li>
+<li>With Ollama, check that it is running.</li><li>Otherwise choose Copy into my AI chat. Your journal is not affected.</li></ul>
+<p><a class="button" href="./">About {desktop_name}</a></p></section></article></main>"""
+write("desktop/how-to-use-ai.html", page(f"How to use AI with {desktop_name} | " + escape(web["labels"]["app-name"]), ai_help_body, base="../", body_class="reference"))

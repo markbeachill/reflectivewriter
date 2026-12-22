@@ -33,6 +33,7 @@ textarea{resize:vertical;display:block;line-height:1.6;margin-bottom:9px}
 #panel{border-left:1px solid var(--line);overflow:auto}#tabs{padding:14px 13px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);gap:2px}
 #tabs button{border:none;flex:1;white-space:nowrap;padding:8px}
 .pane{padding:20px}label{display:block;font-size:13px;font-weight:600;margin:15px 0 5px}
+.ask{margin-top:15px}.ask label{margin:0}.pane .ask button{margin:0;padding:4px 9px}
 .notice{background:var(--paper);padding:11px;border-radius:8px;color:var(--gold);font-size:13px}
 hr{border:0;border-top:1px solid var(--line);margin:19px 0}
 dialog{width:min(610px,90vw);background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:16px;padding:24px;max-height:88vh}

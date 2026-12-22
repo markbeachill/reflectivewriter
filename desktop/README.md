@@ -1,4 +1,4 @@
-# Reflective Desktop 0.2.0 · Windows preview
+# Reflective Desktop · Windows preview
 
 Extract the whole Windows ZIP into a folder. Open Reflective Desktop.exe inside that folder. The neighbouring files are part of the application. Keep the app separate from Draft Desk.
 
@@ -12,7 +12,7 @@ Extract the whole Windows ZIP into a folder. Open Reflective Desktop.exe inside 
 
 ## Privacy and storage
 
-Use fictional or fully anonymised material. An automatic warning checks some obvious identifiers. It cannot determine whether context identifies someone. Review course, employer and placement requirements before using any AI service. The editor, guides, history and export work offline. No AI request is made automatically. Direct requests send one approved template and its excerpt. Conversation history, saved notes and the rest of the journal are excluded. Each request stands alone.
+Use fictional or fully anonymised material. An automatic warning checks some obvious identifiers. It cannot determine whether context identifies someone. Review course, employer and placement requirements before using any AI service. The editor, guides, history and export work offline. No AI request is made automatically. Direct requests send one approved template and its excerpt. Conversation history, saved notes and the rest of the journal are excluded. Each request stands alone. The Help button beside How to ask, and at the top of Journal settings, opens the website page that explains the choices (written in scripts/build_site_main.py).
 
 For direct feedback, type an installed Ollama model name or choose a supported API and enter a model identifier and one-request key. The Ollama connection targets 127.0.0.1 port 11434. Check whether the chosen model is cloud-backed. OpenAI, Anthropic, Google and OpenRouter can process data externally and charge for usage. No provider credentials are written into the journal. Check for updates contacts GitHub only on request.
 
