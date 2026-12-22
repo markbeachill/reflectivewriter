@@ -25,6 +25,8 @@ Do not update version strings manually across the repo. Use the updater.
 
 ## Version-update command
 
+Before you start: add the two test cards waiting in [`test-cards-for-next-release.md`](test-cards-for-next-release.md), then delete that file and this line.
+
 ```bash
 python scripts/update_version.py <version> --date YYYY-MM-DD
 ```
