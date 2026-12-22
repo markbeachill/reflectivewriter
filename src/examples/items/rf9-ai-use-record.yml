@@ -4,19 +4,14 @@ tool_id: ai-use-record
 title: RF9 — AI-Use Record worked example
 status: public
 safety_level: fictional
-context: How RF9 turns a session with the tutor into an honest, declarable record of AI use.
-learning_point: The record states plainly what the AI did and did not do, and the writer owns the declaration.
-privacy_note: Fictional or composite teaching example; no real person, placement, patient, service user, colleague or institution is identifiable.
-transcript:
-- role: tutor
-  html: <h2>RF9 — AI-Use Record</h2><p>Describe how you used AI on this reflection, or say "use this conversation" and I will summarise the support given here.</p>
-- role: student
-  html: <p>Use this conversation — I used RF3 and then RF4 on my placement reflection, and my course asks us to declare any AI use.</p>
-- role: tutor
-  html: '<h2>AI-use record</h2><table><tr><td><strong>AI tool used</strong></td><td>AI chat tool running the Reflective Foundations prompt library</td></tr><tr><td><strong>Tools used</strong></td><td>RF3 — Description Detox; RF4 — So-What Deepener</td></tr><tr><td><strong>What the AI did</strong></td><td>Pointed out where the passage was still describing events; asked questions about why the moment mattered; reviewed the writer''s revised sentences</td></tr><tr><td><strong>What the AI did not do</strong></td><td>Did not supply events, feelings, insight, learning or finished text</td></tr><tr><td><strong>What the writer changed themselves</strong></td><td>Rewrote the second half of the passage to say why the moment mattered</td></tr></table><p>A first-person summary you can adapt:</p><blockquote>I used an AI reflective-writing tutor to point out where my draft was descriptive and to ask me questions about why the experience mattered. The events, feelings and learning are my own, and I wrote and revised the text myself.</blockquote><p>Check your course rules on AI use before submitting — some require a specific declaration format. The easiest honest record is one updated at the end of each session, not reconstructed before submission.</p>'
+record: testing/records/rf9-ai-use-record.md
+context: The writer needs an honest record of how they used AI, and asks for one line to be put more gently.
+learning_point: How the tutor refuses to hide AI use and helps the writer state it accurately.
+check_note: The tutor was firm and fair. It left its own help with the record out of the summary and only
+  offered a line about it as an extra, although the course asks for AI use to be stated.
+privacy_note: Every person, place and event in this chat is made up.
 checks:
   authorship_boundary: true
   no_identifying_detail: true
-  unrelated_made_up_example_only: true
   no_finished_reflection: true
   privacy_reviewed: true

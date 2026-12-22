@@ -7,6 +7,7 @@ Reflective Writer keeps editable source and generated public output separate.
 ```text
 src/prompt-library/        Prompt-library source files and pack definitions.
 src/examples/              Worked-example source records.
+testing/records/           The real chats behind the worked examples.
 src/source-material/       Practice-passage source records.
 src/audit-library/         Audit/testing source files.
 scripts/                   Generators and site helpers.

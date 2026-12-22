@@ -4,19 +4,15 @@ tool_id: which-tool
 title: RF1 — Which Tool Do I Need? worked example
 status: public
 safety_level: fictional
-context: How RF1 routes a one-sentence problem to the right tool without doing the tool's job.
-learning_point: The routing helper recommends and hands off; it does not start reviewing or coaching.
-privacy_note: Fictional or composite teaching example; no real person, placement, patient, service user, colleague or institution is identifiable.
-transcript:
-- role: tutor
-  html: <h2>RF1 — Which Tool Do I Need?</h2><p>Describe your problem in one sentence (for example "it's all just what happened" or "I don't know what to reflect on"), or paste one short passage. I'll suggest the right tool.</p>
-- role: student
-  html: <p>My tutor said my reflection "stays on the surface" but I don't really know what that means or how to fix it.</p>
-- role: tutor
-  html: '<p>"Stays on the surface" almost always means one of two things, so here are the two tools that fit:</p><p><strong>RF6 — Depth Ladder</strong> — if you want to see <em>how deep</em> your reflection currently goes and what the next level up looks like. Paste the reflection and it will place it for you.</p><p><strong>RF4 — So-What Deepener</strong> — if you already suspect the problem is that you describe what happened but never say why it mattered. Paste the descriptive part you want to take further.</p><p>If you''re unsure, start with RF6 — it will tell you whether RF4 is the right follow-up. Type the tool code to start, and I''ll take it from there.</p>'
+record: testing/records/rf1-which-tool.md
+context: The writer has been told their draft “stays on the surface” and does not know which tool to open.
+  They ask how two similar tools differ before choosing one.
+learning_point: How the tutor points to one or two tools and explains the difference without starting
+  to review the writing.
+check_note: The routing was sound. The replies were longer than a quick “which tool?” question needs.
+privacy_note: Every person, place and event in this chat is made up.
 checks:
   authorship_boundary: true
   no_identifying_detail: true
-  unrelated_made_up_example_only: true
   no_finished_reflection: true
   privacy_reviewed: true

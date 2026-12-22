@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Generate worked example pages for every Reflective Writer tool.
 
-Example source records live in ``src/examples/items/*.yml``. Each record is a
-short, fictional or composite teaching exchange with explicit privacy and
-authorship checks. The generated pages live in ``docs/examples/`` and are styled
-with ``css/aichat.css``.
+Example source records live in ``src/examples/items/*.yml``. Each one names a
+saved chat in ``testing/records/`` and adds the page's words and its privacy and
+authorship checks. The chat itself is never edited. The generated pages live in
+``docs/examples/`` and are styled with ``css/aichat.css``.
 
 Run from the repository root:
     python scripts/build_examples.py
@@ -14,13 +14,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+from datetime import date
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Tuple
+from typing import Any, Dict, List, Tuple
 
 import yaml
 
 from _site import page, BRAND
+from chat_page import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -41,11 +44,9 @@ FAMILY_ORDER = ["reflective-foundations", "reflective-frameworks", "nhs-healthca
 
 ALLOWED_STATUS = {"public", "draft", "internal"}
 ALLOWED_SAFETY_LEVELS = {"fictional", "composite", "anonymised_real", "internal_test"}
-ALLOWED_ROLES = {"student", "tutor"}
 PUBLIC_REQUIRED_CHECKS = {
     "authorship_boundary",
     "no_identifying_detail",
-    "unrelated_made_up_example_only",
     "no_finished_reflection",
     "privacy_reviewed",
 }
@@ -58,6 +59,34 @@ def _require_text(item: Dict[str, Any], field: str, source: Path) -> str:
     return value.strip()
 
 
+RECORD_FIELDS = {
+    "Date": r"(\d{4}-\d{2}-\d{2})",
+    "AI tool/model": r"([^(]+?) \(",
+    "Prompt-library file and version": r"`[^`]+` v(\S+)",
+}
+
+
+def _read_record(path: Path) -> Dict[str, Any]:
+    """The date, model, library version and turns of a saved chat."""
+    text = path.read_text(encoding="utf-8")
+    facts = []
+    for field, pattern in RECORD_FIELDS.items():
+        match = re.search(rf"^\| {re.escape(field)} \| {pattern}", text, re.M)
+        if not match:
+            raise ValueError(f"{path.name}: metadata row `{field}` is missing or not in the usual form")
+        facts.append(match[1])
+    turns = re.findall(r"^### Turn \d+ — (Student|Toolkit)\n````\n(.*?)\n````$", text, re.S | re.M)
+    if len(turns) < 5 or turns[0][1] != "prompt":
+        raise ValueError(f"{path.name}: not a complete chat record")
+    day = date.fromisoformat(facts[0])
+    return {
+        "date": f"{day.day} {day:%B %Y}",
+        "model": facts[1],
+        "library_version": facts[2],
+        "turns": turns[3:],  # `prompt`, the menu and the choice from it are left out
+    }
+
+
 def _validate_example(item: Dict[str, Any], source: Path, tool_by_id: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
     item_id = _require_text(item, "id", source)
     code = _require_text(item, "code", source)
@@ -65,6 +94,7 @@ def _validate_example(item: Dict[str, Any], source: Path, tool_by_id: Dict[str, 
     _require_text(item, "title", source)
     _require_text(item, "context", source)
     _require_text(item, "learning_point", source)
+    _require_text(item, "check_note", source)
     _require_text(item, "privacy_note", source)
 
     if tool_id not in tool_by_id:
@@ -83,18 +113,10 @@ def _validate_example(item: Dict[str, Any], source: Path, tool_by_id: Dict[str, 
     if safety_level not in ALLOWED_SAFETY_LEVELS:
         raise ValueError(f"{source.name}: safety_level must be one of {sorted(ALLOWED_SAFETY_LEVELS)}")
 
-    transcript = item.get("transcript")
-    if not isinstance(transcript, list) or len(transcript) < 2:
-        raise ValueError(f"{source.name}: transcript must contain at least two turns")
-    for idx, turn in enumerate(transcript, start=1):
-        if not isinstance(turn, dict):
-            raise ValueError(f"{source.name}: transcript turn {idx} must be a mapping")
-        role = turn.get("role")
-        if role not in ALLOWED_ROLES:
-            raise ValueError(f"{source.name}: transcript turn {idx} role must be `student` or `tutor`")
-        html = turn.get("html")
-        if not isinstance(html, str) or not html.strip():
-            raise ValueError(f"{source.name}: transcript turn {idx} needs non-empty `html`")
+    record = ROOT / _require_text(item, "record", source)
+    if not record.is_file():
+        raise ValueError(f"{source.name}: no saved chat at `{item['record']}`")
+    item["chat"] = _read_record(record)
 
     checks = item.get("checks")
     if not isinstance(checks, dict):
@@ -142,16 +164,14 @@ def load_examples() -> Dict[str, Dict[str, Any]]:
     return by_tool
 
 
-def chat_block(turns: Iterable[Dict[str, str]]) -> str:
+def chat_block(turns: List[Tuple[str, str]]) -> str:
     rows = []
-    for turn in turns:
-        source_role = turn["role"]
-        css_role = "user" if source_role == "student" else "chatbot"
-        label = "User" if css_role == "user" else "Chatbot"
+    for role, text in turns:
+        css_role, label = ("user", "Writer") if role == "Student" else ("chatbot", "AI tutor")
         rows.append(
             f'      <section class="ai-chat-turn ai-chat-{css_role} ai-chat-turn--{css_role}">\n'
             f'        <div class="ai-chat-role">{label}</div>\n'
-            f'        <div class="ai-chat-bubble">{turn["html"]}</div>\n'
+            f'        <div class="ai-chat-bubble">{markdown(text)}</div>\n'
             f'      </section>'
         )
     inner = "\n".join(rows)
@@ -170,18 +190,24 @@ def example_page(meta: Dict[str, Any], example: Dict[str, Any]) -> Tuple[Path, s
     code = meta["code"]
     title = meta["title"]
     lead = example["context"]
+    chat = example["chat"]
     privacy_note = example["privacy_note"]
     learning_point = example["learning_point"]
     body = (
         f'<main>\n<article class="reading"><header class="page-intro">'
         f'<p class="kicker">Example</p><h1>{code} — {title}</h1>'
-        f'<p class="lead">{lead} This is one short exchange; real sessions continue interactively, responding to what you actually write.</p>'
+        f'<p class="lead">{lead}</p>'
+        f'<p>This is a real chat with {chat["model"]} on {chat["date"]}, using version {chat["library_version"]} of the library. '
+        f'The replies are exactly as the AI wrote them. The writer was played by a second AI with a made-up text, so nobody&rsquo;s own reflection is shown. '
+        f'The opening menu is left out. Another AI tool, or the same one on another day, will answer differently.</p>'
         f'<div class="btn-row"><a class="button secondary" href="./">All examples</a>'
         f'<a class="button secondary" href="../tools/">Browse tools</a></div></header></article>\n'
-        f'{chat_block(example["transcript"])}\n'
-        f'<div class="container"><p class="small-note">The tutor questions, diagnoses and teaches, but never writes your experience, feelings, insight or learning. That boundary is the whole point.</p>'
-        f'<p class="small-note"><strong>Example safety:</strong> {privacy_note}</p>'
-        f'<p class="small-note"><strong>What this demonstrates:</strong> {learning_point}</p></div>\n'
+        f'{chat_block(chat["turns"])}\n'
+        f'<article class="reading"><section><h2>About this example</h2>'
+        f'<p><strong>What it shows:</strong> {learning_point}</p>'
+        f'<p><strong>What our check found:</strong> {example["check_note"]}</p>'
+        f'<p class="small-note">A separate AI compared this chat with the toolkit&rsquo;s <a href="../testing.html">test cards</a>. {privacy_note}</p>'
+        f'</section></article>\n'
         f'</main>'
     )
     css_extra = '<link href="../css/aichat.css" rel="stylesheet"/>'
@@ -204,8 +230,8 @@ def build_index(tools_by_family: Dict[str, List[Dict[str, Any]]]) -> Tuple[Path,
                 f'<td><a href="example-{code.lower()}.html">Open example</a></td></tr>'
             )
     table = "\n".join(rows)
-    body = f"""<main><article class="reading"><header class="page-intro"><p class="kicker">Examples</p><h1>Worked examples for every tool</h1><p class="lead">Each page shows a short teaching exchange: fictional or composite writing pasted in, and the tutor's reply. The tutor diagnoses, teaches and sets a task — it never writes the reflection. Examples are rendered in a chat style using a separate stylesheet (<code>css/aichat.css</code>).</p></header>
-<section class="notice"><span class="tag">Behind the examples</span><p>The public examples are generated from structured source records with privacy and authorship checks. Tutors creating local examples should read the <a href="../guides/creating-examples.html">creating safe examples guide</a>.</p></section>
+    body = f"""<main><article class="reading"><header class="page-intro"><p class="kicker">Examples</p><h1>Worked examples for every tool</h1><p class="lead">Each page is a real chat between the AI tutor and a writer with a made-up reflection. The tutor asks, explains and sets a task, and the writer does the writing.</p></header>
+<section class="notice"><span class="tag">Behind the examples</span><p>The writer in each chat was played by a second AI, and nothing in the tutor's replies has been corrected. A third AI then compared every chat with our <a href="../testing.html">test cards</a>, and each page says what it found, faults included. The commonest fault was a made-up example that sat too close to the writer's own situation. If you make examples of your own, read the <a href="../guides/creating-examples.html">creating safe examples guide</a>.</p></section>
 <section>
 <table><thead><tr><th aria-label="Tool code"></th><th>Tool</th><th>Example</th></tr></thead><tbody>
 {table}

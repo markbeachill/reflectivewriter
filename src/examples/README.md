@@ -1,12 +1,18 @@
 # Worked example source library
 
-Source records for the public **worked examples** at `docs/examples/`. Each item is
-one short teaching exchange for a Reflective Writer tool. The examples show the
+Source records for the public **worked examples** at `docs/examples/`. Each item
+points to a real chat in `testing/records/` and holds the words around it. The examples show the
 AI diagnosing, questioning and setting a next task; they must never show the AI
 writing a finished reflection or inventing the writer's experience, feelings,
 insight or learning.
 
-Edit the YAML files in `src/examples/items/`, then rebuild the examples:
+How the chats were made (22 December 2026, library 1.4): one AI ran the released
+library as the tutor, a second played the writer with a made-up practice passage,
+and a third compared the finished chat with the test cards. The replies are not
+edited, so a page can show a fault; `check_note` says so.
+
+To replace a chat, save the new one in `testing/records/`, edit the YAML file in
+`src/examples/items/`, then rebuild the examples:
 
 ```bash
 python scripts/build_examples.py

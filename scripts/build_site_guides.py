@@ -189,7 +189,7 @@ def build_resources():
 <li><a href="frameworks.html">Reflective frameworks guide</a> — plain summaries of Gibbs, What? So What? Now What?, Kolb, Brookfield and DEAL.</li>
 <li><a href="anonymisation.html">Anonymisation and confidentiality guide</a> — what counts as identifying, and why removing a name is rarely enough.</li>
 <li><a href="../source-material/">Source material library</a> — copy-ready practice passages for trying and demonstrating the tools.</li>
-<li><a href="../examples/">Worked examples</a> — an illustrative exchange for every tool.</li>
+<li><a href="../examples/">Worked examples</a> — a real chat for every tool, with a made-up reflection.</li>
 <li>The <a href="https://markbeachill.github.io/tutorprompts/" rel="noopener noreferrer" target="_blank">AI Personal Tutor Toolkit</a> — the sibling project this toolkit is modelled on, for essays, research and study skills.</li>
 </ul>
 </section>
@@ -293,24 +293,25 @@ def build_creating_examples():
 <li><strong>Create or collect the exchange.</strong> Use invented or composite student text where possible. If starting from a real session, strip it back to the teaching pattern rather than preserving the student&rsquo;s personal story.</li>
 <li><strong>Anonymise manually.</strong> Remove direct identifiers and jigsaw identifiers. Do not rely on the AI to decide that an example is safe to publish.</li>
 <li><strong>Check the authorship boundary.</strong> The AI&rsquo;s reply should ask the student to write the next sentence or decision in their own words. It should not provide a polished paragraph for submission.</li>
-<li><strong>Store the source record and rebuild.</strong> Add or update the YAML file in <code>src/examples/items/</code>, then run <code>python scripts/build_examples.py</code>.</li>
+<li><strong>Store the source record and rebuild.</strong> Save the chat in <code>testing/records/</code>, add or update its YAML file in <code>src/examples/items/</code>, then run <code>python scripts/build_examples.py</code>.</li>
 </ol>
 </section>
 <section>
 <h2>What every public example source must include</h2>
-<p>Each public example is generated from a YAML source record. The source stores the tool code, the teaching context, a transcript, a privacy note and explicit checks. Public examples must pass all checks before being rendered.</p>
+<p>Each public example is generated from a saved chat and a YAML source record. The YAML names the chat and stores the tool code, the teaching context, what a check of the chat found, a privacy note and explicit checks. Public examples must pass all checks before being rendered.</p>
 <pre><code>id: rf3-description-detox
 code: RF3
 tool_id: description-detox
 status: public
 safety_level: fictional
-context: How RF3 separates retelling from reflection.
-learning_point: How RF3 separates retelling from reflection.
-privacy_note: Fictional or composite teaching example; no real person is identifiable.
+record: testing/records/rf3-description-detox.md
+context: The writer's first day on placement is nearly all retelling.
+learning_point: How the tutor separates what happened from what it meant.
+check_note: The made-up example was too close to the writer's own text.
+privacy_note: Every person, place and event in this chat is made up.
 checks:
   authorship_boundary: true
   no_identifying_detail: true
-  unrelated_made_up_example_only: true
   no_finished_reflection: true
   privacy_reviewed: true</code></pre>
 <p>See <code>src/examples/example-schema.md</code> in the repository for the full schema.</p>

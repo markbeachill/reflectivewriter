@@ -4,19 +4,15 @@ tool_id: so-what-deepener
 title: RF4 — So-What Deepener worked example
 status: public
 safety_level: fictional
-context: How RF4 moves writing from event to meaning.
-learning_point: How RF4 moves writing from event to meaning.
-privacy_note: Fictional or composite teaching example; no real person, placement, patient, service user, colleague or institution is identifiable.
-transcript:
-- role: tutor
-  html: <h2>RF4 — So-What Deepener</h2><p>Paste a sentence or short passage where you can describe what happened but feel it hasn't gone anywhere yet.</p>
-- role: student
-  html: <p>We had a difficult team meeting about the new rota. I said my bit and then it ended. I felt annoyed.</p>
-- role: tutor
-  html: '<p>Good — there''s a real feeling here to work with. “Annoyed” is the start, not the end.</p><p>So what was underneath it: not being heard, a fairness issue, worry about the workload, something else? I''m not going to guess which, because the honest answer is yours. <strong>Finish this sentence in your own words:</strong> “It mattered to me because&hellip;” Then we''ll turn that into the analysis the passage is missing.</p>'
+record: testing/records/rf4-so-what-deepener.md
+context: The writer insists a returns phone call was “just a phone call”. They find out why they explained
+  the label first.
+learning_point: How repeated “so what?” questions can find a reason inside an ordinary event.
+check_note: The tutor’s made-up example was set in another shop and its explanation became the writer’s
+  own point. Choose an example from further away when you teach this move.
+privacy_note: Every person, place and event in this chat is made up.
 checks:
   authorship_boundary: true
   no_identifying_detail: true
-  unrelated_made_up_example_only: true
   no_finished_reflection: true
   privacy_reviewed: true

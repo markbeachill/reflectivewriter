@@ -5,7 +5,8 @@ Worked examples demonstrate how a tool behaves without using real reflective mat
 Source records live under:
 
 ```text
-src/examples/items/*.yml
+testing/records/*.md         the chats, as they were sent
+src/examples/items/*.yml     the words and checks around each chat
 ```
 
 Generated public pages live under:
@@ -42,11 +43,12 @@ Public examples should normally be fictional or composite. They must:
 - avoid jigsaw identification;
 - avoid producing a finished reflection;
 - teach a reflective move rather than supply submission content;
-- include required safety checks in the YAML record.
+- include required safety checks in the YAML record;
+- say what the marking found, faults included.
 
 ## When updating an example
 
-1. Edit the YAML source record.
+1. Save the new chat in `testing/records/` (never correct an old one) and edit the YAML source record.
 2. Validate against `src/examples/example-schema.md`.
 3. Rebuild examples.
 4. Rebuild site data.

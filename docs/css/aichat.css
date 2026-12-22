@@ -197,3 +197,13 @@
 .ai-chat-page .ai-chat-bubble td { border: 1.5px solid #9aa3b2; padding: 6px 8px; text-align: left; vertical-align: top; color: inherit; }
 .ai-chat-page .ai-chat-bubble th { background: rgba(0,0,0,0.04); font-weight: 700; }
 .ai-chat-page .ai-chat-bubble img { max-width: 100%; height: auto; border-radius: 8px; margin: 0 0 0.7em; }
+
+/* Wide tables scroll inside their bubble */
+.ai-chat-page .ai-chat-turn { min-width: 0; }
+.ai-chat-page .ai-chat-bubble { max-width: 100%; }
+.ai-chat-page .ai-chat-bubble .scroll { overflow-x: auto; }
+.ai-chat-page .ai-chat-bubble .scroll table { overflow-wrap: normal; word-break: normal; min-width: 420px; }
+.ai-chat-page .ai-chat-bubble hr { border: 0; border-top: 1px solid #9aa3b2; margin: 0.9em 0; }
+
+/* The note on how the chat was made, under the page lead */
+.page-intro .lead + p { margin-top: 0.8em; max-width: 46em; }
