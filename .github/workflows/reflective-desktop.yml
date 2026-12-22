@@ -89,4 +89,4 @@ jobs:
           test -s "installers/Reflective-Desktop-$version-x64.exe"
           test -s "installers/Reflective-Desktop-$version-x64.zip"
           test -s "installers/Reflective-Desktop-$version-linux-x86_64.AppImage"
-          gh release create "desktop-v$version" installers/* --target "$GITHUB_SHA" --title "Reflective Desktop $version" --notes "New journal and sunrise icon with indigo light and dark themes. See the desktop guide at https://markbeachill.github.io/reflectivewriter/desktop/ Windows x64 installer (.exe) and portable ZIP. On Linux x86_64 make the AppImage executable and run it. Builds are unsigned. Use anonymised examples."
+          gh release create "desktop-v$version" installers/* --target "$GITHUB_SHA" --title "Reflective Desktop $version" --notes "A Help button beside How to ask, and in Journal settings, explains the ways to use AI and which to choose. See the desktop guide at https://markbeachill.github.io/reflectivewriter/desktop/ Windows x64 installer (.exe) and portable ZIP. On Linux x86_64 make the AppImage executable and run it. Builds are unsigned. Use anonymised examples."

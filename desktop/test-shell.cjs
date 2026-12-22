@@ -7,13 +7,14 @@ const assert=require("node:assert/strict");
 const root=path.resolve(process.argv[2]||__dirname);
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"reflective-test-"));
 const handlers=new Map();
-let init,win,bridge,route,profile,copied;
+let init,win,bridge,route,profile,copied,opened;
 const ipcMain=new EventEmitter();
 ipcMain.handle=(name,fn)=>handlers.set(name,fn);
 const electron={
   app:Object.assign(new EventEmitter(),{requestSingleInstanceLock:()=>true,getPath:()=>tmp,
-    setPath:(_,p)=>profile=p, setAppUserModelId:id=>assert.ok(id.endsWith("reflectivedesktop")),
+    setPath:(_,p)=>profile=p, getVersion:()=>"1.2.3",setAppUserModelId:id=>assert.ok(id.endsWith("reflectivedesktop")),
     whenReady:()=>({then:fn=>init=fn()}),exit:code=>{throw Error("Startup failed: "+code);}}),
+  shell:{openExternal:async url=>{opened=url;}},
   clipboard:{writeText:t=>copied=t},Menu:{setApplicationMenu(){}},nativeTheme:{},ipcMain,
   protocol:{registerSchemesAsPrivileged(){},handle:(_,f)=>route=f},net:{fetch:url=>url},
   session:{defaultSession:{setPermissionRequestHandler(){}}},
@@ -44,6 +45,9 @@ async function test(){
   const original=await bridge.load();assert.equal(original.format,"reflective-desktop/1");
   await bridge.save(original);await bridge.copy("fictional example");
   assert.equal(copied,"fictional example");
+  assert.equal(await bridge.version(),"1.2.3");
+  await bridge.aiHelp("https://example.org");
+  assert.equal(opened,"https://markbeachill.github.io/reflectivewriter/desktop/how-to-use-ai.html");
   assert.throws(()=>handlers.get("reflection:load")({sender:{}}));
   assert.throws(()=>handlers.get("reflection:load")({sender:win.webContents,senderFrame:{url:"https://example.org"}}));
   const {ask}=require(path.join(root,"journal.js"));

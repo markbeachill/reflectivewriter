@@ -1,5 +1,5 @@
 "use strict";
-const {app, clipboard, BrowserWindow, dialog, Menu, ipcMain, nativeTheme, protocol, session, net} = require("electron");
+const {app, clipboard, BrowserWindow, dialog, Menu, ipcMain, nativeTheme, protocol, session, net, shell} = require("electron");
 const path = require("node:path"), fs=require("node:fs"), os=require("node:os");
 const {journal,validate,ask}=require("./journal");
 const platform=require("./platform/desktop-shell");
@@ -46,6 +46,9 @@ async function start(){
     return compareVersions(app.getVersion(),versions[0])<0 ?
       "Version "+versions[0]+" is available from the ReflectiveWriter releases page." : "No newer stable release found.";
   });
+  handle("version",()=>app.getVersion());
+  // The page cannot open links itself. This opens one fixed page of the website.
+  handle("aiHelp",()=>shell.openExternal("https://markbeachill.github.io/reflectivewriter/desktop/how-to-use-ai.html"));
   handle("load",db.load);
   handle("save",db.save);
   handle("recover",db.recover);

@@ -185,8 +185,12 @@ function preview(){
   modal(toolName(tool)+" · Check the whole prompt",node("p",direct?"Send the full text below to "+endpoint+". Closing this preview cannot recall the request. Check your organisation’s rules and the service’s retention settings.":"Copies to the system clipboard. Your AI service may retain what you paste."),
     node("pre",prompt),label,send);
 }
-function settings(){
-  modal("Journal settings",node("p",ui.label("app-name")+" 0.2.0 · "+ui.label("library-name")+" "+templates["rf6-chat"].version),
+async function settings(){
+  const version=await api.version();
+  modal("Journal settings",node("h3","How to use AI"),
+    node("p","Choose an AI under How to ask, on the Tutor tab. Copy into my AI chat is the simplest way to start."),
+    btn("Help: which should I choose?",()=>api.aiHelp()),node("hr"),
+    node("p",ui.label("app-name")+" "+version+" · "+ui.label("library-name")+" "+templates["rf6-chat"].version),
     node("p","Use anonymised writing. Saved journals and previous copies are plain files in this user's Reflective Desktop profile. Backups include feedback and versions. Protect exports and backups separately."),
     btn("Check GitHub for updates",async()=>modal(ui.label("app-name"),node("p",await api.updates()))),
     btn("Toggle light / dark",()=>{document.body.classList.toggle("dark");localStorage.setItem("reflective.theme",document.body.classList.contains("dark")?"dark":"light");}),
@@ -232,7 +236,7 @@ async function init(){
       if(!s.trim())return modal("Select a passage",node("p","Highlight the words you want to review, then choose Review selection. You can also paste a redacted passage into the tutor panel."));
       tab("tutor");$("excerpt").value=s;checkExcerpt();$("excerpt").focus();
     },
-    preview,snapshot:()=>{snapshot("Saved version");tab("history");},
+    aiHelp:()=>api.aiHelp(),preview,snapshot:()=>{snapshot("Saved version");tab("history");},
     addReply:()=>{
       const text=$("reply").value.trim();if(!text)return;
       if(risks(text).length)throw Error("Remove possible identifying details before keeping feedback.");
