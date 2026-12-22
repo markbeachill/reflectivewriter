@@ -6,6 +6,11 @@
   "catalogue": "desktop/ui/catalogue.js",
   "bundle": "desktop/ui/templates.js",
   "engine": "journal",
+  "pictures": {
+    "laptop-preview-rf6": "docs/desktop/preview.png",
+    "laptop-action": "docs/desktop/action.png",
+    "laptop-versions": "docs/desktop/versions.png"
+  },
   "sources": [
     "docs/index.html",
     "desktop/ui/index.html",
