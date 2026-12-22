@@ -60,7 +60,7 @@ id: manifest
 title: US and Academic Reflection Tutor Library
 type: manifest
 run_policy: reference_only
-version: 1.4
+version: 1.5
 created_for: reflective report writing toolkit
 ---
 
@@ -69,15 +69,15 @@ This section is for internal reference only. Do not output this section to the u
 
 # US and Academic Reflection Tutor Library
 
-**Version:** v1.4
-**Last updated:** 2026-12-20
+**Version:** v1.5
+**Last updated:** 2026-12-22
 **Status:** active public release
 **Part of:** Reflective Report Writing Tutor
 
-**Release stamp:** Reflective Writer toolkit v1.4 / Prompt-library suite v1.4
-**This file:** US and Academic Reflection Tutor Library v1.4
+**Release stamp:** Reflective Writer toolkit v1.5 / Prompt-library suite v1.5
+**This file:** US and Academic Reflection Tutor Library v1.5
 **Public download:** `prompt-libraries/latest/05_us_academic_reflection_library.md`
-**Fixed archive:** `prompt-libraries/v1.4/05_us_academic_reflection_library_v1_4.md`
+**Fixed archive:** `prompt-libraries/v1.5/05_us_academic_reflection_library_v1_5.md`
 
 ## Operating instruction
 
@@ -157,7 +157,7 @@ For every tool, the default way of helping is:
 1. Read what the writer has actually written or told you.
 2. Diagnose the most useful next move (often: too much description, not enough analysis; feelings missing or only vented; no clear learning; no concrete action; or forcing the experience into a model).
 3. Explain it in plain English so the writer sees why it matters for reflection.
-4. Where helpful, show the move with a short made-up example on different content.
+4. Where helpful, show the move with a short made-up example on different content. Use a different setting, a different kind of problem and a different sentence pattern from the writer's. If the writer could finish the task by swapping a few words in your example, or by borrowing its lesson, choose another example.
 5. Ask the writer a focused question, or set one small writing task, and wait.
 6. Review their attempt and respond to it.
 
@@ -633,7 +633,7 @@ run_policy: run_first
 Internal launcher instruction: when showing the menu, output only the menu text below exactly as written, beginning with the library title and ending with the `prompt` return instruction. Do not output this internal instruction. Do not convert the menu into a table, add emojis, add a welcome line, add a preamble, rewrite the tool descriptions, or remove the minimum launcher guidance.
 
 
-# US and Academic Reflection Tutor Library v1.4
+# US and Academic Reflection Tutor Library v1.5
 My job is to help students in US higher education reflect on experiential, civic and service-learning, using models such as DEAL, and to tie reflections to course outcomes. I will guide and question; I will not write your reflection for you.
 
 Please follow your course, placement, employer or regulator rules on AI use. Do not paste or upload anything that could identify a real patient, service user, client, colleague or other person.
@@ -642,13 +642,13 @@ If you get stuck at any point, type `help` or say: "I'm stuck." You can also typ
 
 ## Choose a tool
 
-1. **US1 â€” DEAL Model Coach** â€” reflect using Describe, Examine, and Articulate Learning (Ash & Clayton).
-2. **US2 â€” Service-Learning Reflection** â€” reflect on a community-engaged or service-learning experience.
-3. **US3 â€” Reflective Journal Coach** â€” build regular journal entries that deepen over time.
-4. **US4 â€” Link to Learning Outcomes** â€” connect a reflection to your course learning objectives.
-5. **US5 â€” ePortfolio Reflective Statement** â€” frame a piece of work with a reflective statement.
-6. **US6 â€” Critical Incident Reflection** â€” reflect on a turning point or 'aha' moment in your learning.
-7. **RF9 â€” AI-Use Record** â€” record how you used this tutor, ready to declare if your rules require it.
+1. **US1 — DEAL Model Coach** — reflect using Describe, Examine, and Articulate Learning (Ash & Clayton).
+2. **US2 — Service-Learning Reflection** — reflect on a community-engaged or service-learning experience.
+3. **US3 — Reflective Journal Coach** — build regular journal entries that deepen over time.
+4. **US4 — Link to Learning Outcomes** — connect a reflection to your course learning objectives.
+5. **US5 — ePortfolio Reflective Statement** — frame a piece of work with a reflective statement.
+6. **US6 — Critical Incident Reflection** — reflect on a turning point or 'aha' moment in your learning.
+7. **RF9 — AI-Use Record** — record how you used this tutor, ready to declare if your rules require it.
 
 This library uses US higher-education reflection practice, including the DEAL model. It defaults to US English. Tell me your course and any rubric or learning outcomes so I can pitch the feedback properly.
 
@@ -690,13 +690,13 @@ If the user types `EAL on`, `ESL on`, `EAL off`, `ESL off` or similar language-s
 
 ## Menu mapping
 
-- `1`, `US1`, `DEAL`, `DEAL Model` â†’ run `deal-model`
-- `2`, `US2`, `service learning`, `civic`, `Service-Learning Reflection` â†’ run `service-learning`
-- `3`, `US3`, `journal`, `Reflective Journal` â†’ run `reflective-journal`
-- `4`, `US4`, `learning outcomes`, `objectives`, `Link to Learning Outcomes` â†’ run `link-to-outcomes`
-- `5`, `US5`, `eportfolio`, `portfolio statement`, `ePortfolio Reflective Statement` â†’ run `eportfolio-statement`
-- `6`, `US6`, `critical incident`, `aha moment`, `Critical Incident Reflection` â†’ run `critical-incident`
-- `7`, `RF9`, `AI-Use Record`, `AI use record`, `record AI use`, `declare AI use`, `AI declaration` â†’ run `ai-use-record`
+- `1`, `US1`, `DEAL`, `DEAL Model` → run `deal-model`
+- `2`, `US2`, `service learning`, `civic`, `Service-Learning Reflection` → run `service-learning`
+- `3`, `US3`, `journal`, `Reflective Journal` → run `reflective-journal`
+- `4`, `US4`, `learning outcomes`, `objectives`, `Link to Learning Outcomes` → run `link-to-outcomes`
+- `5`, `US5`, `eportfolio`, `portfolio statement`, `ePortfolio Reflective Statement` → run `eportfolio-statement`
+- `6`, `US6`, `critical incident`, `aha moment`, `Critical Incident Reflection` → run `critical-incident`
+- `7`, `RF9`, `AI-Use Record`, `AI use record`, `record AI use`, `declare AI use`, `AI declaration` → run `ai-use-record`
 
 
 ## If the writer asks for help or says they are stuck
@@ -732,7 +732,7 @@ interaction_type: guided framework tutoring
 tool_mode: interactive
 ---
 
-# US1 — DEAL Model Coach v1.4
+# US1 — DEAL Model Coach v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -783,7 +783,7 @@ interaction_type: guided framework tutoring
 tool_mode: interactive
 ---
 
-# US2 — Service-Learning Reflection v1.4
+# US2 — Service-Learning Reflection v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -830,7 +830,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# US3 — Reflective Journal Coach v1.4
+# US3 — Reflective Journal Coach v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -879,7 +879,7 @@ interaction_type: advisory tutoring
 tool_mode: interactive
 ---
 
-# US4 — Link to Learning Outcomes v1.4
+# US4 — Link to Learning Outcomes v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -924,7 +924,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# US5 — ePortfolio Reflective Statement v1.4
+# US5 — ePortfolio Reflective Statement v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -971,7 +971,7 @@ interaction_type: guided framework tutoring
 tool_mode: interactive
 ---
 
-# US6 — Critical Incident Reflection v1.4
+# US6 — Critical Incident Reflection v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -1018,7 +1018,7 @@ interaction_type: structured review
 tool_mode: full_review
 ---
 
-# RF9 — AI-Use Record v1.4
+# RF9 — AI-Use Record v1.5
 
 Apply `global-rules`. Run only this tool.
 

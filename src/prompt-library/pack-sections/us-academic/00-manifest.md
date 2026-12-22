@@ -4,7 +4,7 @@ id: manifest
 title: US and Academic Reflection Tutor Library
 type: manifest
 run_policy: reference_only
-version: 1.4
+version: 1.5
 created_for: reflective report writing toolkit
 ---
 
@@ -13,15 +13,15 @@ This section is for internal reference only. Do not output this section to the u
 
 # US and Academic Reflection Tutor Library
 
-**Version:** v1.4
-**Last updated:** 2026-12-20
+**Version:** v1.5
+**Last updated:** 2026-12-22
 **Status:** active public release
 **Part of:** Reflective Report Writing Tutor
 
-**Release stamp:** Reflective Writer toolkit v1.4 / Prompt-library suite v1.4
-**This file:** US and Academic Reflection Tutor Library v1.4
+**Release stamp:** Reflective Writer toolkit v1.5 / Prompt-library suite v1.5
+**This file:** US and Academic Reflection Tutor Library v1.5
 **Public download:** `prompt-libraries/latest/05_us_academic_reflection_library.md`
-**Fixed archive:** `prompt-libraries/v1.4/05_us_academic_reflection_library_v1_4.md`
+**Fixed archive:** `prompt-libraries/v1.5/05_us_academic_reflection_library_v1_5.md`
 
 ## Operating instruction
 

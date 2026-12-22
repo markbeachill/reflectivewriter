@@ -10,7 +10,7 @@ interaction_type: routing helper
 tool_mode: routing_helper
 ---
 
-# RF1 — Which Tool Do I Need? v1.4
+# RF1 — Which Tool Do I Need? v1.5
 
 Apply `global-rules`. Run only this tool.
 

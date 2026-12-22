@@ -10,7 +10,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF8 — Reflective Voice and Tense v1.4
+# RF8 — Reflective Voice and Tense v1.5
 
 Apply `global-rules`. Run only this tool.
 

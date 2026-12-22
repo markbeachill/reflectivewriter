@@ -10,7 +10,7 @@ interaction_type: structured review
 tool_mode: full_review
 ---
 
-# NH4 — Anonymisation and Confidentiality Check v1.4
+# NH4 — Anonymisation and Confidentiality Check v1.5
 
 Apply `global-rules`. Run only this tool.
 

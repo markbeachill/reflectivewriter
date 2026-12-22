@@ -1,10 +1,10 @@
 {
   "generated_by": "reflective-writer-site-data-v1.0",
-  "release_version": "1.4",
-  "toolkit_version": "1.4",
-  "prompt_library_version": "1.4",
-  "release_date": "2026-12-20",
-  "last_updated": "2026-12-20",
+  "release_version": "1.5",
+  "toolkit_version": "1.5",
+  "prompt_library_version": "1.5",
+  "release_date": "2026-12-22",
+  "last_updated": "2026-12-22",
   "status": "active public release",
   "source": "src/prompt-library/release.yml",
   "pack_count": 6,
@@ -17,7 +17,7 @@
       "kind": "mini-library",
       "source": "src/prompt-library/packs/reflective-foundations.yml",
       "latest_output": "docs/prompt-libraries/latest/01_reflective_foundations_library.md",
-      "archive_output": "docs/prompt-libraries/v1.4/01_reflective_foundations_library_v1_4.md",
+      "archive_output": "docs/prompt-libraries/v1.5/01_reflective_foundations_library_v1_5.md",
       "tool_metadata_mode": "mini",
       "tool_count": 9,
       "tool_codes": [
@@ -49,7 +49,7 @@
       "kind": "mini-library",
       "source": "src/prompt-library/packs/reflective-frameworks.yml",
       "latest_output": "docs/prompt-libraries/latest/02_reflective_frameworks_library.md",
-      "archive_output": "docs/prompt-libraries/v1.4/02_reflective_frameworks_library_v1_4.md",
+      "archive_output": "docs/prompt-libraries/v1.5/02_reflective_frameworks_library_v1_5.md",
       "tool_metadata_mode": "mini",
       "tool_count": 7,
       "tool_codes": [
@@ -77,7 +77,7 @@
       "kind": "mini-library",
       "source": "src/prompt-library/packs/nhs-healthcare.yml",
       "latest_output": "docs/prompt-libraries/latest/03_nhs_healthcare_reflection_library.md",
-      "archive_output": "docs/prompt-libraries/v1.4/03_nhs_healthcare_reflection_library_v1_4.md",
+      "archive_output": "docs/prompt-libraries/v1.5/03_nhs_healthcare_reflection_library_v1_5.md",
       "tool_metadata_mode": "mini",
       "tool_count": 7,
       "tool_codes": [
@@ -105,7 +105,7 @@
       "kind": "mini-library",
       "source": "src/prompt-library/packs/medical.yml",
       "latest_output": "docs/prompt-libraries/latest/04_medical_reflection_library.md",
-      "archive_output": "docs/prompt-libraries/v1.4/04_medical_reflection_library_v1_4.md",
+      "archive_output": "docs/prompt-libraries/v1.5/04_medical_reflection_library_v1_5.md",
       "tool_metadata_mode": "mini",
       "tool_count": 7,
       "tool_codes": [
@@ -133,7 +133,7 @@
       "kind": "mini-library",
       "source": "src/prompt-library/packs/us-academic.yml",
       "latest_output": "docs/prompt-libraries/latest/05_us_academic_reflection_library.md",
-      "archive_output": "docs/prompt-libraries/v1.4/05_us_academic_reflection_library_v1_4.md",
+      "archive_output": "docs/prompt-libraries/v1.5/05_us_academic_reflection_library_v1_5.md",
       "tool_metadata_mode": "mini",
       "tool_count": 7,
       "tool_codes": [
@@ -161,7 +161,7 @@
       "kind": "master",
       "source": "src/prompt-library/packs/master.yml",
       "latest_output": "docs/prompt-libraries/latest/reflective_writing_tutor_master_library.md",
-      "archive_output": "docs/prompt-libraries/v1.4/reflective_writing_tutor_master_library_v1_4.md",
+      "archive_output": "docs/prompt-libraries/v1.5/reflective_writing_tutor_master_library_v1_5.md",
       "tool_metadata_mode": "master",
       "tool_count": 33,
       "tool_codes": [

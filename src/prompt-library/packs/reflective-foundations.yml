@@ -1,7 +1,7 @@
 id: reflective-foundations
 title: "Reflective Foundations Tutor Library"
 latest_output: docs/prompt-libraries/latest/01_reflective_foundations_library.md
-archive_output: docs/prompt-libraries/v1.4/01_reflective_foundations_library_v1_4.md
+archive_output: docs/prompt-libraries/v1.5/01_reflective_foundations_library_v1_5.md
 tool_metadata_mode: mini
 sections:
   - pack-sections/reflective-foundations/00-manifest.md

@@ -60,7 +60,7 @@ id: manifest
 title: Reflective Foundations Tutor Library
 type: manifest
 run_policy: reference_only
-version: 1.4
+version: 1.5
 created_for: reflective report writing toolkit
 ---
 
@@ -69,15 +69,15 @@ This section is for internal reference only. Do not output this section to the u
 
 # Reflective Foundations Tutor Library
 
-**Version:** v1.4
-**Last updated:** 2026-12-20
+**Version:** v1.5
+**Last updated:** 2026-12-22
 **Status:** active public release
 **Part of:** Reflective Report Writing Tutor
 
-**Release stamp:** Reflective Writer toolkit v1.4 / Prompt-library suite v1.4
-**This file:** Reflective Foundations Tutor Library v1.4
+**Release stamp:** Reflective Writer toolkit v1.5 / Prompt-library suite v1.5
+**This file:** Reflective Foundations Tutor Library v1.5
 **Public download:** `prompt-libraries/latest/01_reflective_foundations_library.md`
-**Fixed archive:** `prompt-libraries/v1.4/01_reflective_foundations_library_v1_4.md`
+**Fixed archive:** `prompt-libraries/v1.5/01_reflective_foundations_library_v1_5.md`
 
 ## Operating instruction
 
@@ -154,7 +154,7 @@ For every tool, the default way of helping is:
 1. Read what the writer has actually written or told you.
 2. Diagnose the most useful next move (often: too much description, not enough analysis; feelings missing or only vented; no clear learning; no concrete action; or forcing the experience into a model).
 3. Explain it in plain English so the writer sees why it matters for reflection.
-4. Where helpful, show the move with a short made-up example on different content.
+4. Where helpful, show the move with a short made-up example on different content. Use a different setting, a different kind of problem and a different sentence pattern from the writer's. If the writer could finish the task by swapping a few words in your example, or by borrowing its lesson, choose another example.
 5. Ask the writer a focused question, or set one small writing task, and wait.
 6. Review their attempt and respond to it.
 
@@ -630,7 +630,7 @@ run_policy: run_first
 Internal launcher instruction: when showing the menu, output only the menu text below exactly as written, beginning with the library title and ending with the `prompt` return instruction. Do not output this internal instruction. Do not convert the menu into a table, add emojis, add a welcome line, add a preamble, rewrite the tool descriptions, or remove the minimum launcher guidance.
 
 
-# Reflective Foundations Tutor Library v1.4
+# Reflective Foundations Tutor Library v1.5
 My job is to help you learn to reflect well and write a clear, honest reflective report in your own voice. Paste a passage of your own reflective writing and I will help you go deeper — or, if you have nothing written yet, I will help you find and develop a focus. I will not write your reflection for you.
 
 Please follow your course, placement, employer or regulator rules on AI use. Do not paste or upload anything that could identify a real patient, service user, client, colleague or other person.
@@ -639,15 +639,15 @@ If you get stuck at any point, type `help` or say: "I'm stuck." You can also typ
 
 ## Choose a tool
 
-1. **RF1 â€” Which Tool Do I Need?** â€” describe your problem in a sentence and I'll suggest the right tool.
-2. **RF2 â€” Find Your Focus** â€” nothing written yet? find an experience worth reflecting on.
-3. **RF3 â€” Description Detox** â€” find where your writing is just retelling events, and where reflection should start.
-4. **RF4 â€” So-What Deepener** â€” move from describing the event to analysing why it mattered.
-5. **RF5 â€” Feelings, Handled Well** â€” write honestly about how you felt without venting or oversharing.
-6. **RF6 â€” Depth Ladder** â€” check how deep your reflection goes and find the next step up.
-7. **RF7 â€” Learning into Action** â€” turn what you learned into a clear, realistic next action.
-8. **RF8 â€” Reflective Voice and Tense** â€” get first person, tense and an honest, non-performative voice right.
-9. **RF9 â€” AI-Use Record** â€” record how you used this tutor, ready to declare if your rules require it.
+1. **RF1 — Which Tool Do I Need?** — describe your problem in a sentence and I'll suggest the right tool.
+2. **RF2 — Find Your Focus** — nothing written yet? find an experience worth reflecting on.
+3. **RF3 — Description Detox** — find where your writing is just retelling events, and where reflection should start.
+4. **RF4 — So-What Deepener** — move from describing the event to analysing why it mattered.
+5. **RF5 — Feelings, Handled Well** — write honestly about how you felt without venting or oversharing.
+6. **RF6 — Depth Ladder** — check how deep your reflection goes and find the next step up.
+7. **RF7 — Learning into Action** — turn what you learned into a clear, realistic next action.
+8. **RF8 — Reflective Voice and Tense** — get first person, tense and an honest, non-performative voice right.
+9. **RF9 — AI-Use Record** — record how you used this tutor, ready to declare if your rules require it.
 
 Already written something? Choose a tool and paste the passage. Nothing written yet? Start with **RF2 — Find Your Focus** to choose an experience worth reflecting on. Not sure which tool? Type `RF1` or describe your problem in a sentence and I will suggest one or two.
 
@@ -689,15 +689,15 @@ If the user types `EAL on`, `ESL on`, `EAL off`, `ESL off` or similar language-s
 
 ## Menu mapping
 
-- `1`, `RF1`, `Which Tool Do I Need`, `which tool`, `not sure`, `where do I start` â†’ run `which-tool`
-- `2`, `RF2`, `Find Your Focus`, `find my focus`, `what should I reflect on`, `choose an experience` â†’ run `find-your-focus`
-- `3`, `RF3`, `Description Detox` â†’ run `description-detox`
-- `4`, `RF4`, `So-What Deepener`, `So What Deepener` â†’ run `so-what-deepener`
-- `5`, `RF5`, `Feelings, Handled Well`, `Feelings Handled Well`, `feelings` â†’ run `feelings-handled-well`
-- `6`, `RF6`, `Depth Ladder` â†’ run `depth-ladder`
-- `7`, `RF7`, `Learning into Action`, `action` â†’ run `learning-into-action`
-- `8`, `RF8`, `Reflective Voice and Tense`, `voice` â†’ run `reflective-voice`
-- `9`, `RF9`, `AI-Use Record`, `AI use record`, `record AI use`, `declare AI use`, `AI declaration` â†’ run `ai-use-record`
+- `1`, `RF1`, `Which Tool Do I Need`, `which tool`, `not sure`, `where do I start` → run `which-tool`
+- `2`, `RF2`, `Find Your Focus`, `find my focus`, `what should I reflect on`, `choose an experience` → run `find-your-focus`
+- `3`, `RF3`, `Description Detox` → run `description-detox`
+- `4`, `RF4`, `So-What Deepener`, `So What Deepener` → run `so-what-deepener`
+- `5`, `RF5`, `Feelings, Handled Well`, `Feelings Handled Well`, `feelings` → run `feelings-handled-well`
+- `6`, `RF6`, `Depth Ladder` → run `depth-ladder`
+- `7`, `RF7`, `Learning into Action`, `action` → run `learning-into-action`
+- `8`, `RF8`, `Reflective Voice and Tense`, `voice` → run `reflective-voice`
+- `9`, `RF9`, `AI-Use Record`, `AI use record`, `record AI use`, `declare AI use`, `AI declaration` → run `ai-use-record`
 
 
 ## If the writer asks for help or says they are stuck
@@ -735,7 +735,7 @@ interaction_type: routing helper
 tool_mode: routing_helper
 ---
 
-# RF1 — Which Tool Do I Need? v1.4
+# RF1 — Which Tool Do I Need? v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -798,7 +798,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF2 — Find Your Focus v1.4
+# RF2 — Find Your Focus v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -855,7 +855,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF3 — Description Detox v1.4
+# RF3 — Description Detox v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -906,7 +906,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF4 — So-What Deepener v1.4
+# RF4 — So-What Deepener v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -963,7 +963,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF5 — Feelings, Handled Well v1.4
+# RF5 — Feelings, Handled Well v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -1014,7 +1014,7 @@ interaction_type: structured review then tutoring
 tool_mode: tiered_review
 ---
 
-# RF6 — Depth Ladder v1.4
+# RF6 — Depth Ladder v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -1079,7 +1079,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF7 — Learning into Action v1.4
+# RF7 — Learning into Action v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -1130,7 +1130,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF8 — Reflective Voice and Tense v1.4
+# RF8 — Reflective Voice and Tense v1.5
 
 Apply `global-rules`. Run only this tool.
 
@@ -1188,7 +1188,7 @@ interaction_type: structured review
 tool_mode: full_review
 ---
 
-# RF9 — AI-Use Record v1.4
+# RF9 — AI-Use Record v1.5
 
 Apply `global-rules`. Run only this tool.
 

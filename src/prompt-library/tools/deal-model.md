@@ -10,7 +10,7 @@ interaction_type: guided framework tutoring
 tool_mode: interactive
 ---
 
-# US1 — DEAL Model Coach v1.4
+# US1 — DEAL Model Coach v1.5
 
 Apply `global-rules`. Run only this tool.
 

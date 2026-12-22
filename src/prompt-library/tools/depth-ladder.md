@@ -10,7 +10,7 @@ interaction_type: structured review then tutoring
 tool_mode: tiered_review
 ---
 
-# RF6 — Depth Ladder v1.4
+# RF6 — Depth Ladder v1.5
 
 Apply `global-rules`. Run only this tool.
 

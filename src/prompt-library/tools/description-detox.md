@@ -10,7 +10,7 @@ interaction_type: interactive tutoring
 tool_mode: interactive
 ---
 
-# RF3 — Description Detox v1.4
+# RF3 — Description Detox v1.5
 
 Apply `global-rules`. Run only this tool.
 
