@@ -19,7 +19,7 @@ about_body = """<main>
 <article class="reading"><header class="page-intro"><p class="kicker">About</p><h1>About this site</h1><p class="lead">Background on the Reflective Report Writing Tutor, who made it, and where the project files live.</p></header>
 <section>
 <h2>Creator</h2>
-<p>This toolkit was created by <a href="https://www.linkedin.com/in/markbeachill/" rel="noopener noreferrer" target="_blank">Dr Mark Beachill</a>. It is part of the same family as the <a href="https://markbeachill.github.io/tutorprompts/" rel="noopener noreferrer" target="_blank">AI Personal Tutor Toolkit</a> and follows the same tutor-not-ghost-writer design.</p>
+<p>This toolkit was created by <a href="https://www.linkedin.com/in/markbeachill/" rel="noopener noreferrer" target="_blank">Dr Mark Beachill</a>. It is part of the same family as the <a href="https://markbeachill.github.io/tutorprompts/" rel="noopener noreferrer" target="_blank">AI Personal Tutor Toolkit</a> and follows the same tutor-not-ghost-writer design. <a href="https://markbeachill.github.io/tutorprompts/family/">See the tools in the family</a>.</p>
 </section><section>
 <h2>Repository and discussion</h2>
 <p>The GitHub repository is at <a href="https://github.com/markbeachill/reflectivewriter" rel="noopener noreferrer" target="_blank">github.com/markbeachill/reflectivewriter</a>. Use the repository's Discussions area for comments, questions or suggestions.</p>
